@@ -77,8 +77,13 @@
     var feel = 'โคราชตอนนี้ ' + Math.round(w.temp) + '°' + (w.rh ? ' · ชื้น ' + Math.round(w.rh) + '%' : '');
     box.innerHTML =
       '<div class="wx-card">' +
-        '<img class="wx-mascot" src="/img/mascot-180.png" width="72" height="72" alt="ช่างไน มาสคอตอัชนัยแอร์" loading="lazy">' +
+        '<div class="wx-ava">' +
+          '<img class="wx-mascot" src="/img/mascot-180.png" width="72" height="72" alt="ช่างไน มาสคอตอัชนัยแอร์" loading="lazy">' +
+          '<span class="wx-bulb" aria-hidden="true">💡</span>' +
+          '<span class="wx-spark wx-s1" aria-hidden="true">✦</span><span class="wx-spark wx-s2" aria-hidden="true">✦</span>' +
+        '</div>' +
         '<div class="wx-bubble" aria-live="polite">' +
+          '<p class="wx-kicker">💡 เกร็ดความรู้จากช่างไน</p>' +
           '<p class="wx-head"><span>' + set.icon + ' ' + set.label + '</span><small>' + esc(feel) + '</small></p>' +
           '<p class="wx-tip" id="wxTip">' + esc(set.tips[i]) + '</p>' +
           '<div class="wx-act">' +
