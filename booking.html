@@ -71,6 +71,12 @@
         .after { margin-top: .9rem; font-size: .85rem; color: #065f46; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: .9rem; padding: .75rem .9rem; }
         .after button { font: inherit; font-weight: 700; color: #2563eb; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
         .info { margin-top: 1rem; font-size: .84rem; color: #475569; display: grid; gap: .35rem; }
+        .locbox { display: grid; gap: .45rem; }
+        .locbox .lbl { font-weight: 700; font-size: .88rem; color: #334155; }
+        .pin { font: inherit; font-weight: 800; font-size: .95rem; padding: .7rem; border-radius: .8rem; border: 1.5px dashed #0369a1; background: #f0f9ff; color: #0369a1; cursor: pointer; }
+        .pin.ok { border-style: solid; background: #ecfdf5; border-color: #059669; color: #065f46; }
+        .pinmsg { font-size: .8rem; color: #475569; }
+        .pinmsg a { color: #2563eb; font-weight: 700; }
         .foot { text-align: center; font-size: .75rem; color: #94a3b8; padding: 1.5rem 1rem 2.5rem; border-top: 1px solid #e2e8f0; background: #fff; }
         .foot a { color: #2563eb; font-weight: 700; text-decoration: none; }
     </style>
@@ -162,7 +168,12 @@
             <div class="row">
                 <label>ชื่อ<input id="f_name" autocomplete="name" placeholder="เช่น คุณแอน"></label>
                 <label>เบอร์โทร<input id="f_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="ไม่บังคับ"></label>
-                <label>สถานที่ / บริเวณ<input id="f_loc" placeholder="เช่น หอ... ประตู 4 มทส. / หมู่บ้าน..."></label>
+                <div class="locbox">
+                    <span class="lbl">สถานที่ (เลือกอย่างใดอย่างหนึ่ง หรือทั้งสองอย่าง)</span>
+                    <button type="button" class="pin" id="pin">📍 ปักหมุดตำแหน่งที่อยู่ตอนนี้</button>
+                    <p class="pinmsg" id="pinmsg" hidden></p>
+                    <label>หรือพิมพ์ที่อยู่คร่าว ๆ<input id="f_loc" placeholder="เช่น หอ... ประตู 4 มทส. / หมู่บ้าน..."></label>
+                </div>
                 <label>รายละเอียดเพิ่มเติม<textarea id="f_note" placeholder="ไม่บังคับ เช่น อาการแอร์ ชั้นที่ ที่จอดรถ"></textarea></label>
             </div>
         </div>
@@ -190,7 +201,7 @@
         var TH_MON = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
         var FULL_DAY = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
         var DAYS_AHEAD = 21;
-        var state = { day: '', slot: '', svc: '', units: 1 };
+        var state = { day: '', slot: '', svc: '', units: 1, pin: '' };
 
         // สร้างปุ่มวัน: วันนี้ + อีก 20 วัน
         var box = $('days'), today = new Date();
@@ -216,6 +227,22 @@
         $('plus').onclick = function () { state.units = Math.min(50, state.units + 1); update(); };
         ['f_name', 'f_phone', 'f_loc', 'f_note'].forEach(function (id) { $(id).addEventListener('input', update); });
 
+        $('pin').addEventListener('click', function () {
+            var btn = this, msg = $('pinmsg');
+            msg.hidden = false;
+            if (!navigator.geolocation) { msg.textContent = 'เครื่องนี้ปักหมุดอัตโนมัติไม่ได้ กรุณาพิมพ์ที่อยู่ หรือส่งโลเคชันในแชท LINE แทน'; return; }
+            btn.textContent = '⏳ กำลังหาตำแหน่ง...';
+            navigator.geolocation.getCurrentPosition(function (p) {
+                var ll = p.coords.latitude.toFixed(6) + ',' + p.coords.longitude.toFixed(6);
+                state.pin = 'https://maps.google.com/?q=' + ll;
+                btn.textContent = '✅ ปักหมุดแล้ว (กดอีกครั้งเพื่อปักใหม่)'; btn.classList.add('ok');
+                msg.innerHTML = 'ตรวจตำแหน่งได้ที่ <a href="' + state.pin + '" target="_blank" rel="noopener">ดูบนแผนที่</a> · ถ้าตอนนี้ไม่ได้อยู่หน้างาน ให้พิมพ์ที่อยู่แทน';
+                update();
+            }, function () {
+                btn.textContent = '📍 ปักหมุดตำแหน่งที่อยู่ตอนนี้';
+                msg.textContent = 'ยังไม่ได้รับอนุญาตให้ใช้ตำแหน่ง กรุณากด "อนุญาต" เมื่อเครื่องถาม หรือพิมพ์ที่อยู่แทน';
+            }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+        });
         function val(id) { return $(id).value.trim(); }
         function message() {
             return [
@@ -223,14 +250,15 @@
                 '📅 ' + (state.day || '-') + ' · ' + (state.slot || '-'),
                 '🔧 ' + (state.svc || '-') + ' จำนวน ' + state.units + ' เครื่อง',
                 '👤 ' + (val('f_name') || '-') + (val('f_phone') ? ' · โทร ' + val('f_phone') : ''),
-                '📍 ' + (val('f_loc') || '-'),
+                '📍 ' + (val('f_loc') || (state.pin ? 'ตามหมุด' : '-')),
+                state.pin && '🗺️ หมุด: ' + state.pin,
                 val('f_note') && '📝 ' + val('f_note')
             ].filter(Boolean).join('\n');
         }
         function missing() {
             var m = [];
             if (!state.day) m.push('วันที่'); if (!state.slot) m.push('ช่วงเวลา'); if (!state.svc) m.push('บริการ');
-            if (!val('f_name')) m.push('ชื่อ'); if (!val('f_loc')) m.push('สถานที่');
+            if (!val('f_name')) m.push('ชื่อ'); if (!val('f_loc') && !state.pin) m.push('สถานที่ (ปักหมุดหรือพิมพ์)');
             return m;
         }
         function update() {
