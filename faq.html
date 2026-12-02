@@ -25,7 +25,9 @@
         a { color: inherit; }
         .top { position: sticky; top: 0; z-index: 40; background: #fff; border-bottom: 1px solid #e2e8f0; }
         .top__in { max-width: 56rem; margin: 0 auto; padding: .7rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
-        .top__name { font-weight: 800; text-decoration: none; color: #0f172a; white-space: nowrap; }
+        .top__name { font-weight: 800; text-decoration: none; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+        .top .s-brand { min-width: 0; flex: 1 1 auto; }
+        @media (max-width: 420px) { .top__name { font-size: .9rem; } .top__line { padding: .45rem .6rem; } }
         .top__line { flex: 0 0 auto; background: #059669; color: #fff; text-decoration: none; font-weight: 800; font-size: .8rem; padding: .45rem .8rem; border-radius: .75rem; }
         .wrap { max-width: 56rem; margin: 0 auto; padding: 0 1rem; }
         .hero { text-align: center; padding: 2rem 1rem 1.25rem; background: linear-gradient(180deg, #e0f2fe, #f8fafc); }
@@ -93,7 +95,7 @@
         <div class="top__in">
             <div class="s-brand">
                 <button type="button" class="s-burger" id="siteMenuBtn" aria-label="เปิดเมนูบริการ" aria-controls="siteMenu" aria-expanded="false"><span></span><span></span><span></span></button>
-                <a href="index.html" class="top__name">❄️ ร้านอัชนัยแอร์ โคราช</a>
+                <a href="index.html" class="top__name">❄️ อัชนัยแอร์ โคราช</a>
             </div>
             <div class="lang-wrap"><a class="lang-btn" href="service_en.html" hreflang="en" lang="en" aria-label="English">🇬🇧 <span>EN</span></a><a class="top__line" href="https://lin.ee/Vvo5Bdw" target="_blank" rel="noopener">จองคิวด่วน</a></div>
         </div>
@@ -114,10 +116,13 @@
         </nav>
         <p class="s-menu__label">อื่น ๆ</p>
         <nav class="s-more" aria-label="เมนูอื่น ๆ">
+            <a href="about.html">🏡 รู้จักอัชนัยแอร์</a>
             <a href="service_dorm.html">🏢 ล้างแอร์หอพัก รีสอร์ท</a>
+            <a href="service_corporate.html">🏛️ ดูแลแอร์รายปี องค์กร</a>
             <a href="service_handyman.html">🏠 สารพัดช่างรอบ มทส.</a>
             <a href="index.html#quoter">📋 คำนวณใบเสนอราคา</a>
             <a href="btu.html">🧮 คำนวณ BTU แอร์</a>
+            <a href="aircost.html">⚡ คำนวณค่าไฟแอร์</a>
             <a href="faq.html">❓ คำถามที่พบบ่อย</a>
             <a href="affiliate.html">🛒 ของใช้แนะนำจากช่าง</a>
             <a href="service_portfolio.html">📂 ผลงาน</a>

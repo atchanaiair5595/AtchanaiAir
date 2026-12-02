@@ -44,6 +44,24 @@
     <priority>0.8</priority>
   </url>
 
+  <url>
+    <loc>https://www.atchanaiair-korat.com/service_corporate.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.atchanaiair-korat.com/about.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.atchanaiair-korat.com/aircost.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
   <!-- หอพัก / FAQ / BTU / English -->
   <url>
     <loc>https://www.atchanaiair-korat.com/service_dorm.html</loc>
