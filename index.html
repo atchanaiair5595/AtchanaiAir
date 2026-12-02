@@ -122,8 +122,8 @@
                 <a href="service_handyman.html" class="text-slate-600 hover:text-blue-600 transition">สารพัดช่าง</a>
                 <a href="#quoter" class="text-slate-600 hover:text-blue-600 transition">ใบเสนอราคา</a>
             </div>
-            <div class="lang-wrap"><a class="lang-btn" href="service_en.html" hreflang="en" lang="en" aria-label="English">🇬🇧 <span>EN</span></a><a href="https://lin.ee/Vvo5Bdw" target="_blank" class="text-[11px] font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-xl flex items-center gap-1.5 shadow transition">
-                <i class="fab fa-line text-sm"></i> จองคิวด่วน
+            <div class="lang-wrap"><a class="lang-btn" href="service_en.html" hreflang="en" lang="en" aria-label="English">🇬🇧 <span>EN</span></a><a href="booking.html" class="text-[11px] font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-xl flex items-center gap-1.5 shadow transition">
+                <i class="fas fa-calendar-check text-sm"></i> จองคิวด่วน
             </a></div>
         </div>
     </nav>
@@ -508,15 +508,21 @@
     <div id="seo-content-zone" class="no-print"></div>
     <div id="review-content-zone" class="no-print"></div>
 
-    <div id="floating-promo" class="fixed bottom-6 right-6 z-50 max-w-xs bg-gradient-to-r from-amber-500 to-orange-500 text-white p-4 rounded-2xl shadow-2xl border border-amber-400 no-print transition-all duration-300 transform hover:scale-105 flex items-start gap-3 animate-bounce">
+    <div id="floating-promo" class="promo-hop fixed bottom-6 right-6 z-50 max-w-xs bg-gradient-to-r from-amber-500 to-orange-500 text-white p-4 rounded-2xl shadow-2xl border border-amber-400 no-print transition-all duration-300 transform hover:scale-105 flex items-start gap-3">
+        <style>
+            /* เด้ง 3 ครั้งตอนเปิดหน้าแล้วหยุด ไม่กวนการอ่าน */
+            @keyframes promoHop { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+            .promo-hop { animation: promoHop .9s ease-in-out .8s 3; }
+            @media (prefers-reduced-motion: reduce) { .promo-hop { animation: none; } }
+        </style>
         <button onclick="closePromo()" class="absolute -top-2 -right-2 bg-slate-800 text-white w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold hover:bg-slate-900 shadow">✕</button>
-        <a href="https://lin.ee/Vvo5Bdw" target="_blank" class="flex gap-2 items-center">
+        <a href="booking.html?svc=wall&amp;units=3" class="flex gap-2 items-center">
             <div class="bg-white text-orange-600 p-2.5 rounded-xl text-xl shrink-0 shadow-inner flex items-center justify-center">
                 <i class="fas fa-fire text-red-500"></i>
             </div>
             <div class="text-left space-y-1">
                 <strong class="block text-xs font-black uppercase tracking-wider text-yellow-200 leading-tight">📢 ด่วน! โปรโมชั่นเฉพาะลูกค้าตามบ้าน</strong>
-                <p class="text-[11px] font-bold leading-tight text-white">ล้าง 3 ชุดขึ้นไปราคาพิเศษ พร้อมรับประกัน 3 เดือนทักเลยจ้า</p>
+                <p class="text-[11px] font-bold leading-tight text-white">ล้าง 3 ชุดขึ้นไปราคาพิเศษ พร้อมรับประกัน 3 เดือน <span class="inline-block mt-1 bg-white text-orange-600 px-2 py-0.5 rounded-lg font-black">📅 จองคิวรับโปรเลย</span></p>
             </div>
         </a>
     </div>
