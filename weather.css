@@ -9,6 +9,7 @@
 .wx-head span { font-weight: 800; color: #0369a1; font-size: .95rem; }
 .wx-head small { color: #64748b; font-size: .78rem; font-weight: 600; }
 .wx-tip { margin: .35rem 0 0; color: #1e293b; font-size: .92rem; overflow-wrap: anywhere; }
+.wx-end { margin: .45rem 0 0; color: #c2410c; font-weight: 800; font-size: .88rem; }
 .wx-act { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
 .wx-act > * { font: inherit; font-size: .8rem; font-weight: 700; border-radius: 999px; padding: .35rem .8rem; cursor: pointer; text-decoration: none; }
 .wx-next { background: #f0f9ff; color: #0369a1; border: 1px solid #bae6fd; }

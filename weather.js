@@ -86,6 +86,7 @@
           '<p class="wx-kicker">💡 เกร็ดความรู้จากช่างไน</p>' +
           '<p class="wx-head"><span>' + set.icon + ' ' + set.label + '</span><small>' + esc(feel) + '</small></p>' +
           '<p class="wx-tip" id="wxTip">' + esc(set.tips[i]) + '</p>' +
+          '<p class="wx-end">🛠️ แต่ถ้าทำตามนี้แล้วยังไม่เย็น เรียกช่างเลยจ้า</p>' +
           '<div class="wx-act">' +
             '<button type="button" class="wx-next" id="wxNext">💡 เคล็ดลับถัดไป</button>' +
             '<a class="wx-book" href="booking.html">📅 จองคิวช่าง</a>' +
