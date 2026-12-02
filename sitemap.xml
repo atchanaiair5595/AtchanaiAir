@@ -30,6 +30,13 @@
     <priority>0.8</priority>
   </url>
 
+  <!-- หน้าสารพัดช่างรอบ มทส. -->
+  <url>
+    <loc>https://www.atchanaiair-korat.com/service_handyman.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <!-- หน้ารวมผลงาน -->
   <url>
     <loc>https://www.atchanaiair-korat.com/service_portfolio.html</loc>
