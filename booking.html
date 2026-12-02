@@ -221,6 +221,13 @@
             box.appendChild(b);
         }
 
+        // ชื่อปุ่มสำหรับโปรแกรมอ่านหน้าจอ: ตัดอิโมจิออก อ่านแค่ข้อความ
+        [].forEach.call(document.querySelectorAll('.opt'), function (b) {
+            var sm = b.querySelector('small'), main = '';
+            [].forEach.call(b.childNodes, function (n) { if (n.nodeType === 3) main += n.textContent; });
+            var t = (main + (sm ? ' ' + sm.textContent : '')).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '').replace(/\s+/g, ' ').trim();
+            b.setAttribute('aria-label', t);
+        });
         function single(groupId, key) {
             $(groupId).addEventListener('click', function (e) {
                 var btn = e.target.closest('button'); if (!btn) return;
