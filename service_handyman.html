@@ -43,19 +43,50 @@
   }
 }
     </script>
+    <link rel="stylesheet" href="menu.css">
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
 
     <nav class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
         <div class="max-w-5xl mx-auto px-4 py-3 flex justify-between items-center gap-3">
+            <div class="s-brand"><button type="button" class="s-burger" id="siteMenuBtn" aria-label="เปิดเมนูบริการ" aria-controls="siteMenu" aria-expanded="false"><span></span><span></span><span></span></button>
             <a href="index.html" class="font-black text-slate-900 text-base flex items-center gap-2">
                 <span class="text-blue-600"><i class="fas fa-snowflake"></i></span> ร้านอัชนัยแอร์ โคราช
-            </a>
+            </a></div>
             <a href="index.html" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg transition shrink-0">
                 <i class="fas fa-arrow-left mr-1"></i> กลับหน้าแรก
             </a>
         </div>
     </nav>
+    <!-- ===== เมนูหลัก (เริ่ม) : ข้อความเหมือนกันทุกหน้า หน้าตาอยู่ในไฟล์สไตล์ของเมนู ===== -->
+    <div class="s-overlay" data-menu-close></div>
+    <aside class="s-menu" id="siteMenu" aria-hidden="true" aria-label="เมนูบริการ">
+        <div class="s-menu__head">
+            <span class="s-menu__title">❄️ ร้านอัชนัยแอร์ โคราช</span>
+            <button type="button" class="s-menu__close" data-menu-close aria-label="ปิดเมนู">✕</button>
+        </div>
+        <p class="s-menu__label">บริการหลัก</p>
+        <nav class="s-main" aria-label="บริการหลัก">
+            <a href="service_clean.html"><span class="s-ico">🧼</span><span>ล้างแอร์<small>เริ่มต้น 500 บาท ประกัน 3 เดือน</small></span></a>
+            <a href="https://lin.ee/Vvo5Bdw" target="_blank" rel="noopener"><span class="s-ico">🔧</span><span>ซ่อมแอร์<small>แจ้งอาการทาง LINE ประเมินฟรี</small></span></a>
+            <a href="service_install.html"><span class="s-ico">🛠️</span><span>ติดตั้ง / ย้ายแอร์<small>เริ่มต้น 2,500 บาท</small></span></a>
+            <a href="service_install.html#tradein"><span class="s-ico">♻️</span><span>รับซื้อแอร์เก่า<small>ตีเทิร์นได้ รับถึงบ้าน</small></span></a>
+        </nav>
+        <p class="s-menu__label">อื่น ๆ</p>
+        <nav class="s-more" aria-label="เมนูอื่น ๆ">
+            <a href="service_handyman.html">🏠 สารพัดช่างรอบ มทส.</a>
+            <a href="index.html#quoter">📋 คำนวณใบเสนอราคา</a>
+            <a href="service_portfolio.html">📂 ผลงาน</a>
+            <a href="atnews_library.html">📚 บทความสาระแอร์</a>
+            <a href="at_review.html">⭐ รีวิวลูกค้า</a>
+            <a href="index.html">🏡 หน้าแรก</a>
+        </nav>
+        <a class="s-menu__cta" href="https://lin.ee/Vvo5Bdw" target="_blank" rel="noopener">💬 จองคิวทาง LINE</a>
+        <p class="s-menu__tel">โทร <a href="tel:0657893239">065-789-3239</a> · <a href="tel:0916695595">091-669-5595</a></p>
+    </aside>
+    <script src="menu.js" defer></script>
+    <!-- ===== เมนูหลัก (จบ) ===== -->
+
 
     <header class="bg-gradient-to-b from-emerald-50 via-slate-50 to-white pt-8 pb-6 px-4 text-center">
         <div class="max-w-3xl mx-auto">

@@ -1,0 +1,53 @@
+/* =========================================================
+   เมนูหลักของเว็บ (ปุ่ม ☰ + แถบเมนูด้านข้าง) — ใช้ร่วมกันทุกหน้า
+   แก้รายการเมนู: แก้ในบล็อก "เมนูหลัก" ของแต่ละหน้า (ข้อความเหมือนกันทุกหน้า)
+   ========================================================= */
+.s-brand { display: flex; align-items: center; gap: 0.6rem; min-width: 0; }
+.s-burger {
+    flex: 0 0 auto; width: 2.5rem; height: 2.5rem; border-radius: 0.75rem;
+    border: 1px solid #e2e8f0; background: #fff; color: #0f172a; cursor: pointer;
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+}
+.s-burger span { display: block; width: 18px; height: 2px; border-radius: 2px; background: currentColor; }
+.s-burger:hover { background: #f1f5f9; }
+
+.s-overlay {
+    position: fixed; inset: 0; z-index: 60; background: rgba(15, 23, 42, 0.5);
+    opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0.2s;
+}
+.s-menu {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 61;
+    width: min(19rem, 86vw); background: #fff; overflow-y: auto;
+    box-shadow: 10px 0 30px -10px rgba(15, 23, 42, 0.4);
+    transform: translateX(-102%); visibility: hidden; transition: transform 0.25s ease, visibility 0.25s;
+    font-family: 'Sarabun', sans-serif; padding: 1rem 1rem 1.5rem;
+}
+.s-menu, .s-menu * { line-height: 1.45 !important; letter-spacing: 0 !important; box-sizing: border-box; }
+.s-open .s-overlay { opacity: 1; visibility: visible; }
+.s-open .s-menu { transform: none; visibility: visible; }
+.s-open { overflow: hidden; }
+
+.s-menu__head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.75rem; }
+.s-menu__title { font-weight: 800; font-size: 1.05rem; color: #0f172a; }
+.s-menu__close { width: 2.25rem; height: 2.25rem; border: 0; border-radius: 0.6rem; background: #f1f5f9; color: #334155; font-size: 1.1rem; cursor: pointer; }
+.s-menu__label { font-size: 0.72rem; font-weight: 800; color: #94a3b8; text-transform: uppercase; margin: 1rem 0 0.4rem; }
+.s-menu a { text-decoration: none; }
+.s-main a {
+    display: flex; align-items: center; gap: 0.75rem; padding: 0.8rem 0.9rem; margin-bottom: 0.45rem;
+    border-radius: 0.9rem; background: #eff6ff; border: 1px solid #dbeafe;
+    color: #0f172a; font-weight: 800; font-size: 1.02rem;
+}
+.s-main a:hover { background: #dbeafe; }
+.s-main a small { display: block; font-weight: 400; font-size: 0.75rem; color: #64748b; }
+.s-main .s-ico { flex: 0 0 auto; font-size: 1.4rem; }
+.s-more a { display: block; padding: 0.55rem 0.9rem; border-radius: 0.6rem; color: #334155; font-weight: 600; font-size: 0.92rem; }
+.s-more a:hover { background: #f1f5f9; }
+.s-menu__cta {
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 1rem; padding: 0.8rem;
+    border-radius: 0.9rem; background: #059669; color: #fff; font-weight: 800;
+}
+.s-menu__tel { text-align: center; margin-top: 0.6rem; font-size: 0.85rem; color: #64748b; }
+.s-menu__tel a { color: #2563eb; font-weight: 700; }
+
+@media print { .s-burger, .s-overlay, .s-menu { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .s-menu, .s-overlay { transition: none; } }
