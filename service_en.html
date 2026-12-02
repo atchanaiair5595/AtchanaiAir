@@ -7,6 +7,9 @@
     <title>Aircon Cleaning & Repair near SUT, Korat (Nakhon Ratchasima) | Atchanai Air</title>
     <meta name="description" content="Air conditioner cleaning from 500 baht, repair and installation near Suranaree University of Technology (SUT), Korat. Book and pay by LINE chat; English-friendly. 3-month cleaning warranty.">
     <link rel="canonical" href="https://www.atchanaiair-korat.com/service_en.html">
+    <link rel="alternate" hreflang="th" href="https://www.atchanaiair-korat.com/">
+    <link rel="alternate" hreflang="en" href="https://www.atchanaiair-korat.com/service_en.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.atchanaiair-korat.com/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.atchanaiair-korat.com/service_en.html">
     <meta property="og:title" content="Aircon Cleaning &amp; Repair near SUT, Korat | Atchanai Air">
@@ -95,7 +98,7 @@
                 <button type="button" class="s-burger" id="siteMenuBtn" aria-label="Open menu" aria-controls="siteMenu" aria-expanded="false"><span></span><span></span><span></span></button>
                 <a href="index.html" class="top__name">❄️ ร้านอัชนัยแอร์ โคราช</a>
             </div>
-            <a class="top__line" href="https://lin.ee/Vvo5Bdw" target="_blank" rel="noopener">Book on LINE</a>
+            <div class="lang-wrap"><a class="lang-btn" href="index.html" hreflang="th" lang="th" aria-label="ภาษาไทย">🇹🇭 <span>TH</span></a><a class="top__line" href="https://lin.ee/Vvo5Bdw" target="_blank" rel="noopener">Book on LINE</a></div>
         </div>
     </header>
     <!-- ===== เมนูหลัก (เริ่ม) : ข้อความเหมือนกันทุกหน้า หน้าตาอยู่ในไฟล์สไตล์ของเมนู ===== -->
@@ -156,15 +159,52 @@
             <p class="src">Cleaning comes with a 3-month warranty from the day the work is finished. Prices may vary with the site; we confirm the price before starting.</p>
         </section>
 
-        <section class="card">
-            <h2 style="text-align:left">📋 How to book</h2>
-            <ol style="padding-left:1.2rem; font-size:.9rem; color:#475569; margin-top:.5rem">
-                <li>Send us a message on LINE with your location (a Google Maps pin is perfect), photos of the aircon, and what you need.</li>
-                <li>We reply with the price and an available time.</li>
-                <li>Pay by bank transfer in advance, or pay on the day.</li>
-                <li>The technician arrives; you just open the door and show the way.</li>
-            </ol>
+        <section class="card" id="book">
+            <h2 style="text-align:left">📋 Book a technician</h2>
+            <p style="font-size:.88rem;color:#475569;margin-top:.3rem">Fill in what you can, then tap <b>Send via LINE</b>. Your details open in a chat with our shop, ready to send. Nothing is stored on this website.</p>
+            <div class="form" id="enForm" style="margin-top:.9rem">
+                <label>Your name *<input type="text" id="f_name" maxlength="60" autocomplete="name"></label>
+                <label>Your phone / WhatsApp<input type="tel" id="f_phone" maxlength="30" autocomplete="tel"></label>
+                <label>Thai-speaking contact (name and phone)<input type="text" id="f_thai" maxlength="80" placeholder="Optional: a friend, landlord or building staff"></label>
+                <label>Location *<input type="text" id="f_loc" maxlength="200" placeholder="Google Maps link, building name, room number"></label>
+                <div class="row2">
+                    <label>Service
+                        <select id="f_service">
+                            <option>Aircon cleaning</option>
+                            <option>Repair</option>
+                            <option>Install / move</option>
+                            <option>Sell old aircon</option>
+                            <option>Other</option>
+                        </select>
+                    </label>
+                    <label>Units<input type="number" id="f_units" min="1" max="50" value="1" inputmode="numeric"></label>
+                </div>
+                <label>Problem or details<input type="text" id="f_problem" maxlength="300" placeholder="e.g. not cooling, water dripping, noisy"></label>
+                <label>Anything we should be careful about?<input type="text" id="f_care" maxlength="300" placeholder="e.g. pets, fragile items, parking, gate code"></label>
+                <label>Preferred date and time<input type="text" id="f_when" maxlength="80" placeholder="e.g. Sat 14 Dec, morning"></label>
+                <label>Payment
+                    <select id="f_pay">
+                        <option>Bank transfer in advance</option>
+                        <option>Pay on the day</option>
+                    </select>
+                </label>
+                <p class="warn" id="f_msg" hidden></p>
+                <a class="btn" id="f_line" href="https://lin.ee/Vvo5Bdw" target="_blank" rel="noopener" style="justify-content:center">💬 Send via LINE</a>
+                <button type="button" id="f_copy" style="font:inherit;font-weight:700;border:1px solid #cbd5e1;background:#fff;border-radius:1rem;padding:.7rem;cursor:pointer">📋 Copy my details</button>
+            </div>
         </section>
+
+        <section class="card">
+            <h2 style="text-align:left">💡 Tips for a smooth visit</h2>
+            <ul style="padding-left:1.2rem; font-size:.9rem; color:#475569; margin-top:.5rem">
+                <li><b>Share your location in LINE:</b> in our chat, tap <b>+</b> → <b>Location</b> and send your pin.</li>
+                <li><b>Add a Thai-speaking contact</b> if you have one, so the technician can call them if needed.</li>
+                <li><b>Send photos</b> of the aircon, its model label, and where it is installed.</li>
+                <li><b>On the day</b>, just open the door and show the technician where the aircon is. You can pay by bank transfer in advance.</li>
+                <li><b>No LINE?</b> Tap <b>Copy my details</b> and send them by SMS to +66 65 789 3239.</li>
+            </ul>
+        </section>
+
 
         <section class="card">
             <h2 style="text-align:left">💳 Payment</h2>
@@ -177,6 +217,42 @@
         </div>
     </main>
 
+    <script>
+    (function () {
+        'use strict';
+        const $ = (id) => document.getElementById(id);
+        const v = (id) => $(id).value.trim();
+        function message() {
+            return [
+                'Booking request (English website)',
+                'Name: ' + v('f_name'),
+                v('f_phone') && 'Phone/WhatsApp: ' + v('f_phone'),
+                v('f_thai') && 'Thai-speaking contact: ' + v('f_thai'),
+                'Location: ' + v('f_loc'),
+                'Service: ' + v('f_service') + ' x ' + (v('f_units') || '1'),
+                v('f_problem') && 'Details: ' + v('f_problem'),
+                v('f_care') && 'Please be careful: ' + v('f_care'),
+                v('f_when') && 'Preferred time: ' + v('f_when'),
+                'Payment: ' + v('f_pay')
+            ].filter(Boolean).join('\n');
+        }
+        function ok() {
+            const good = v('f_name') && v('f_loc');
+            $('f_msg').hidden = !!good;
+            $('f_msg').textContent = 'Please add your name and location.';
+            return !!good;
+        }
+        $('f_line').addEventListener('click', (e) => {
+            if (!ok()) { e.preventDefault(); return; }
+            $('f_line').href = 'https://line.me/R/oaMessage/@195qaimc/?' + encodeURIComponent(message());
+        });
+        $('f_copy').addEventListener('click', async () => {
+            if (!ok()) return;
+            try { await navigator.clipboard.writeText(message()); $('f_copy').textContent = '✅ Copied'; }
+            catch (err) { window.prompt('Copy your details:', message()); }
+        });
+    })();
+    </script>
     <footer class="foot">
         Atchanai Air – SUT Branch · 357 Moo 7, Suranari Subdistrict, Mueang Nakhon Ratchasima, Nakhon Ratchasima 30000<br>
         Bookings by chat or phone 7:00–20:00 · Technicians on site 8:00–17:00 · <a href="index.html">ภาษาไทย</a>

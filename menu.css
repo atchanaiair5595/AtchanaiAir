@@ -51,3 +51,13 @@
 
 @media print { .s-burger, .s-overlay, .s-menu { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { .s-menu, .s-overlay { transition: none; } }
+
+/* ปุ่มเปลี่ยนภาษา (มุมบนขวา) */
+.lang-wrap { display: flex; align-items: center; gap: 0.4rem; flex: 0 0 auto; }
+.lang-btn {
+    font-family: 'Sarabun', sans-serif; font-size: 12px; font-weight: 800; line-height: 1.2 !important;
+    padding: 0.4rem 0.5rem; border: 1px solid #e2e8f0; border-radius: 0.6rem;
+    background: #fff; color: #0f172a; text-decoration: none; white-space: nowrap;
+}
+.lang-btn:hover { background: #f1f5f9; }
+@media (max-width: 359px) { .lang-btn span { display: none; } }
