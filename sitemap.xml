@@ -23,6 +23,13 @@
     <priority>0.8</priority>
   </url>
 
+  <!-- หน้าบริการติดตั้งแอร์ -->
+  <url>
+    <loc>https://www.atchanaiair-korat.com/service_install.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <!-- หน้ารวมผลงาน -->
   <url>
     <loc>https://www.atchanaiair-korat.com/service_portfolio.html</loc>
