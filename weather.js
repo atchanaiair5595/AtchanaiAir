@@ -74,7 +74,7 @@
 
   function render(w, demoKey) {
     var key = demoKey || pick(w), set = TIPS[key], i = Math.floor(Date.now() / 36e5) % set.tips.length;
-    var feel = w.temp == null ? 'เกร็ดความรู้ประจำวัน' : 'โคราชตอนนี้ ' + Math.round(w.temp) + '°' + (w.rh ? ' · ชื้น ' + Math.round(w.rh) + '%' : '');
+    var feel = w.temp == null ? 'เกร็ดความรู้ประจำวัน' : 'โคราชตอนนี้ <b>' + Math.round(w.temp) + '°</b>' + (w.rh ? '<em>💧 ความชื้น ' + Math.round(w.rh) + '%</em>' : '');
     box.innerHTML =
       '<div class="wx-card">' +
         '<div class="wx-ava">' +
@@ -84,7 +84,7 @@
         '</div>' +
         '<div class="wx-bubble" aria-live="polite">' +
           '<p class="wx-kicker">💡 เกร็ดความรู้จากช่างไน</p>' +
-          '<p class="wx-head"><span>' + set.icon + ' ' + set.label + '</span><small>' + esc(feel) + '</small></p>' +
+          '<p class="wx-head"><span>' + set.icon + ' ' + set.label + '</span><small>' + feel + '</small></p>' +
           '<p class="wx-tip" id="wxTip">' + esc(set.tips[i]) + '</p>' +
           '<p class="wx-end">🛠️ แต่ถ้าทำตามนี้แล้วยังไม่เย็น เรียกช่างเลยจ้า</p>' +
           '<div class="wx-act">' +
