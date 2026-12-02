@@ -78,6 +78,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="quote.css">
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased tracking-wide">
 
@@ -264,141 +265,107 @@
         </div>
     </header>
 
-    <section id="quoter" class="py-12 px-4 bg-slate-100 no-print">
-        <div class="max-w-4xl mx-auto bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
-            <h2 class="text-xl font-black text-slate-900 text-center leading-tight">📋 ระบบออกใบเสนอราคาอัตโนมัติ</h2>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">ชื่อของลูกค้า / ชื่อหน่วยงาน:</label>
-                    <input type="text" id="clientName" oninput="calculateTotal()" placeholder="ระบุชื่อผู้รับบริการ" class="w-full text-sm p-2 border border-slate-300 rounded-lg">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">เบอร์โทรศัพท์ติดต่อ:</label>
-                    <input type="text" id="clientPhone" oninput="calculateTotal()" placeholder="ระบุเบอร์โทร" class="w-full text-sm p-2 border border-slate-300 rounded-lg">
-                </div>
-            </div>
+    <!-- ===== ระบบใบเสนอราคา (เริ่ม) : หน้าตาทั้งหมดอยู่ใน quote.css / ราคาอยู่ใน quote.js ===== -->
+    <section id="quoter" class="q-wrap">
+        <div class="q-form no-print">
+            <h2 class="q-form__title">📋 ระบบออกใบเสนอราคาอัตโนมัติ</h2>
+            <p class="q-form__hint">เลือกจำนวนเครื่อง ระบบจะคิดราคามาตรฐานของร้านให้ทันที แล้วบันทึกเป็น PDF หรือส่งอีเมลได้เลย</p>
 
-            <div class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
-                <div class="flex justify-between items-center text-xs py-1">
-                    <span class="font-bold text-slate-700">แอร์ติดผนัง (Wall Type) - 500 บ.</span>
-                    <input type="number" id="qtyWall" min="0" value="0" oninput="calculateTotal()" class="w-20 text-center text-sm p-1 border rounded">
-                </div>
-                <div class="flex justify-between items-center text-xs py-1">
-                    <span class="font-bold text-slate-700">แอร์แขวนใต้ฝ้า (Ceiling Type) - 800 บ.</span>
-                    <input type="number" id="qtyCeiling" min="0" value="0" oninput="calculateTotal()" class="w-20 text-center text-sm p-1 border rounded">
-                </div>
-                <div class="flex justify-between items-center text-xs py-1">
-                    <span class="font-bold text-slate-700">แอร์ฝังฝ้าสี่ทิศทาง (Cassette Type) - 1,500 บ.</span>
-                    <input type="number" id="qtyCassette" min="0" value="0" oninput="calculateTotal()" class="w-20 text-center text-sm p-1 border rounded">
-                </div>
-            </div>
-
-            <div class="bg-amber-50/50 p-4 rounded-xl border border-amber-200 space-y-2">
-                <h4 class="text-xs font-black text-amber-900 mb-1 leading-tight"><i class="fas fa-plus-circle"></i> เพิ่มรายการบริการเพิ่มเติมด้วยตนเอง</h4>
-                <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
-                    <input type="text" id="customName" placeholder="ชื่อรายการ เช่น ซ่อมแอร์รั่ว" class="text-xs p-2 bg-white border border-slate-300 rounded-lg sm:col-span-2">
-                    <input type="number" id="customPrice" placeholder="ราคา/หน่วย" class="text-xs p-2 bg-white border border-slate-300 rounded-lg">
-                    <input type="number" id="customQty" value="1" min="1" placeholder="จำนวน" class="text-xs p-2 bg-white border border-slate-300 rounded-lg">
-                </div>
-                <button onclick="addCustomItem()" class="text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white py-1.5 px-4 rounded-lg transition">เพิ่มเข้าตารางบิล</button>
-            </div>
-
-            <div class="flex justify-center gap-6 text-xs font-bold border-t border-slate-100 pt-4 flex-wrap gap-y-2">
-                <label class="flex items-center gap-1.5 cursor-pointer text-slate-700">
-                    <input type="radio" name="vatToggle" value="no" checked onchange="calculateTotal()" class="text-blue-600"> ไม่คิดภาษีมูลค่าเพิ่ม (ราคากลางรวม)
+            <div class="q-fields">
+                <label class="q-field">ชื่อลูกค้า / ชื่อหน่วยงาน
+                    <input type="text" id="clientName" maxlength="80" placeholder="ระบุชื่อผู้รับบริการ" autocomplete="organization">
                 </label>
-                <label class="flex items-center gap-1.5 cursor-pointer text-slate-700">
-                    <input type="radio" name="vatToggle" value="yes" onchange="calculateTotal()" class="text-blue-600"> คิดภาษีมูลค่าเพิ่ม VAT 7% (ออกใบกำกับภาษี)
+                <label class="q-field">เบอร์โทรศัพท์ติดต่อ
+                    <input type="tel" id="clientPhone" maxlength="20" placeholder="ระบุเบอร์โทร" autocomplete="tel">
                 </label>
             </div>
 
-            <div class="text-center pt-2">
-                <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-6 rounded-xl text-xs inline-flex items-center gap-2 shadow-md transition">
-                    <i class="fas fa-print"></i> สั่งพิมพ์ใบเสนอราคาฉบับนี้
-                </button>
+            <!-- รายการและราคาถูกสร้างจากตาราง PRICE_LIST ใน quote.js (แก้ราคาที่เดียว) -->
+            <div id="qItems" class="q-items"></div>
+
+            <div class="q-group q-custom">
+                <p class="q-group__title">➕ เพิ่มรายการอื่นด้วยตนเอง</p>
+                <div class="q-custom__row">
+                    <input type="text" id="customName" maxlength="80" placeholder="ชื่อรายการ เช่น ซ่อมแอร์รั่ว" aria-label="ชื่อรายการ">
+                    <input type="number" id="customPrice" min="0" step="1" inputmode="decimal" placeholder="ราคา/หน่วย" aria-label="ราคาต่อหน่วย">
+                    <input type="number" id="customQty" min="1" max="99" step="1" value="1" inputmode="numeric" aria-label="จำนวน">
+                    <button type="button" id="qBtnAdd" class="q-btn q-btn--add">เพิ่มเข้าใบเสนอราคา</button>
+                </div>
+                <p id="customMsg" class="q-custom__msg" role="status"></p>
+                <ul id="customList" class="q-custom__list"></ul>
             </div>
+
+            <div class="q-vat">
+                <label><input type="radio" name="vatToggle" value="no" checked> ไม่คิดภาษีมูลค่าเพิ่ม</label>
+                <label><input type="radio" name="vatToggle" value="yes"> คิด VAT 7% (ออกใบกำกับภาษี)</label>
+            </div>
+
+            <div class="q-actions">
+                <button type="button" id="qBtnPdf" class="q-btn q-btn--primary" disabled>🖨️ พิมพ์ / บันทึกเป็น PDF</button>
+                <button type="button" id="qBtnMail" class="q-btn q-btn--ghost" disabled>✉️ ส่งรายการทางอีเมล</button>
+            </div>
+            <p class="q-form__note">บนมือถือ: กดปุ่มพิมพ์ แล้วเลือกเครื่องพิมพ์เป็น “บันทึกเป็น PDF”</p>
         </div>
-    </section>
 
-    <section class="max-w-4xl mx-auto px-4 py-6">
-        <div class="print-card p-6 md:p-10 border border-slate-300 rounded-2xl bg-white text-black shadow-lg space-y-4">
-            
-            <div class="flex flex-col sm:flex-row justify-between items-start border-b-2 border-blue-600 pb-5 gap-4">
-                <div class="shrink-0 bg-white p-1 rounded">
-                    <img src="https://i.ibb.co/g5RX9XB/LOGO2025.webp" alt="โลโก้ อัชนัยแอร์" class="h-16 w-auto object-contain block bg-white">
-                </div>
-                <div class="flex-1 sm:pl-4 space-y-1.5 text-slate-900">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <h2 class="text-base md:text-xl font-black text-blue-600 tracking-tight leading-tight">อัชนัยแอร์ (สำนักงานใหญ่)</h2>
-                        <span class="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1 rounded whitespace-nowrap">ใบเสนอราคา / ใบแจ้งราคากลาง</span>
+        <div class="q-card" id="qCard">
+            <div class="q-head">
+                <img class="q-head__logo" src="https://i.ibb.co/g5RX9XB/LOGO2025.webp" alt="โลโก้ อัชนัยแอร์" width="160" height="64">
+                <div class="q-head__info">
+                    <div class="q-head__row">
+                        <h2 class="q-head__name">อัชนัยแอร์ (สำนักงานใหญ่)</h2>
+                        <span class="q-head__badge">ใบเสนอราคา / ใบแจ้งราคากลาง</span>
                     </div>
-                    <p class="text-xs text-slate-700 font-medium leading-relaxed">357 หมู่ 7 ตำบลสุรนารี อำเภอเมือง จังหวัดนครราชสีมา 30000</p>
-                    <p class="text-xs text-slate-700 font-bold">โทรศัพท์: 091-669-5595, 065-789-3239</p>
-                    <p class="text-xs text-slate-500 font-medium">เว็บไซต์: www.atchanaiair-korat.com</p>
-                    <p class="text-[11px] text-blue-800 font-semibold italic pt-0.5 tracking-wide leading-relaxed">
-                        รวดเร็ว ซื่อสัตย์ คุ้มค่า ได้มาตรฐาน | เรื่องแอร์เรียก...อัชนัยแอร์
-                    </p>
+                    <p>357 หมู่ 7 ตำบลสุรนารี อำเภอเมือง จังหวัดนครราชสีมา 30000</p>
+                    <p><strong>โทรศัพท์: 091-669-5595, 065-789-3239</strong></p>
+                    <p class="q-muted">เว็บไซต์: www.atchanaiair-korat.com</p>
+                    <p class="q-head__slogan">รวดเร็ว ซื่อสัตย์ คุ้มค่า ได้มาตรฐาน | เรื่องแอร์เรียก...อัชนัยแอร์</p>
                 </div>
             </div>
 
-            <div class="mt-5 pt-1 grid grid-cols-1 sm:grid-cols-12 justify-between items-start gap-3 border-b border-dashed border-slate-200 pb-5">
-                <div class="sm:col-span-7 text-xs space-y-2">
-                    <p class="text-slate-800"><strong>เรียนลูกค้า / หน่วยงาน:</strong> <span id="previewClientName" class="font-bold text-slate-900">-</span></p>
-                    <p class="text-slate-800"><strong>เบอร์โทรติดต่อลูกค้า:</strong> <span id="previewClientPhone" class="font-bold text-slate-900">-</span></p>
+            <div class="q-meta">
+                <div class="q-meta__client">
+                    <p><strong>เรียนลูกค้า / หน่วยงาน:</strong> <span id="previewClientName">-</span></p>
+                    <p><strong>เบอร์โทรติดต่อลูกค้า:</strong> <span id="previewClientPhone">-</span></p>
                 </div>
-                <div class="sm:col-span-5 text-xs sm:text-right space-y-1.5 text-slate-600 font-medium">
-                    <p><strong>เลขที่เอกสาร:</strong> <span id="docNumber" class="font-mono text-slate-900 font-bold tracking-wider">-</span></p>
-                    <p><strong>วันที่ออกเอกสาร:</strong> <span id="docDate" class="text-slate-900 font-bold">-</span></p>
-                    <p class="text-slate-900 font-bold bg-blue-50 sm:bg-transparent inline-block sm:block px-2 py-0.5 sm:p-0 rounded mt-1 sm:mt-0">
-                        <i class="fas fa-wallet text-blue-600 mr-1 sm:hidden"></i>เงื่อนไขการชำระเงิน: เงินสด/โอน (ทันทีหลังงานเสร็จ)
-                    </p>
+                <div class="q-meta__doc">
+                    <p><strong>เลขที่เอกสาร:</strong> <span id="docNumber">-</span></p>
+                    <p><strong>วันที่ออกเอกสาร:</strong> <span id="docDate">-</span></p>
+                    <p><strong>เงื่อนไขการชำระเงิน:</strong> เงินสด/โอน (ทันทีหลังงานเสร็จ)</p>
                 </div>
             </div>
 
-            <table class="w-full text-xs mt-6 border-collapse">
+            <table class="q-table">
                 <thead>
-                    <tr class="border-b border-slate-300 bg-slate-50 font-bold text-slate-700">
-                        <th class="p-3.5 text-left bg-slate-100/50 rounded-tl-lg">รายละเอียดรายการบริการงานแอร์</th>
-                        <th class="p-3.5 text-right bg-slate-100/50 w-28">ราคา/หน่วย</th>
-                        <th class="p-3.5 text-center bg-slate-100/50 w-20">จำนวน</th>
-                        <th class="p-3.5 text-right bg-slate-100/50 w-32 rounded-tr-lg">รวมเงิน (บาท)</th>
+                    <tr>
+                        <th class="q-col-name">รายละเอียดรายการบริการงานแอร์</th>
+                        <th class="q-col-num">ราคา/หน่วย</th>
+                        <th class="q-col-qty">จำนวน</th>
+                        <th class="q-col-num">รวมเงิน (บาท)</th>
                     </tr>
                 </thead>
-                <tbody id="invoiceItemsTable" class="divide-y divide-slate-200/80">
-                </tbody>
+                <tbody id="invoiceItemsTable"></tbody>
             </table>
 
-            <div class="mt-6 border-t-2 border-slate-200 pt-4 flex justify-end">
-                <div class="w-72 text-xs space-y-2.5">
-                    <div class="flex justify-between text-slate-600">
-                        <span class="font-medium">รวมเป็นเงินสุทธิ (Subtotal):</span>
-                        <span id="valSubtotal" class="font-mono font-bold text-slate-900 tracking-wide">0.00</span>
-                    </div>
-                    <div class="flex justify-between text-slate-600">
-                        <span class="font-medium">ภาษีมูลค่าเพิ่ม (VAT 7%):</span>
-                        <span id="valVat" class="font-mono font-bold text-slate-900 tracking-wide">0.00</span>
-                    </div>
-                    <div class="flex justify-between font-black text-slate-900 border-t border-slate-200 pt-2.5">
-                        <span class="text-sm">จำนวนเงินทั้งสิ้น:</span>
-                        <span id="valTotal" class="text-blue-600 font-mono font-black text-base tracking-wide">0.00</span>
-                    </div>
-                </div>
+            <div class="q-sum">
+                <div class="q-sum__row"><span>รวมเป็นเงิน (Subtotal):</span><span id="valSubtotal">0.00</span></div>
+                <div class="q-sum__row"><span>ภาษีมูลค่าเพิ่ม (VAT 7%):</span><span id="valVat">0.00</span></div>
+                <div class="q-sum__row q-sum__row--total"><span>จำนวนเงินทั้งสิ้น:</span><span id="valTotal">0.00</span></div>
             </div>
 
-            <div class="mt-8 pt-6 border-t border-slate-200 flex flex-row items-center gap-6">
-                <div class="w-16 h-24 shrink-0 overflow-hidden rounded border border-slate-300 shadow-sm">
-                    <img src="https://i.ibb.co/RG62KxHr/Thao-Wessuwan.jpg" alt="ผ้ายันต์ท้าวเวสสุวรรณ ร้านอัชนัยแอร์" class="w-full h-full object-cover">
-                </div>
-                <div class="text-left space-y-1.5 text-slate-800">
-                    <p class="font-black text-blue-700 text-sm">" ทางร้านหวังเป็นอย่างยิ่งว่าจะได้รับใช้ท่านในโอกาสนี้ 🙏 "</p>
-                    <p class="font-bold text-xs">รวดเร็ว ซื่อสัตย์ คุ้มค่า ได้มาตรฐาน | เรื่องแอร์...เรียกอัชนัยแอร์</p>
-                    <p class="text-xs">โทร: 091-669-5595, 065-789-3239 | LINE official: @195QAIMC</p>
+            <p class="q-disclaimer">ใบเสนอราคาเบื้องต้นจากระบบอัตโนมัติหน้าเว็บไซต์ ราคาจริงอาจเปลี่ยนแปลงตามสภาพหน้างาน</p>
+            <p class="q-disclaimer q-disclaimer--line">หากต้องการเรทราคาพิเศษ หรือต้องการยืนยันราคาจากทางร้าน สามารถทัก LINE ทางร้านได้เลยค่ะ (LINE: @195QAIMC)</p>
+
+            <div class="q-foot">
+                <img class="q-foot__img" src="https://i.ibb.co/RG62KxHr/Thao-Wessuwan.jpg" alt="ผ้ายันต์ท้าวเวสสุวรรณ ร้านอัชนัยแอร์" width="64" height="96" loading="lazy">
+                <div>
+                    <p class="q-foot__thanks">" ทางร้านหวังเป็นอย่างยิ่งว่าจะได้รับใช้ท่านในโอกาสนี้ 🙏 "</p>
+                    <p><strong>รวดเร็ว ซื่อสัตย์ คุ้มค่า ได้มาตรฐาน | เรื่องแอร์...เรียกอัชนัยแอร์</strong></p>
+                    <p>โทร: 091-669-5595, 065-789-3239 | LINE official: @195QAIMC</p>
                 </div>
             </div>
-
         </div>
     </section>
+    <!-- ===== ระบบใบเสนอราคา (จบ) ===== -->
 
     <section class="max-w-4xl mx-auto px-4 py-6 no-print">
         <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200 space-y-4">
@@ -491,5 +458,6 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="quote.js"></script>
 </body>
 </html>

@@ -1,0 +1,198 @@
+/* =========================================================
+   ใบเสนอราคา อัชนัยแอร์ — ไฟล์นี้คุมหน้าตาใบเสนอราคาทั้งหมด
+   ไม่พึ่ง Tailwind และไม่โดน style.css ดึงระยะบรรทัด
+   แก้ส่วนอื่นของเว็บได้โดยไม่กระทบใบเสนอราคา
+   ========================================================= */
+
+.q-wrap {
+    --q-blue: #2563eb;
+    --q-ink: #0f172a;
+    --q-text: #334155;
+    --q-muted: #64748b;
+    --q-line: #cbd5e1;
+    --q-soft: #f1f5f9;
+    max-width: 56rem;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 14px;
+    color: var(--q-text);
+}
+
+/* กันระยะบรรทัด/ช่องไฟจากกฎ * { ... !important } ใน style.css
+   และกันตัวหนังสือล้นกรอบทุกกรณี */
+.q-wrap, .q-wrap * {
+    box-sizing: border-box;
+    line-height: 1.55 !important;
+    letter-spacing: 0 !important;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.q-wrap p, .q-wrap h2 { margin: 0; }
+.q-wrap img { max-width: 100%; height: auto; display: block; }
+
+/* ---------- ฟอร์มเลือกรายการ ---------- */
+.q-form {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 1.25rem;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    display: grid;
+    gap: 1rem;
+}
+.q-form__title { font-size: 1.25rem; font-weight: 800; color: var(--q-ink); text-align: center; }
+.q-form__hint, .q-form__note { text-align: center; color: var(--q-muted); font-size: 0.8rem; }
+
+.q-fields { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); }
+.q-field { display: grid; gap: 0.25rem; font-size: 0.8rem; font-weight: 700; color: var(--q-text); }
+.q-field input {
+    width: 100%;
+    font: inherit;
+    font-weight: 400;
+    padding: 0.5rem 0.65rem;
+    border: 1px solid var(--q-line);
+    border-radius: 0.5rem;
+}
+
+.q-items { display: grid; gap: 0.75rem; }
+.q-group { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.75rem; padding: 0.75rem 1rem; }
+.q-group__title { font-size: 0.8rem; font-weight: 800; color: var(--q-blue); margin-bottom: 0.25rem; }
+.q-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.35rem 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+.q-item + .q-item { border-top: 1px dashed #e2e8f0; }
+.q-item__name { flex: 1 1 auto; }
+.q-item__price { color: var(--q-muted); font-weight: 400; white-space: nowrap; }
+.q-item input {
+    flex: 0 0 4.5rem;
+    width: 4.5rem;
+    font: inherit;
+    text-align: center;
+    padding: 0.3rem;
+    border: 1px solid var(--q-line);
+    border-radius: 0.4rem;
+}
+
+.q-custom__row { display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); }
+.q-custom__row input { width: 100%; font: inherit; padding: 0.45rem 0.6rem; border: 1px solid var(--q-line); border-radius: 0.5rem; }
+.q-btn--add { background: #f59e0b; border-color: #f59e0b; color: #fff; padding: 0.45rem 0.75rem; }
+.q-custom__msg { color: #b91c1c; font-size: 0.8rem; }
+.q-custom__msg:empty { display: none; }
+.q-custom__list { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.35rem; font-size: 0.8rem; }
+.q-custom__list li { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.q-custom__list button { flex: 0 0 auto; font: inherit; border: 1px solid var(--q-line); background: #fff; color: #b91c1c; border-radius: 0.4rem; padding: 0.1rem 0.5rem; cursor: pointer; }
+
+.q-vat { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.5rem; font-size: 0.8rem; font-weight: 700; }
+.q-vat label { display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; }
+
+.q-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+.q-btn {
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.65rem 1.25rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--q-blue);
+    cursor: pointer;
+}
+.q-btn--primary { background: var(--q-blue); color: #fff; }
+.q-btn--ghost { background: #fff; color: var(--q-blue); }
+.q-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* ---------- ตัวใบเสนอราคา ---------- */
+.q-card {
+    background: #fff;
+    color: #000;
+    border: 1px solid var(--q-line);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    font-size: 12px;
+}
+
+.q-head { display: flex; flex-wrap: wrap; gap: 1rem; padding-bottom: 1rem; border-bottom: 2px solid var(--q-blue); }
+.q-head__logo { flex: 0 0 auto; height: 64px; width: auto; }
+.q-head__info { flex: 1 1 16rem; display: grid; gap: 0.2rem; color: var(--q-ink); }
+.q-head__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.q-head__name { font-size: 1.15rem; font-weight: 800; color: var(--q-blue); }
+.q-head__badge { background: var(--q-soft); color: #475569; font-weight: 700; padding: 0.2rem 0.75rem; border-radius: 0.25rem; }
+.q-head__slogan { color: #1e40af; font-weight: 600; font-style: italic; font-size: 11px; }
+.q-muted { color: var(--q-muted); }
+
+.q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    padding: 1rem 0;
+    border-bottom: 1px dashed var(--q-line);
+}
+.q-meta > div { flex: 1 1 14rem; display: grid; gap: 0.3rem; align-content: start; }
+.q-meta span { font-weight: 700; color: var(--q-ink); }
+
+/* ตาราง: คอลัมน์ตัวเลขกว้างเท่าที่ตัวเลขต้องใช้และไม่ตัดกลางตัวเลข
+   ส่วนชื่อรายการยาวแค่ไหนก็ตัดบรรทัดเอง จึงไม่ดันตารางล้นกรอบ */
+.q-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+.q-table th, .q-table td { padding: 0.6rem 0.4rem; vertical-align: top; }
+.q-table th { background: var(--q-soft); color: var(--q-text); font-weight: 700; border-bottom: 1px solid var(--q-line); }
+.q-table td { border-bottom: 1px solid #e2e8f0; }
+.q-col-name { text-align: left; }
+.q-col-num, .q-col-qty { width: 1%; white-space: nowrap; overflow-wrap: normal; }
+.q-col-num { text-align: right; }
+.q-col-qty { text-align: center; }
+.q-table td:nth-child(n+2) { white-space: nowrap; overflow-wrap: normal; font-variant-numeric: tabular-nums; }
+.q-table td:nth-child(2), .q-table td:nth-child(4) { text-align: right; }
+.q-table td:nth-child(3) { text-align: center; }
+.q-table td:nth-child(4) { font-weight: 700; }
+.q-table__empty { text-align: center !important; color: var(--q-muted); padding: 1.25rem 0.5rem !important; }
+
+.q-sum { margin: 1rem 0 0 auto; width: min(100%, 18rem); display: grid; gap: 0.4rem; }
+.q-sum__row { display: flex; justify-content: space-between; gap: 1rem; }
+.q-sum__row span:last-child { font-weight: 700; color: var(--q-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.q-sum__row--total { border-top: 1px solid var(--q-line); padding-top: 0.5rem; font-size: 14px; font-weight: 800; color: var(--q-ink); }
+.q-sum__row--total span:last-child { color: var(--q-blue); font-size: 16px; }
+
+.q-disclaimer { margin-top: 1rem !important; font-size: 10.5px; color: var(--q-muted); }
+.q-disclaimer + .q-disclaimer { margin-top: 0.25rem !important; }
+.q-disclaimer--line { font-size: 12px; font-weight: 700; color: var(--q-ink); }
+
+.q-foot { display: flex; align-items: center; gap: 1.25rem; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid #e2e8f0; color: #1e293b; }
+.q-foot__img { flex: 0 0 64px; width: 64px; height: 96px !important; object-fit: cover; border: 1px solid var(--q-line); border-radius: 0.25rem; }
+.q-foot__thanks { font-size: 14px; font-weight: 800; color: #1d4ed8; }
+
+/* ---------- จอแคบ (มือถือ): แต่ละรายการเรียงเป็น 2 บรรทัด ชื่ออยู่บน ตัวเลขอยู่ล่าง ---------- */
+@media screen and (max-width: 520px) {
+    .q-form, .q-card { padding: 1rem; }
+    .q-table thead { display: none; }
+    .q-table tr { display: grid; grid-template-columns: 1fr auto auto; gap: 0 0.75rem; padding: 0.6rem 0; border-bottom: 1px solid #e2e8f0; }
+    .q-table td { padding: 0; border: 0; }
+    .q-table td:first-child { grid-column: 1 / -1; font-weight: 600; }
+    .q-table td:nth-child(2) { text-align: left; color: var(--q-muted); }
+    .q-table td:nth-child(3)::before { content: "× "; }
+}
+
+/* ---------- ตอนสั่งพิมพ์ / บันทึก PDF : ออกเฉพาะใบเสนอราคา บน A4 ---------- */
+@media print {
+    @page { size: A4 portrait; margin: 12mm; }
+    html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+    .no-print { display: none !important; }
+    .q-wrap { max-width: none; padding: 0; margin: 0; }
+    .q-card {
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    .q-table th, .q-table td { padding: 0.6rem 0.75rem; }
+    .q-table tr, .q-sum, .q-foot, .q-disclaimer { break-inside: avoid; }
+    .q-table thead { display: table-header-group; }
+}
