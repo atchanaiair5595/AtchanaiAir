@@ -1,0 +1,115 @@
+/* วิดเจ็ตอากาศโคราช + มาสคอตช่างไนให้คำแนะนำใช้แอร์ (อัชนัยแอร์)
+   อ่านไฟล์ weather.json ในเว็บเอง (ระบบ GitHub ดึงจาก MET Norway ทุก 3 ชั่วโมง)
+   ถ้าโหลดไม่ได้หรือข้อมูลเก่าเกิน 12 ชั่วโมง วิดเจ็ตจะซ่อนตัว ไม่กระทบหน้าเว็บ */
+(function () {
+  'use strict';
+  var box = document.getElementById('wxBox');
+  if (!box) return;
+
+  // ===== คำแนะนำตามสภาพอากาศ (แก้ข้อความได้ที่นี่) =====
+  var TIPS = {
+    hot: {
+      icon: '🔥', label: 'ร้อนจัด',
+      tips: [
+        'ร้อนจัดแบบนี้ ถ้าปกติตั้ง 25° แล้วเย็นสบาย วันนี้อาจไม่พอนะครับ ลดลงเหลือ 22–23° ก่อน ให้แอร์สู้ความร้อนได้ พอห้องเย็นแล้วค่อยปรับกลับ 25° 👍',
+        'ปิดม่าน ปิดประตูหน้าต่างให้สนิท ห้องจะเย็นไวขึ้นมาก แอร์ไม่ต้องทำงานหนัก ค่าไฟก็ลดลงด้วยครับ',
+        'ตั้งต่ำแล้วแต่ยังไม่ค่อยเย็น ลมออกเบา หรือคอมเพรสเซอร์ตัดบ่อย อาจเป็นเพราะคอยล์สกปรก ถึงเวลาล้างแอร์แล้วครับ'
+      ]
+    },
+    variable: {
+      icon: '⛈️', label: 'อากาศแปรปรวน',
+      tips: [
+        'ฝนตกสลับร้อนแบบนี้ เซ็นเซอร์ในแอร์อาจวัดอุณหภูมิเพี้ยน คิดว่าห้องเย็นแล้วเลยหยุดทำงาน ให้ตั้งต่ำกว่าปกติไว้ก่อน 2–3° นะครับ',
+        'ช่วงอากาศชื้น ลองใช้โหมด Dry (💧) ช่วยดึงความชื้นออก ห้องจะสบายตัวขึ้นโดยไม่ต้องเย็นจัด',
+        'ช่วงฟ้าร้องฟ้าผ่าหนัก ๆ ปิดแอร์ไว้ก่อน หรือปิดเบรกเกอร์แอร์ ช่วยป้องกันแผงวงจรเสียหายจากไฟกระชากครับ'
+      ]
+    },
+    rainy: {
+      icon: '🌧️', label: 'ฝน / ชื้น',
+      tips: [
+        'วันฝนตกอากาศชื้น ใช้โหมด Dry (💧) จะช่วยลดความชื้นในห้อง เย็นสบายโดยไม่ต้องตั้งต่ำ ประหยัดไฟด้วยครับ',
+        'ถ้ามีน้ำหยดจากตัวแอร์ หรือได้ยินเสียงน้ำไหลแปลก ๆ อาจเป็นท่อน้ำทิ้งตัน ทักช่างมาเช็กได้เลยครับ',
+        'ก่อนปิดแอร์ เปิดโหมดพัดลม (🌀) ทิ้งไว้ 10–15 นาที ให้ข้างในแห้ง ลดกลิ่นอับและเชื้อราได้ดีครับ'
+      ]
+    },
+    cool: {
+      icon: '❄️', label: 'อากาศเย็น',
+      tips: [
+        'อากาศเย็นแต่เปิดแอร์แล้วมีกลิ่นอับ? ข้างในแอร์ยังเปียกชื้นหมักหมมอยู่ ให้เปิดโหมด Dry (💧) แล้วตั้งลมแรงสุด เป่าให้แห้งสักพักนะครับ',
+        'หน้าหนาวไม่ค่อยได้ใช้แอร์ เป็นช่วงที่ดีที่สุดสำหรับล้างแอร์ คิวไม่แน่น พอถึงหน้าร้อนแอร์จะพร้อมสู้เต็มที่ครับ',
+        'ช่วงไม่ได้ใช้นาน ๆ ลองเปิดแอร์สัปดาห์ละครั้ง ครั้งละ 15–20 นาที ช่วยไม่ให้ระบบฝืดและไล่ความชื้นครับ'
+      ]
+    },
+    warm: {
+      icon: '☀️', label: 'อากาศร้อน',
+      tips: [
+        'ตั้งแอร์ 25–26° แล้วเปิดพัดลมช่วยกระจายลม ห้องเย็นทั่วถึง ประหยัดไฟกว่าตั้งต่ำ ๆ ครับ',
+        'ล้างแผ่นกรองหน้าแอร์ทุก 2–4 สัปดาห์ ล้างน้ำเปล่าแล้วผึ่งให้แห้ง แอร์จะเย็นไวและกินไฟน้อยลงครับ',
+        'อย่าวางของบังคอยล์ร้อนนอกบ้าน ต้องมีที่ระบายลมโล่ง ๆ แอร์จะไม่ตัดบ่อยครับ'
+      ]
+    },
+    nice: {
+      icon: '🌤️', label: 'อากาศดี',
+      tips: [
+        'อากาศกำลังดี ลองเปิดหน้าต่างระบายอากาศบ้าง ให้แอร์ได้พัก ห้องก็สดชื่นขึ้นครับ',
+        'กลางคืนใช้โหมด Sleep (🌙) แอร์จะค่อย ๆ ปรับอุณหภูมิขึ้นเอง หลับสบาย ไม่หนาวตอนเช้ามืด และประหยัดไฟครับ',
+        'แอร์ใช้งานทุกวันควรล้างใหญ่ทุก 6 เดือน ถ้าใช้ไม่บ่อยปีละครั้งก็พอครับ'
+      ]
+    }
+  };
+
+  function pick(w) {
+    var t = w.temp, rain = w.rain6h || 0, rh = w.rh || 0, sym = String(w.symbol || '');
+    var storm = /thunder/.test(sym), wet = rain >= 0.5 || /rain|sleet|shower/.test(sym);
+    var swing = (w.tmax12 != null && w.tmin12 != null) ? w.tmax12 - w.tmin12 : 0;
+    if (storm || (wet && (w.tmax12 || t) >= 32) || swing >= 9) return 'variable';
+    if (t >= 35 || (w.tmax12 || 0) >= 36) return 'hot';
+    if (wet || rh >= 85) return 'rainy';
+    if (t <= 22) return 'cool';
+    if (t >= 30) return 'warm';
+    return 'nice';
+  }
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function render(w, demoKey) {
+    var key = demoKey || pick(w), set = TIPS[key], i = Math.floor(Date.now() / 36e5) % set.tips.length;
+    var feel = 'โคราชตอนนี้ ' + Math.round(w.temp) + '°' + (w.rh ? ' · ชื้น ' + Math.round(w.rh) + '%' : '');
+    box.innerHTML =
+      '<div class="wx-card">' +
+        '<img class="wx-mascot" src="/img/mascot-180.png" width="72" height="72" alt="ช่างไน มาสคอตอัชนัยแอร์" loading="lazy">' +
+        '<div class="wx-bubble" aria-live="polite">' +
+          '<p class="wx-head"><span>' + set.icon + ' ' + set.label + '</span><small>' + esc(feel) + '</small></p>' +
+          '<p class="wx-tip" id="wxTip">' + esc(set.tips[i]) + '</p>' +
+          '<div class="wx-act">' +
+            '<button type="button" class="wx-next" id="wxNext">💡 เคล็ดลับถัดไป</button>' +
+            '<a class="wx-book" href="booking.html">📅 จองคิวช่าง</a>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<p class="wx-src">ข้อมูลอากาศ: MET Norway (CC BY 4.0) · อัปเดตทุก 3 ชม.</p>';
+    box.hidden = false;
+    document.getElementById('wxNext').onclick = function () {
+      i = (i + 1) % set.tips.length;
+      document.getElementById('wxTip').textContent = set.tips[i];
+    };
+  }
+
+  // โหมดทดสอบ: ?wx=hot|variable|rainy|cool|warm|nice
+  var demo = null;
+  try { demo = new URLSearchParams(location.search).get('wx'); } catch (e) {}
+  if (demo && TIPS[demo]) {
+    var sample = { hot: 37, variable: 33, rainy: 27, cool: 19, warm: 32, nice: 27 }[demo];
+    render({ temp: sample, rh: demo === 'rainy' ? 90 : 60 }, demo);
+    return;
+  }
+
+  fetch('/weather.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (w) {
+      if (typeof w.temp !== 'number') return;
+      if (Date.now() - Date.parse(w.updated) > 12 * 36e5) return; // ข้อมูลเก่าเกิน ไม่แสดง
+      render(w);
+    })
+    .catch(function () {});
+})();

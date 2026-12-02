@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>ตัวอย่างวิดเจ็ตอากาศ (เฉพาะร้าน)</title>
+<link rel="stylesheet" href="weather.css">
+<style>
+body{margin:0;background:#f1f5f9;font-family:Sarabun,sans-serif;color:#1e293b}
+.top{background:#fff;padding:1rem;border-bottom:1px solid #e2e8f0;font-size:.9rem}
+.top b{display:block;font-size:1.05rem;margin-bottom:.4rem}
+.top a{display:inline-block;margin:.2rem .3rem .2rem 0;padding:.35rem .7rem;border-radius:999px;background:#e0f2fe;color:#0369a1;text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<div class="top"><b>ตัวอย่างวิดเจ็ตอากาศ – กดดูแต่ละสภาพอากาศ</b>
+<a href="?wx=hot">🔥 ร้อนจัด</a><a href="?wx=variable">⛈️ แปรปรวน</a><a href="?wx=rainy">🌧️ ฝน/ชื้น</a><a href="?wx=cool">❄️ เย็น</a><a href="?wx=warm">☀️ ร้อน</a><a href="?wx=nice">🌤️ อากาศดี</a>
+<p style="margin:.4rem 0 0;color:#64748b">กด "เคล็ดลับถัดไป" เพื่อดูข้อความอื่นในสภาพอากาศเดียวกัน (หน้าจริงจะสลับข้อความเองทุกชั่วโมง)</p></div>
+<div id="wxBox" hidden></div>
+<script src="weather.js" defer></script>
+</body>
+</html>

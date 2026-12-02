@@ -1,0 +1,17 @@
+/* วิดเจ็ตอากาศ + มาสคอต (แยกชื่อคลาส wx- ไม่กระทบส่วนอื่น) */
+#wxBox { max-width: 56rem; margin: 1.5rem auto 0; padding: 0 1rem; font-family: 'Sarabun', sans-serif; }
+#wxBox * { line-height: 1.55 !important; letter-spacing: normal !important; box-sizing: border-box; }
+.wx-card { display: flex; align-items: flex-end; gap: .6rem; }
+.wx-mascot { flex: none; width: 72px; height: 72px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 4px 12px rgba(2, 132, 199, .25); object-fit: cover; }
+.wx-bubble { position: relative; flex: 1; min-width: 0; background: #fff; border: 2px solid #bae6fd; border-radius: 1.1rem 1.1rem 1.1rem .3rem; padding: .75rem .9rem; box-shadow: 0 6px 18px -10px rgba(2, 132, 199, .5); }
+.wx-bubble::before { content: ''; position: absolute; left: -9px; bottom: 10px; border: 8px solid transparent; border-right-color: #bae6fd; border-left: 0; }
+.wx-head { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .1rem .6rem; }
+.wx-head span { font-weight: 800; color: #0369a1; font-size: .95rem; }
+.wx-head small { color: #64748b; font-size: .78rem; font-weight: 600; }
+.wx-tip { margin: .35rem 0 0; color: #1e293b; font-size: .92rem; overflow-wrap: anywhere; }
+.wx-act { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
+.wx-act > * { font: inherit; font-size: .8rem; font-weight: 700; border-radius: 999px; padding: .35rem .8rem; cursor: pointer; text-decoration: none; }
+.wx-next { background: #f0f9ff; color: #0369a1; border: 1px solid #bae6fd; }
+.wx-book { background: #059669; color: #fff; border: 1px solid #059669; }
+.wx-src { margin: .3rem 0 0; text-align: right; font-size: .68rem; color: #94a3b8; }
+@media print { #wxBox { display: none !important; } }
