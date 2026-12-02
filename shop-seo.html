@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>ศูนย์ดูแลเว็บ อัชนัยแอร์ (เฉพาะร้าน)</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/img/mascot-180.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Sarabun,system-ui,sans-serif;background:#eef4fb;color:#1f2937;line-height:1.6}
+.w{max-width:680px;margin:auto;padding:14px}
+header{display:flex;gap:12px;align-items:center;margin:6px 0 14px}
+header img{width:56px;height:56px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+h1{font-size:20px;margin:0}
+header p{margin:0;font-size:13px;color:#6b7280}
+.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+h2{font-size:17px;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+a.b{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:#111;background:#f3f7fd;border:1px solid #dbe6f5;border-radius:12px;padding:10px;font-weight:700;font-size:14px}
+a.b small{font-weight:400;color:#6b7280;font-size:12px}
+a.b.hot{background:#2563eb;color:#fff;border-color:#2563eb}
+a.b.hot small{color:#dbeafe}
+ol,ul{margin:6px 0 0;padding-left:20px;font-size:14px}
+li{margin-bottom:4px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid #eef1f5;font-size:14px}
+.row:first-of-type{border-top:0}
+.row a{flex:none;background:#16a34a;color:#fff;text-decoration:none;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
+.note{font-size:13px;color:#6b7280;margin-top:6px}
+.tag{display:inline-block;background:#fef3c7;color:#92400e;border-radius:6px;padding:0 6px;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:6px 4px;border-top:1px solid #eef1f5;vertical-align:top}
+td:first-child{font-weight:700;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+  <img src="/img/mascot-180.png" alt="">
+  <div><h1>ศูนย์ดูแลเว็บ อัชนัยแอร์</h1><p>หน้านี้สำหรับร้านเท่านั้น (Google ไม่เก็บหน้านี้) • ล็อกอินด้วย atchanaiair@gmail.com</p></div>
+</header>
+
+<div class="card">
+  <h2>📊 ดูตัวเลข</h2>
+  <div class="grid">
+    <a class="b hot" href="https://analytics.google.com/analytics/web/#/realtime" target="_blank" rel="noopener">👀 คนกำลังดูเว็บตอนนี้<small>Analytics เรียลไทม์</small></a>
+    <a class="b hot" href="https://search.google.com/search-console/performance/search-analytics?resource_id=https%3A%2F%2Fwww.atchanaiair-korat.com%2F" target="_blank" rel="noopener">🔎 คนค้นคำไหนเจอเรา<small>Search Console ผลการค้นหา</small></a>
+    <a class="b" href="https://analytics.google.com/analytics/web/" target="_blank" rel="noopener">📈 ภาพรวมผู้เข้าชม<small>Analytics หน้าแรก</small></a>
+    <a class="b" href="https://lookerstudio.google.com/" target="_blank" rel="noopener">🧭 แดชบอร์ดรวม<small>Looker Studio <span class="tag">กำลังทำ</span></small></a>
+    <a class="b" href="https://business.google.com/" target="_blank" rel="noopener">📍 Google Maps ของร้าน<small>Business Profile / รีวิว</small></a>
+    <a class="b" href="https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fwww.atchanaiair-korat.com%2F" target="_blank" rel="noopener">🗺️ แผนผังเว็บ (Sitemap)<small>เช็กว่า Google อ่านได้</small></a>
+  </div>
+  <p class="note">ถ้า Search Console ขึ้นว่าไม่มีสิทธิ์ ให้กดเลือกพร็อพเพอร์ตี้ "atchanaiair-korat.com" มุมซ้ายบน</p>
+</div>
+
+<div class="card">
+  <h2>⚡ เร่งให้ Google มาดูหน้าเว็บ</h2>
+  <ol>
+    <li>กดปุ่ม <b>ส่งตรวจ</b> ของหน้าที่เพิ่งแก้หรือเพิ่งลงข่าว</li>
+    <li>รอ Google ตรวจ 1–2 นาที</li>
+    <li>กด <b>ขอการจัดทำดัชนี</b> (Request indexing) แล้วรอจนขึ้นว่าส่งคำขอแล้ว</li>
+  </ol>
+  <p class="note">ส่งได้วันละประมาณ 10 หน้า ส่งซ้ำหน้าเดิมไม่ได้ช่วยให้เร็วขึ้น</p>
+  <div id="pages"></div>
+</div>
+
+<div class="card">
+  <h2>🏁 เช็กอันดับในมือถือ</h2>
+  <p class="note" style="margin-top:0">ผลค้นหาจะเปิดในแท็บใหม่ ถ้าอยากเห็นอันดับเหมือนลูกค้าเห็น ให้เปิดแบบไม่ระบุตัวตน</p>
+  <div class="grid" id="kw"></div>
+</div>
+
+<div class="card">
+  <h2>🛠️ ตรวจสุขภาพเว็บ</h2>
+  <div class="grid">
+    <a class="b" href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fwww.atchanaiair-korat.com%2F&form_factor=mobile" target="_blank" rel="noopener">🚀 ความเร็วเว็บ<small>PageSpeed (มือถือ)</small></a>
+    <a class="b" href="https://search.google.com/test/rich-results?url=https%3A%2F%2Fwww.atchanaiair-korat.com%2F" target="_blank" rel="noopener">⭐ ข้อมูลร้านที่ Google อ่าน<small>Rich Results Test</small></a>
+    <a class="b" href="https://search.google.com/search-console/index?resource_id=https%3A%2F%2Fwww.atchanaiair-korat.com%2F" target="_blank" rel="noopener">📄 หน้าที่ติด Google แล้ว<small>รายงานการจัดทำดัชนี</small></a>
+    <a class="b" href="https://www.google.com/search?q=site%3Aatchanaiair-korat.com" target="_blank" rel="noopener">🔢 นับหน้าที่ Google มี<small>site:atchanaiair-korat.com</small></a>
+  </div>
+</div>
+
+<div class="card">
+  <h2>📖 อ่านตัวเลขยังไง</h2>
+  <table>
+    <tr><td>การแสดงผล</td><td>จำนวนครั้งที่เว็บเราขึ้นในผลค้นหา ถึงลูกค้าจะยังไม่ได้กดก็นับ ถ้าตัวเลขเพิ่มขึ้นแปลว่า Google เริ่มเห็นเรา</td></tr>
+    <tr><td>คลิก</td><td>จำนวนคนที่กดเข้าเว็บจาก Google</td></tr>
+    <tr><td>CTR</td><td>คลิก ÷ การแสดงผล ถ้าต่ำกว่า 2% ลองปรับหัวข้อหรือคำอธิบายของหน้านั้น</td></tr>
+    <tr><td>ตำแหน่งเฉลี่ย</td><td>อันดับเฉลี่ยในผลค้นหา 1–3 = ดีมาก, 4–10 = หน้าแรก, เกิน 10 = หน้าสองขึ้นไป</td></tr>
+    <tr><td>ผู้ใช้</td><td>(Analytics) จำนวนคนที่เข้าเว็บ รวมคนที่มาจาก LINE, Facebook และ TikTok</td></tr>
+    <tr><td>การมีส่วนร่วม</td><td>เวลาที่คนอยู่ในเว็บ ถ้าเกิน 30 วินาทีถือว่าลูกค้าอ่านจริง</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>🗓️ งานประจำสัปดาห์ (5 นาที)</h2>
+  <ul>
+    <li><b>ทุกวันจันทร์</b>: เปิด "คนค้นคำไหนเจอเรา" ตั้งช่วงเป็น 7 วันล่าสุด แล้วจดคลิกกับตำแหน่งของคำหลัก</li>
+    <li><b>หลังลงข่าวใหม่</b>: กดส่งตรวจหน้าข่าวนั้นในหัวข้อ "เร่งให้ Google มาดู"</li>
+    <li><b>ถ้าเห็นคำค้นแปลก ๆ ที่มีคนค้นเยอะ</b>: ส่งมาให้ Claude เอาไปเขียนบทความต่อ</li>
+    <li><b>ทุกเดือน</b>: เช็กรีวิวใน Google Maps แล้วตอบทุกรีวิว</li>
+  </ul>
+</div>
+</div>
+
+<script>
+var S='https://www.atchanaiair-korat.com/', R=encodeURIComponent(S);
+var P=[['หน้าแรก',''],['ล้างแอร์','service_clean.html'],['ซ่อมแอร์','service_repair.html'],['ติดตั้ง/ย้าย/รับซื้อแอร์','service_install.html'],['หอพัก/รีสอร์ท','service_dorm.html'],['สารพัดช่าง มทส.','service_handyman.html'],['บริการองค์กร','service_corporate.html'],['รู้จักอัชนัยแอร์','about.html'],['คำถามที่พบบ่อย','faq.html'],['คลังข่าว','atnews_library.html'],['English','service_en.html']];
+document.getElementById('pages').innerHTML=P.map(function(p){
+  return '<div class="row"><span>'+p[0]+'</span><a target="_blank" rel="noopener" href="https://search.google.com/search-console/inspect?resource_id='+R+'&id='+encodeURIComponent(S+p[1])+'">ส่งตรวจ</a></div>';
+}).join('')+'<div class="row"><span>หน้าข่าวใหม่ (วางลิงก์)</span><a href="#" id="custom">ส่งตรวจ</a></div>';
+document.getElementById('custom').onclick=function(e){
+  e.preventDefault();var u=prompt('วางลิงก์หน้าที่ต้องการส่งตรวจ');
+  if(u)window.open('https://search.google.com/search-console/inspect?resource_id='+R+'&id='+encodeURIComponent(u.trim()),'_blank');
+};
+var K=['ล้างแอร์ มทส','ล้างแอร์ สุรนารี','ร้านแอร์โคราช','ช่างแอร์โคราช','ล้างแอร์โคราช','ซ่อมแอร์โคราช','ติดตั้งแอร์โคราช','รับซื้อแอร์เก่า โคราช','อัชนัยแอร์'];
+document.getElementById('kw').innerHTML=K.map(function(k){
+  return '<a class="b" target="_blank" rel="noopener" href="https://www.google.com/search?q='+encodeURIComponent(k)+'&gl=th&hl=th">🔍 '+k+'</a>';
+}).join('');
+</script>
+</body>
+</html>
