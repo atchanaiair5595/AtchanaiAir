@@ -161,7 +161,7 @@
 
         <section class="card" id="book">
             <h2 style="text-align:left">📋 Book a technician</h2>
-            <p style="font-size:.88rem;color:#475569;margin-top:.3rem">Fill in what you can, then tap <b>Send via LINE</b>. Your details open in a chat with our shop, ready to send. Nothing is stored on this website.</p>
+            <p style="font-size:.88rem;color:#475569;margin-top:.3rem">Fill in what you can, then tap <b>Send via LINE</b>. Your details are copied and a chat with our shop opens, ready to send. Nothing is stored on this website.</p>
             <div class="form" id="enForm" style="margin-top:.9rem">
                 <label>Your name *<input type="text" id="f_name" maxlength="60" autocomplete="name"></label>
                 <label>Your phone / WhatsApp<input type="tel" id="f_phone" maxlength="30" autocomplete="tel"></label>
@@ -189,6 +189,7 @@
                     </select>
                 </label>
                 <p class="warn" id="f_msg" hidden></p>
+                <p class="en-note" id="f_after" hidden style="margin-top:0">✅ Your details are also copied. If the LINE chat opens empty, just <b>paste</b> and send.</p>
                 <a class="btn" id="f_line" href="https://lin.ee/Vvo5Bdw" target="_blank" rel="noopener" style="justify-content:center">💬 Send via LINE</a>
                 <button type="button" id="f_copy" style="font:inherit;font-weight:700;border:1px solid #cbd5e1;background:#fff;border-radius:1rem;padding:.7rem;cursor:pointer">📋 Copy my details</button>
             </div>
@@ -244,7 +245,10 @@
         }
         $('f_line').addEventListener('click', (e) => {
             if (!ok()) { e.preventDefault(); return; }
+            // คัดลอกข้อความไว้ด้วย ถ้าแชทเปิดมาแล้วไม่มีข้อความ ลูกค้าวางเองได้
+            try { navigator.clipboard.writeText(message()); } catch (err) {}
             $('f_line').href = 'https://line.me/R/oaMessage/@195qaimc/?' + encodeURIComponent(message());
+            $('f_after').hidden = false;
         });
         $('f_copy').addEventListener('click', async () => {
             if (!ok()) return;
