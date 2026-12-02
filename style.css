@@ -257,3 +257,30 @@ h1, h2, h3, h4, h5, h6 {
 .btn-share.facebook { background: #1877F2; }
 .btn-share.line { background: #00B900; }
 .btn-share.copy-link { background: #6b7280; }
+
+/* =========================================
+   📱 เมนูมือถือ (แถวปุ่มใต้แถบบนสุด เลื่อนซ้าย-ขวาได้) ซ่อนเมื่อจอกว้างตั้งแต่ 1024px
+   ========================================= */
+.m-menu {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding: 0 1rem 0.75rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+.m-menu::-webkit-scrollbar { display: none; }
+.m-menu a {
+    flex: 0 0 auto;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4 !important;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #334155;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.m-menu a.hot { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+@media (min-width: 1024px) { .m-menu { display: none; } }
