@@ -10,8 +10,8 @@ async function loadNewsContent() {
     }
 
     try {
-        const cacheBuster = new Date().getTime();
-        const response = await fetch(`at_news.html?v=${cacheBuster}`);
+        // no-cache = เช็คกับเซิร์ฟเวอร์ทุกครั้งว่ามีข่าวใหม่ไหม ถ้าไม่มีก็ใช้ของเดิมในเครื่อง (ข่าวใหม่ยังขึ้นทันทีเหมือนเดิม)
+        const response = await fetch('at_news.html', { cache: 'no-cache' });
         
         if (response.ok) {
             const html = await response.text();

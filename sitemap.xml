@@ -10,9 +10,9 @@
   
   <!-- หน้าข่าวสาร: ศูนย์รวมคีย์เวิร์ด SEO อัปเดตบ่อย -->
   <url>
-    <loc>https://www.atchanaiair-korat.com/at_news.html</loc>
+    <loc>https://www.atchanaiair-korat.com/atnews_library.html</loc>
     <lastmod>2026-07-11T00:00:00+00:00</lastmod>
-    <changefreq>always</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
@@ -23,24 +23,11 @@
     <priority>0.8</priority>
   </url>
 
-  <!-- หน้าบริการติดตั้งแอร์ -->
+  <!-- หน้ารวมผลงาน -->
   <url>
-    <loc>https://www.atchanaiair-korat.com/service_install.html</loc>
+    <loc>https://www.atchanaiair-korat.com/service_portfolio.html</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- หน้ารีวิวลูกค้า -->
-  <url>
-    <loc>https://www.atchanaiair-korat.com/at_review.html</loc>
-    <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
 
-  <url>
-    <loc>https://www.atchanaiair-korat.com/news/-ค่าไฟแพงเกินเบอร์-ล้างแอร์ช่วยได้จริงหรือ.html</loc>
-    <lastmod>2026-07-11T00:00:00+00:00</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-<url><loc>https://atchanaiair5595.github.io/AtchanaiAir/news/ค่าไฟแพงเกินเบอร์-ล้างแอร์ช่วยได้จริงหรือ-มาฟังคำตอบจากช่างไน.html</loc><lastmod>2026-07-11T06:37:52.549Z</lastmod></url><url><loc>https://atchanaiair5595.github.io/atchanaiair/news/korat-air-service-00001.html</loc><lastmod>2026-07-11T10:17:46.729Z</lastmod></url><url><loc>https://www.atchanaiair-korat.com/news/korat-air-service-00002.html</loc><lastmod>2026-07-11T12:48:56.282Z</lastmod></url><url><loc>https://www.atchanaiair-korat.com/news/korat-air-service-00003.html</loc><lastmod>2026-07-11T13:06:25.029Z</lastmod></url><url><loc>https://www.atchanaiair-korat.com/news/korat-air-service-00004.html</loc><lastmod>2026-07-11T13:09:47.141Z</lastmod></url><url><loc>https://www.atchanaiair-korat.com/news/korat-air-service-00005.html</loc><lastmod>2026-07-11T13:13:12.640Z</lastmod></url><url><loc>https://atchanaiair5595.github.io/atchanaiair/news/korat-air-service-00006.html</loc><lastmod>2026-07-12T11:57:12.062Z</lastmod></url></urlset>
+<url><loc>https://www.atchanaiair-korat.com/news/korat-air-service-00001.html</loc><lastmod>2026-07-11T10:17:46.729Z</lastmod></url><url><loc>https://www.atchanaiair-korat.com/news/korat-air-service-00002.html</loc><lastmod>2026-07-11T12:48:56.282Z</lastmod></url><url><loc>https://www.atchanaiair-korat.com/news/korat-air-service-00003.html</loc><lastmod>2026-07-11T13:06:25.029Z</lastmod></url><url><loc>https://www.atchanaiair-korat.com/news/korat-air-service-00004.html</loc><lastmod>2026-07-11T13:09:47.141Z</lastmod></url><url><loc>https://www.atchanaiair-korat.com/news/korat-air-service-00005.html</loc><lastmod>2026-07-11T13:13:12.640Z</lastmod></url><url><loc>https://www.atchanaiair-korat.com/news/korat-air-service-00006.html</loc><lastmod>2026-07-12T11:57:12.062Z</lastmod></url></urlset>
