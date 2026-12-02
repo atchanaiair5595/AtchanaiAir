@@ -32,15 +32,16 @@
     <link rel="stylesheet" href="menu.css">
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+    <a class="skip-link" href="#main">ข้ามไปเนื้อหาหลัก</a>
 
     <nav class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
         <div class="max-w-5xl mx-auto px-4 py-3 flex justify-between items-center gap-3">
             <div class="s-brand"><button type="button" class="s-burger" id="siteMenuBtn" aria-label="เปิดเมนูบริการ" aria-controls="siteMenu" aria-expanded="false"><span></span><span></span><span></span></button>
             <a href="index.html" class="font-black text-slate-900 text-base flex items-center gap-2">
-                <span class="text-blue-600"><i class="fas fa-snowflake"></i></span> ร้านอัชนัยแอร์ โคราช
+                <span class="text-blue-600"><i class="fas fa-snowflake" aria-hidden="true"></i></span> ร้านอัชนัยแอร์ โคราช
             </a></div>
             <div class="lang-wrap"><a class="lang-btn" href="service_en.html" hreflang="en" lang="en" aria-label="English">🇬🇧 <span>EN</span></a><a href="index.html" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg transition shrink-0">
-                <i class="fas fa-arrow-left mr-1"></i> กลับหน้าแรก
+                <i class="fas fa-arrow-left mr-1" aria-hidden="true"></i> กลับหน้าแรก
             </a></div>
         </div>
     </nav>
@@ -81,12 +82,13 @@
     </aside>
     <script src="menu.js" defer></script>
     <!-- ===== เมนูหลัก (จบ) ===== -->
+    <span id="main" tabindex="-1"></span>
 
 
     <header class="bg-gradient-to-b from-amber-50 via-slate-50 to-white pt-8 pb-6 px-4 text-center">
         <div class="max-w-3xl mx-auto">
             <span class="bg-amber-100 text-amber-800 text-[11px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
-                <i class="fas fa-star"></i> Customer Reviews
+                <i class="fas fa-star" aria-hidden="true"></i> Customer Reviews
             </span>
             <h1 class="text-2xl md:text-3xl font-black text-slate-900 mt-3 leading-tight">
                 รีวิวจาก <span class="text-amber-600">ลูกค้าอัชนัยแอร์</span>
@@ -101,9 +103,9 @@
 
         <!-- ⭐ ช่องรอใส่รีวิว: ใส่รูปแคปรีวิวหรือข้อความรีวิวจริงแทน div ที่มีเส้นประ -->
         <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="aspect-[4/5] rounded-2xl border-2 border-dashed border-slate-200 bg-white flex flex-col items-center justify-center text-slate-300 text-xs font-bold gap-2"><i class="fas fa-comment-dots text-2xl"></i> รีวิวเร็ว ๆ นี้</div>
-            <div class="aspect-[4/5] rounded-2xl border-2 border-dashed border-slate-200 bg-white flex flex-col items-center justify-center text-slate-300 text-xs font-bold gap-2"><i class="fas fa-comment-dots text-2xl"></i> รีวิวเร็ว ๆ นี้</div>
-            <div class="aspect-[4/5] rounded-2xl border-2 border-dashed border-slate-200 bg-white flex flex-col items-center justify-center text-slate-300 text-xs font-bold gap-2"><i class="fas fa-comment-dots text-2xl"></i> รีวิวเร็ว ๆ นี้</div>
+            <div class="aspect-[4/5] rounded-2xl border-2 border-dashed border-slate-200 bg-white flex flex-col items-center justify-center text-slate-300 text-xs font-bold gap-2"><i class="fas fa-comment-dots text-2xl" aria-hidden="true"></i> รีวิวเร็ว ๆ นี้</div>
+            <div class="aspect-[4/5] rounded-2xl border-2 border-dashed border-slate-200 bg-white flex flex-col items-center justify-center text-slate-300 text-xs font-bold gap-2"><i class="fas fa-comment-dots text-2xl" aria-hidden="true"></i> รีวิวเร็ว ๆ นี้</div>
+            <div class="aspect-[4/5] rounded-2xl border-2 border-dashed border-slate-200 bg-white flex flex-col items-center justify-center text-slate-300 text-xs font-bold gap-2"><i class="fas fa-comment-dots text-2xl" aria-hidden="true"></i> รีวิวเร็ว ๆ นี้</div>
         </section>
 
         <section class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm text-center space-y-3">

@@ -61,3 +61,7 @@
 }
 .lang-btn:hover { background: #f1f5f9; }
 @media (max-width: 359px) { .lang-btn span { display: none; } }
+
+/* ลิงก์ข้ามไปเนื้อหา: มองไม่เห็นจนกว่าจะกด Tab หรือใช้โปรแกรมอ่านหน้าจอ */
+.skip-link { position: absolute; left: -9999px; top: 0; z-index: 9999; background: #1e3a8a; color: #fff; padding: .6rem 1rem; border-radius: 0 0 .6rem 0; font-weight: 800; text-decoration: none; }
+.skip-link:focus { left: 0; }

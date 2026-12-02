@@ -82,6 +82,7 @@
     </style>
 </head>
 <body>
+    <a class="skip-link" href="#main">ข้ามไปเนื้อหาหลัก</a>
     <header class="top">
         <div class="top__in">
             <div class="s-brand">
@@ -128,6 +129,7 @@
     </aside>
     <script src="menu.js" defer></script>
     <!-- ===== เมนูหลัก (จบ) ===== -->
+    <span id="main" tabindex="-1"></span>
 
     <div class="hero">
         <h1>📅 จองคิวช่างแอร์ <span>ใกล้ มทส.</span></h1>
@@ -143,21 +145,21 @@
         <div class="card">
             <p class="q"><i>2</i> ช่วงเวลา</p>
             <div class="grid" id="slots" role="group" aria-label="เลือกช่วงเวลา">
-                <button type="button" class="chip opt" data-v="ช่วงเช้า (8:00–12:00)">🌤️ ช่วงเช้า<small>8:00–12:00</small></button>
-                <button type="button" class="chip opt" data-v="ช่วงบ่าย (13:00–17:00)">☀️ ช่วงบ่าย<small>13:00–17:00</small></button>
-                <button type="button" class="chip opt" data-v="เวลาไหนก็ได้ ให้ร้านจัดให้">👌 เวลาไหนก็ได้<small>ให้ร้านจัดคิวให้</small></button>
+                <button type="button" class="chip opt" aria-pressed="false" data-v="ช่วงเช้า (8:00–12:00)">🌤️ ช่วงเช้า<small>8:00–12:00</small></button>
+                <button type="button" class="chip opt" aria-pressed="false" data-v="ช่วงบ่าย (13:00–17:00)">☀️ ช่วงบ่าย<small>13:00–17:00</small></button>
+                <button type="button" class="chip opt" aria-pressed="false" data-v="เวลาไหนก็ได้ ให้ร้านจัดให้">👌 เวลาไหนก็ได้<small>ให้ร้านจัดคิวให้</small></button>
             </div>
         </div>
 
         <div class="card">
             <p class="q"><i>3</i> ต้องการบริการ</p>
             <div class="grid" id="svc" role="group" aria-label="เลือกบริการ">
-                <button type="button" class="chip opt" data-k="wall" data-v="ล้างแอร์ผนัง">🧼 ล้างแอร์ผนัง<small>เริ่ม 500 บาท</small></button>
-                <button type="button" class="chip opt" data-k="ceiling" data-v="ล้างแอร์แขวน/สี่ทิศทาง">🧼 ล้างแอร์แขวน / สี่ทิศทาง<small>เริ่ม 800 บาท</small></button>
-                <button type="button" class="chip opt" data-k="repair" data-v="ซ่อมแอร์ / ตรวจเช็กอาการ">🔧 ซ่อมแอร์ / เช็กอาการ<small>ไม่เย็น น้ำหยด เสียงดัง</small></button>
-                <button type="button" class="chip opt" data-k="install" data-v="ติดตั้ง / ย้ายแอร์">🛠️ ติดตั้ง / ย้ายแอร์<small>เริ่ม 2,500 บาท</small></button>
-                <button type="button" class="chip opt" data-k="sell" data-v="ขายแอร์เก่า (รับซื้อถึงบ้าน)">♻️ ขายแอร์เก่า<small>รับซื้อถึงบ้าน</small></button>
-                <button type="button" class="chip opt" data-k="other" data-v="งานช่างอื่น ๆ (ประปา ไฟฟ้า ประตู)">🏠 งานช่างอื่น ๆ<small>ประปา ไฟฟ้า ประตู</small></button>
+                <button type="button" class="chip opt" aria-pressed="false" data-k="wall" data-v="ล้างแอร์ผนัง">🧼 ล้างแอร์ผนัง<small>เริ่ม 500 บาท</small></button>
+                <button type="button" class="chip opt" aria-pressed="false" data-k="ceiling" data-v="ล้างแอร์แขวน/สี่ทิศทาง">🧼 ล้างแอร์แขวน / สี่ทิศทาง<small>เริ่ม 800 บาท</small></button>
+                <button type="button" class="chip opt" aria-pressed="false" data-k="repair" data-v="ซ่อมแอร์ / ตรวจเช็กอาการ">🔧 ซ่อมแอร์ / เช็กอาการ<small>ไม่เย็น น้ำหยด เสียงดัง</small></button>
+                <button type="button" class="chip opt" aria-pressed="false" data-k="install" data-v="ติดตั้ง / ย้ายแอร์">🛠️ ติดตั้ง / ย้ายแอร์<small>เริ่ม 2,500 บาท</small></button>
+                <button type="button" class="chip opt" aria-pressed="false" data-k="sell" data-v="ขายแอร์เก่า (รับซื้อถึงบ้าน)">♻️ ขายแอร์เก่า<small>รับซื้อถึงบ้าน</small></button>
+                <button type="button" class="chip opt" aria-pressed="false" data-k="other" data-v="งานช่างอื่น ๆ (ประปา ไฟฟ้า ประตู)">🏠 งานช่างอื่น ๆ<small>ประปา ไฟฟ้า ประตู</small></button>
             </div>
             <div class="step"><span style="font-weight:700;font-size:.9rem;color:#334155">จำนวนเครื่อง</span>
                 <button type="button" id="minus" aria-label="ลดจำนวน">−</button><output id="units">1</output><button type="button" id="plus" aria-label="เพิ่มจำนวน">+</button>
@@ -179,7 +181,8 @@
             </div>
         </div>
 
-        <div class="sum" id="sum" aria-live="polite"></div>
+        <p class="q" style="margin-top:1rem"><i>5</i> ตรวจข้อความก่อนส่ง</p>
+        <div class="sum" id="sum"></div>
         <a class="send" id="send" href="https://lin.ee/Vvo5Bdw" target="_blank" rel="noopener" aria-disabled="true">💬 ส่งขอคิวทาง LINE</a>
         <p class="err" id="err" hidden></p>
         <div class="after" id="after" hidden>✅ ระบบคัดลอกข้อความไว้ให้แล้ว ถ้าเปิดแชทแล้วไม่มีข้อความขึ้น ให้กดค้างในช่องพิมพ์แล้วเลือก <b>วาง</b> จากนั้นกดส่ง · <button type="button" id="copy">คัดลอกอีกครั้ง</button></div>
@@ -213,6 +216,8 @@
             var top = i === 0 ? 'วันนี้' : i === 1 ? 'พรุ่งนี้' : TH_DAY[d.getDay()];
             b.innerHTML = '<small>' + top + '</small><b>' + d.getDate() + '</b><small>' + TH_MON[d.getMonth()] + '</small>';
             b.dataset.v = 'วัน' + FULL_DAY[d.getDay()] + 'ที่ ' + d.getDate() + ' ' + TH_MON[d.getMonth()] + ' ' + (d.getFullYear() + 543);
+            b.setAttribute('aria-label', (i === 0 ? 'วันนี้ ' : i === 1 ? 'พรุ่งนี้ ' : '') + b.dataset.v);
+            b.setAttribute('aria-pressed', 'false');
             box.appendChild(b);
         }
 
