@@ -28,4 +28,10 @@
 }
 @keyframes wxTwinkle { 0%, 100% { opacity: 0; transform: scale(.4); } 50% { opacity: 1; transform: scale(1.1); } }
 @media (prefers-reduced-motion: reduce) { .wx-bulb, .wx-spark { animation: none; } }
+/* ขนาดใหญ่สำหรับหน้าแรก */
+#wxBox.wx-lg { margin: 0 auto; padding: 0; max-width: 44rem; }
+.wx-lg .wx-mascot { width: 92px; height: 92px; }
+.wx-lg .wx-tip { font-size: 1.02rem; }
+.wx-lg .wx-head span { font-size: 1.05rem; }
+.wx-lg .wx-bubble { padding: .9rem 1.1rem; }
 @media print { #wxBox { display: none !important; } }

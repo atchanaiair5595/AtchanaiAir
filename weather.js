@@ -74,7 +74,7 @@
 
   function render(w, demoKey) {
     var key = demoKey || pick(w), set = TIPS[key], i = Math.floor(Date.now() / 36e5) % set.tips.length;
-    var feel = 'โคราชตอนนี้ ' + Math.round(w.temp) + '°' + (w.rh ? ' · ชื้น ' + Math.round(w.rh) + '%' : '');
+    var feel = w.temp == null ? 'เกร็ดความรู้ประจำวัน' : 'โคราชตอนนี้ ' + Math.round(w.temp) + '°' + (w.rh ? ' · ชื้น ' + Math.round(w.rh) + '%' : '');
     box.innerHTML =
       '<div class="wx-card">' +
         '<div class="wx-ava">' +
@@ -93,7 +93,7 @@
           '</div>' +
         '</div>' +
       '</div>' +
-      '<p class="wx-src">ข้อมูลอากาศ: MET Norway (CC BY 4.0) · อัปเดตทุก 3 ชม.</p>';
+      (w.temp == null ? '' : '<p class="wx-src">ข้อมูลอากาศ: MET Norway (CC BY 4.0) · อัปเดตทุก 3 ชม.</p>');
     box.hidden = false;
     document.getElementById('wxNext').onclick = function () {
       i = (i + 1) % set.tips.length;
@@ -110,12 +110,13 @@
     return;
   }
 
+  // ถ้าไม่มีข้อมูลอากาศ: กล่องที่ใส่ data-fallback จะแสดงเคล็ดลับทั่วไปแทน ไม่ปล่อยว่าง
+  function fallback() { if (box.hasAttribute('data-fallback')) render({ temp: null }, 'nice'); }
   fetch('/weather.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw 0; return r.json(); })
     .then(function (w) {
-      if (typeof w.temp !== 'number') return;
-      if (Date.now() - Date.parse(w.updated) > 12 * 36e5) return; // ข้อมูลเก่าเกิน ไม่แสดง
+      if (typeof w.temp !== 'number' || Date.now() - Date.parse(w.updated) > 12 * 36e5) return fallback();
       render(w);
     })
-    .catch(function () {});
+    .catch(fallback);
 })();
