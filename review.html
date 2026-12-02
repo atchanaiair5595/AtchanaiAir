@@ -57,7 +57,7 @@
             padding: 1rem; border-radius: 1rem; margin-top: 1rem;
         }
         .btn-google { background: linear-gradient(135deg, #2563eb, #0ea5e9); color: #fff; box-shadow: 0 10px 20px -8px rgba(37, 99, 235, .7); animation: pulse 2s 1.6s infinite; }
-        .btn-line { background: #fff; color: #059669; border: 2px solid #a7f3d0; font-size: .95rem; padding: .75rem; }
+        .btn-line { background: #fff; color: #f97316; border: 2px solid #bfdbfe; font-size: .95rem; padding: .75rem; }
         .steps { text-align: left; background: #f8fafc; border-radius: 1rem; padding: .9rem 1rem; margin-top: 1.25rem; font-size: .9rem; color: #334155; }
         .steps b { color: #0f172a; }
         .steps ul { padding-left: 1.1rem; margin-top: .35rem; }
@@ -106,7 +106,7 @@
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         const canvas = document.getElementById('confetti');
         const ctx = canvas.getContext('2d');
-        const colors = ['#2563eb', '#0ea5e9', '#f59e0b', '#10b981', '#f43f5e', '#a855f7'];
+        const colors = ['#2563eb', '#0ea5e9', '#f59e0b', '#f97316', '#f43f5e', '#a855f7'];
         let pieces = [], running = false;
         function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
         function burst(count) {
