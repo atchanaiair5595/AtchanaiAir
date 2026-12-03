@@ -92,6 +92,15 @@
         .hp { position: absolute; left: -9999px; }
         .foot { text-align: center; font-size: .75rem; color: #94a3b8; padding: 1.5rem 1rem 2.5rem; border-top: 1px solid #e2e8f0; background: #fff; }
         .foot a { color: #2563eb; font-weight: 700; text-decoration: none; }
+        .ctr-hi { display: flex; align-items: center; gap: .8rem; margin: .8rem 0 .3rem; }
+        .ctr-hi img { width: 110px; height: 110px; flex: none; }
+        .ctr-hi p { position: relative; background: #fff; border: 2px solid #93c5fd; border-radius: 1rem; padding: .7rem .9rem; font-size: .95rem; line-height: 1.5; color: #1e3a8a; }
+        .ctr-hi p::before { content: ""; position: absolute; left: -9px; top: 50%; width: 14px; height: 14px; background: #fff; border-left: 2px solid #93c5fd; border-bottom: 2px solid #93c5fd; transform: translateY(-50%) rotate(45deg); }
+        .ctr-list { list-style: none; padding: 0; margin: .6rem 0 0; display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+        .ctr-list li { display: flex; gap: .6rem; align-items: flex-start; background: #fff; border: 1px solid #dbeafe; border-radius: .9rem; padding: .65rem .75rem; }
+        .ctr-list span { font-size: 1.4rem; line-height: 1; }
+        .ctr-list p { font-size: .85rem; color: #334155; line-height: 1.5; }
+        .ctr-list b { display: block; color: #0f172a; font-size: .92rem; }
     </style>
 </head>
 <body>
@@ -154,11 +163,15 @@
         <section class="card" style="background:#eff6ff;border-color:#bfdbfe" aria-labelledby="ctrH">
             <h2 class="q" id="ctrH" style="color:#1e3a8a">🤝 ยินดีต้อนรับท่านผู้รับเหมาทุกท่าน</h2>
             <p class="hint" style="color:#1e293b;font-size:.88rem;margin-top:.4rem">ร้านอัชนัยแอร์ยินดีให้บริการผู้รับเหมาทุกท่านที่เข้ามารับงานในจังหวัดนครราชสีมา ถ้าท่านรับเหมางานก่อสร้างหรืองานโครงการที่มีงานแอร์รวมอยู่ด้วย และกำลังมองหาทีม<b>รับเหมาแอร์โคราช</b>ที่ไว้ใจได้ ขอฝากเนื้อฝากตัวไว้ตรงนี้ค่ะ ทีมช่างของเราอยู่ในพื้นที่ คุ้นเคยเส้นทางและหน้างานในโคราช ท่านไม่ต้องยกทีมแอร์มาจากต่างจังหวัด ประหยัดค่าเดินทางและค่าที่พักได้มาก</p>
-            <ul class="hint" style="color:#1e293b;font-size:.86rem;margin:.5rem 0 0;padding-left:1.15rem;display:grid;gap:.3rem">
-                <li><b>รับงานแอร์ต่อจากผู้รับเหมา</b> ติดตั้ง เดินท่อ ย้าย ถอด ล้าง ตามแบบและสเปกของโครงการ</li>
-                <li><b>การชำระเงิน</b> รับเฉพาะเงินสดแบบวันต่อวัน จบงานของวันไหน ชำระของวันนั้นทันที หรือวางมัดจำก่อนเริ่มงาน แล้วชำระส่วนที่เหลือครบเมื่อเสร็จงาน</li>
-                <li><b>ไม่มีการหักเงินประกันผลงาน</b> เพราะร้านไม่ได้เป็นคู่สัญญาในงานประมูลของท่าน</li>
-                <li><b>รับประกันงานติดตั้ง 3 เดือน</b> นับจากวันติดตั้ง และดูแลหลังการติดตั้งต่อเนื่อง</li>
+            <div class="ctr-hi">
+                <img src="/img/nai-wai.svg" width="120" height="120" alt="ช่างไน มาสคอตอัชนัยแอร์ ยิ้มและไหว้ทักทาย" loading="lazy">
+                <p>สวัสดีครับ 🙏<br>ยินดีร่วมงานกับผู้รับเหมาทุกท่าน<br><b>ฝากเนื้อฝากตัวด้วยครับ</b></p>
+            </div>
+            <ul class="ctr-list">
+                <li><span aria-hidden="true">🛠️</span><p><b>รับงานแอร์ต่อจากผู้รับเหมา</b>ติดตั้ง เดินท่อ ย้าย ถอด ล้าง ตามแบบและสเปกของโครงการ</p></li>
+                <li><span aria-hidden="true">💵</span><p><b>ชำระเงินสด วันต่อวัน</b>จบงานวันไหน ชำระวันนั้นทันที หรือวางมัดจำก่อนเริ่มงาน แล้วชำระครบเมื่อเสร็จงาน</p></li>
+                <li><span aria-hidden="true">🚫</span><p><b>ไม่มีการหักเงินประกันผลงาน</b>เพราะร้านไม่ได้เป็นคู่สัญญาในงานประมูลของท่าน</p></li>
+                <li><span aria-hidden="true">🛡️</span><p><b>รับประกันงานติดตั้ง 3 เดือน</b>นับจากวันติดตั้ง และดูแลหลังการติดตั้งต่อเนื่อง</p></li>
             </ul>
             <p class="hint" style="color:#1e293b;font-size:.86rem;margin-top:.5rem">งานที่หน้างานยากหรือมีรายละเอียดมาก ส่งรูปหน้างานและแบบมาในแบบฟอร์มด้านล่าง ร้านจะพิจารณาและเสนอราคาให้อีกครั้ง หรือคุยรายละเอียดและข้อเสนออื่น ๆ ได้ทาง <a href="https://lin.ee/Vvo5Bdw" target="_blank" rel="noopener">แชท LINE</a> ค่ะ</p>
         </section>

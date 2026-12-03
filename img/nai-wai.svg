@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="t">
+<title id="t">ช่างไน มาสคอตอัชนัยแอร์ ยิ้มและไหว้ทักทาย</title>
+<defs>
+<linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3f63"/><stop offset="1" stop-color="#1c2b47"/></linearGradient>
+<radialGradient id="bg" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#e0f2fe"/><stop offset="1" stop-color="#e0f2fe" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="120" cy="130" r="108" fill="url(#bg)"/>
+<!-- ประกาย -->
+<g fill="#f59e0b"><path d="M34 70l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M200 52l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
+<path d="M206 112l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fb923c"/>
+<!-- ลำตัว เสื้อช่าง -->
+<path d="M52 236c2-46 26-70 68-70s66 24 68 70z" fill="url(#sh)" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+<path d="M104 168l16 20 16-20" fill="#f8fafc" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+<path d="M120 188v48" stroke="#111827" stroke-width="2.5"/>
+<rect x="138" y="196" width="26" height="18" rx="3" fill="#24375a" stroke="#111827" stroke-width="2"/>
+<path d="M142 200h18" stroke="#f97316" stroke-width="3" stroke-linecap="round"/>
+<!-- หัว ก้มเล็กน้อย -->
+<g transform="rotate(10 120 150)">
+  <ellipse cx="62" cy="112" rx="11" ry="14" fill="#f6c3a0" stroke="#111827" stroke-width="3"/>
+  <ellipse cx="178" cy="112" rx="11" ry="14" fill="#f6c3a0" stroke="#111827" stroke-width="3"/>
+  <path d="M64 104c0-40 24-62 56-62s56 22 56 62c0 38-24 60-56 60s-56-22-56-60z" fill="#f9cdab" stroke="#111827" stroke-width="3"/>
+  <!-- ผม -->
+  <path d="M60 104c-6-40 18-70 58-72 18-12 44-6 54 10 16 8 22 30 14 56-4-14-10-22-18-26-6 10-22 14-34 10 4 6 2 12-4 14-2-10-12-16-24-16-14 0-22 6-28 16-8 0-14 4-18 8z" fill="#3b2a20" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M92 52c10-8 24-10 34-6M140 44c10 2 18 8 22 16" fill="none" stroke="#6b4a36" stroke-width="3" stroke-linecap="round"/>
+  <!-- คิ้ว -->
+  <path d="M82 98q12-8 24-2M134 96q12-6 24 2" fill="none" stroke="#3b2a20" stroke-width="4" stroke-linecap="round"/>
+  <!-- ตายิ้ม -->
+  <path d="M84 116q10-12 20 0M136 116q10-12 20 0" fill="none" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
+  <!-- แก้มแดง -->
+  <ellipse cx="84" cy="132" rx="10" ry="6" fill="#f87171" opacity=".45"/>
+  <ellipse cx="156" cy="132" rx="10" ry="6" fill="#f87171" opacity=".45"/>
+  <!-- จมูก หนวด ปาก -->
+  <path d="M118 120q4 8-2 12" fill="none" stroke="#c98b6a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M104 138q16-6 32 0" fill="none" stroke="#5b4334" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 3"/>
+  <path d="M104 142q16 18 32 0z" fill="#fff" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M110 150q10 6 20 0" fill="#f87171"/>
+  <path d="M108 160q12 6 24 0" fill="none" stroke="#5b4334" stroke-width="2" stroke-linecap="round" stroke-dasharray="1.5 3"/>
+</g>
+<!-- มือไหว้ -->
+<path d="M120 236c-6-10-10-26-10-40 0-14 4-26 10-34 6 8 10 20 10 34 0 14-4 30-10 40z" fill="#f9cdab" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+<path d="M120 164v68" stroke="#111827" stroke-width="2"/>
+<path d="M92 236c4-18 10-30 18-38M148 236c-4-18-10-30-18-38" fill="none" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
+</svg>
