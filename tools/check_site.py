@@ -10,7 +10,7 @@ for f in pages:
         tag = m.group(0)
         if 'alt=' not in tag: bad.append(f'{f}: รูปไม่มีคำอธิบาย (alt) → {tag[:80]}')
         src = re.search(r'src="([^"]+)"', tag)
-        if src and src.group(1).startswith(('img/', '/img/')) and not re.search(r'\.(webp|svg)$', src.group(1)) and 'mascot' not in src.group(1):
+        if src and src.group(1).startswith(('img/', '/img/')) and not re.search(r'\.(webp|svg)(\?.*)?$', src.group(1)) and 'mascot' not in src.group(1):
             bad.append(f'{f}: รูปในเว็บยังไม่เป็น WebP → {src.group(1)}')
     for m in re.finditer(r'<i class="fa[^"]*"(?![^>]*aria-hidden)', s): bad.append(f'{f}: ไอคอนยังไม่ซ่อนจากโปรแกรมอ่าน → {m.group(0)}')
     for m in re.finditer(r'<button\b[^>]*>(.*?)</button>', s, re.S):
