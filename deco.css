@@ -1,0 +1,34 @@
+/* ของตกแต่งน่ารัก ๆ ทุกหน้า (วาดด้วยโค้ด ไม่มีไฟล์รูป) */
+.dc-host{position:relative;isolation:isolate}
+.dc-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.dc-host>*:not(.dc-layer){position:relative}
+.dc-stk{filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 3px 3px rgba(15,23,42,.18))}
+.dc-tw{position:absolute;width:14px;animation:dcTwinkle 2.4s ease-in-out infinite}
+.dc-sun{position:absolute;top:6px;right:4%;width:clamp(60px,12vw,100px);animation:dcBob 4s ease-in-out infinite}
+.dc-sun .rays{transform-origin:50px 50px;animation:dcSpin 18s linear infinite}
+.dc-ac{position:absolute;top:10px;left:3%;width:clamp(70px,15vw,120px);animation:dcBob 5s ease-in-out .6s infinite}
+.dc-ac .w{stroke-dasharray:6 8;animation:dcWind 1.2s linear infinite}
+.dc-ac .w2{animation-delay:.3s}.dc-ac .w3{animation-delay:.6s}
+.dc-ac .led{animation:dcBlink 2s steps(2) infinite}
+.dc-cloud{position:absolute;top:2px;width:clamp(48px,9vw,90px);opacity:.95;animation:dcDrift 26s linear infinite}
+.dc-snow{position:absolute;top:-24px;width:14px;opacity:.9;animation:dcFall linear infinite}
+.dc-foot{position:relative;overflow:hidden}
+.dc-birds{position:absolute;top:8px;left:-80px;width:64px;pointer-events:none;animation:dcFly 22s linear infinite}
+.dc-birds path{animation:dcFlap .5s ease-in-out infinite alternate;transform-origin:center}
+.dc-fdeco{padding-top:4px}
+.dc-man{display:block;width:54px;margin:0 auto 8px;animation:dcWave 3s ease-in-out infinite;transform-origin:50% 100%}
+.dc-man .arm{transform-origin:50px 48px;animation:dcArm .8s ease-in-out infinite alternate}
+@keyframes dcBob{50%{transform:translateY(-6px)}}
+@keyframes dcSpin{to{transform:rotate(360deg)}}
+@keyframes dcWind{to{stroke-dashoffset:-28}}
+@keyframes dcBlink{50%{opacity:.25}}
+@keyframes dcDrift{from{transform:translateX(-30vw)}to{transform:translateX(110vw)}}
+@keyframes dcFall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(30px,340px) rotate(240deg);opacity:0}}
+@keyframes dcFly{0%{transform:translateX(0)}60%,100%{transform:translateX(calc(100vw + 160px))}}
+@keyframes dcFlap{to{transform:scaleY(.55)}}
+@keyframes dcTwinkle{0%,100%{transform:scale(.4) rotate(0);opacity:.2}50%{transform:scale(1) rotate(90deg);opacity:1}}
+@keyframes dcArm{to{transform:rotate(-25deg)}}
+@keyframes dcWave{50%{transform:rotate(-5deg)}}
+@media (max-width:640px){.dc-ac{top:8px;left:2%;width:58px}.dc-sun{width:52px}.dc-snow:nth-of-type(n+6){display:none}}
+@media (prefers-reduced-motion:reduce){.dc-layer *,.dc-birds,.dc-birds *,.dc-man,.dc-man *{animation:none!important}.dc-snow,.dc-birds{display:none}}
+@media print{.dc-layer,.dc-birds,.dc-man{display:none}}
