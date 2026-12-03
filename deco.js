@@ -53,7 +53,7 @@
     [].forEach.call(document.querySelectorAll('main h2, .wrap h2, section h2'), function (h, i) {
       if (h.querySelector('.dc-mini-wrap') || h.closest(SKIP)) return;
       var s = document.createElement('span'); s.className = 'dc-mini-wrap dc-stk'; s.setAttribute('aria-hidden', 'true');
-      s.innerHTML = stk(pick(h.textContent, i), 'dc-mini a' + (i % 3)); h.appendChild(s);
+      s.innerHTML = stk(pick(h.textContent, i), 'dc-mini a' + (i % 5)); h.appendChild(s);
     });
     // สติกเกอร์ตัวใหญ่ลอยมุมการ์ด 3 จุดต่อหน้า (ไม่ใส่ในฟอร์ม)
     var cards = [].filter.call(document.querySelectorAll('.card, .fm-card, main section, main .rounded-2xl, main .rounded-3xl'), function (c) {
@@ -64,7 +64,7 @@
     [0.15, 0.5, 0.85].forEach(function (pos, n) {
       var c = cards[Math.floor(pos * cards.length)]; if (!c || c.querySelector('.dc-big')) return;
       var d = document.createElement('span'); d.className = 'dc-big-wrap dc-stk ' + (n % 2 ? 'l' : 'r'); d.setAttribute('aria-hidden', 'true');
-      d.innerHTML = stk(BIG[(start + n) % BIG.length], 'dc-big a' + n); c.insertBefore(d, c.firstChild);
+      d.innerHTML = stk(BIG[(start + n) % BIG.length], 'dc-big a' + [1, 3, 4][n]); c.insertBefore(d, c.firstChild);
     });
     var f = document.querySelector('footer');
     if (f && !f.querySelector('.dc-man')) {
@@ -73,6 +73,6 @@
       d.innerHTML = BIRDS + MAN; f.insertBefore(d, f.firstChild);
     }
   }
-  if (!document.querySelector('link[href*="deco.css"]')) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/deco.css?v=3'; document.head.appendChild(l); }
+  if (!document.querySelector('link[href*="deco.css"]')) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/deco.css?v=4'; document.head.appendChild(l); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', decorate); else decorate();
 })();
