@@ -101,6 +101,10 @@
         .ctr-list span { font-size: 1.4rem; line-height: 1; }
         .ctr-list p { font-size: .85rem; color: #334155; line-height: 1.5; }
         .ctr-list b { display: block; color: #0f172a; font-size: .92rem; }
+        .ctr-hi .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+        .ctr-hi p { min-height: 5.2rem; }
+        .ctr-hi .caret { display: inline-block; width: 2px; height: 1em; background: #1e3a8a; margin-left: 2px; vertical-align: -.15em; animation: ctrBlink .8s steps(1) infinite; }
+        @keyframes ctrBlink { 50% { opacity: 0; } }
     </style>
 </head>
 <body>
@@ -164,8 +168,8 @@
             <h2 class="q" id="ctrH" style="color:#1e3a8a">🤝 ยินดีต้อนรับท่านผู้รับเหมาทุกท่าน</h2>
             <p class="hint" style="color:#1e293b;font-size:.88rem;margin-top:.4rem">ร้านอัชนัยแอร์ยินดีให้บริการผู้รับเหมาทุกท่านที่เข้ามารับงานในจังหวัดนครราชสีมา ถ้าท่านรับเหมางานก่อสร้างหรืองานโครงการที่มีงานแอร์รวมอยู่ด้วย และกำลังมองหาทีม<b>รับเหมาแอร์โคราช</b>ที่ไว้ใจได้ ขอฝากเนื้อฝากตัวไว้ตรงนี้ค่ะ ทีมช่างของเราอยู่ในพื้นที่ คุ้นเคยเส้นทางและหน้างานในโคราช ท่านไม่ต้องยกทีมแอร์มาจากต่างจังหวัด ประหยัดค่าเดินทางและค่าที่พักได้มาก</p>
             <div class="ctr-hi">
-                <img src="/img/nai-wai.svg" width="120" height="120" alt="ช่างไน มาสคอตอัชนัยแอร์ ยิ้มและไหว้ทักทาย" loading="lazy">
-                <p>สวัสดีครับ 🙏<br>ยินดีร่วมงานกับผู้รับเหมาทุกท่าน<br><b>ฝากเนื้อฝากตัวด้วยครับ</b></p>
+                <img src="/img/nai-wai.svg?v=2" width="120" height="120" alt="ช่างไน มาสคอตอัชนัยแอร์ ยิ้มและไหว้ทักทาย" loading="lazy">
+                <p id="ctrSay"><span class="sr">สวัสดีครับ ยินดีร่วมงานกับผู้รับเหมาทุกท่าน ฝากเนื้อฝากตัวด้วยครับ</span><span aria-hidden="true" id="ctrType">สวัสดีครับ 🙏<br>ยินดีร่วมงานกับผู้รับเหมาทุกท่าน<br><b>ฝากเนื้อฝากตัวด้วยครับ</b></span></p>
             </div>
             <ul class="ctr-list">
                 <li><span aria-hidden="true">🛠️</span><p><b>รับงานแอร์ต่อจากผู้รับเหมา</b>ติดตั้ง เดินท่อ ย้าย ถอด ล้าง ตามแบบและสเปกของโครงการ</p></li>
@@ -337,5 +341,40 @@
     })();
     </script>
 <script src="/deco.js?v=9" defer></script>
+    <script>
+    // ช่างไนพิมพ์คำทักทายทีละตัว (ตัดคำแบบไม่แยกสระ/วรรณยุกต์ไทย) วนซ้ำทุก ~8 วินาที
+    (function () {
+        var box = document.getElementById('ctrType');
+        if (!box || !window.IntersectionObserver || !window.Intl || !Intl.Segmenter) return;
+        if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var lines = [['สวัสดีครับ 🙏', ''], ['ยินดีร่วมงานกับผู้รับเหมาทุกท่าน', ''], ['ฝากเนื้อฝากตัวด้วยครับ', 'b']];
+        var seg = new Intl.Segmenter('th', { granularity: 'grapheme' });
+        var parts = lines.map(function (l) { return [].map.call(Array.from(seg.segment(l[0])), function (x) { return x.segment; }); });
+        var timer = null, started = false;
+        function esc(t) { return t.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+        function draw(n) {
+            var html = [], left = n;
+            for (var i = 0; i < parts.length; i++) {
+                var k = Math.min(left, parts[i].length); left -= k;
+                var t = esc(parts[i].slice(0, k).join(''));
+                if (lines[i][1] === 'b') t = '<b>' + t + '</b>';
+                html.push(t);
+                if (k < parts[i].length) break;
+            }
+            box.innerHTML = html.join('<br>') + '<span class="caret"></span>';
+        }
+        function run() {
+            var total = parts.reduce(function (a, p) { return a + p.length; }, 0), n = 0;
+            clearInterval(timer);
+            timer = setInterval(function () {
+                draw(++n);
+                if (n >= total) { clearInterval(timer); setTimeout(run, 5000); }
+            }, 70);
+        }
+        new IntersectionObserver(function (es, ob) {
+            if (es[0].isIntersecting && !started) { started = true; ob.disconnect(); draw(0); run(); }
+        }, { threshold: 0.4 }).observe(box);
+    })();
+    </script>
 </body>
 </html>
