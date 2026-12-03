@@ -6,7 +6,7 @@
 import re, glob, io, os, sys, urllib.request
 from PIL import Image, ImageOps
 
-OUT = 'img/x'; MAXW = 1200; MAXH = 1600; Q = 74
+OUT = 'img/x'; MAXW = 900; MAXH = 1200; Q = 72
 PAT = re.compile(r'https://i\.ibb\.co/([A-Za-z0-9]+)/([^"\'\s)<>]+)')
 os.makedirs(OUT, exist_ok=True)
 files = sorted(glob.glob('*.html') + glob.glob('news/*.html'))
