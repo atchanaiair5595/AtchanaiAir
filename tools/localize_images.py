@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """ย้ายรูปที่ฝากไว้ i.ibb.co มาเก็บใน img/x/ เป็น WebP แล้วแก้ลิงก์ในหน้าเว็บให้เอง (รันบน GitHub Actions)
-- ข้ามบรรทัด og:image / ข้อมูล schema (ให้แอปแชร์ลิงก์ยังใช้รูปเดิมได้)
+- og:image ใช้สำเนา JPG ใน img/og/ (แอปแชร์ลิงก์อ่านได้ทุกแอป) ข้อมูล schema ชี้รูป WebP ในเว็บ
 - ใส่ width/height ให้รูปในหน้าที่ใช้ tw.css เพื่อกันหน้ากระตุก
 """
 import re, glob, io, os, sys, urllib.request
@@ -31,14 +31,31 @@ def local(m):
     cache[url] = '/' + path
     return cache[url]
 
+SITE = 'https://www.atchanaiair-korat.com'
+
+def og(m):
+    """รูปตอนแชร์ลิงก์ (LINE/Facebook) ใช้ JPG ใน img/og/ ไม่โหลดตอนเปิดหน้าเว็บ จึงไม่ทำให้เว็บช้า"""
+    p = local(m)
+    if not p: return None
+    out = 'img/og/' + os.path.basename(p)[:-5] + '.jpg'
+    if not os.path.exists(out):
+        os.makedirs('img/og', exist_ok=True)
+        Image.open(p.lstrip('/')).convert('RGB').save(out, 'JPEG', quality=80, optimize=True, progressive=True)
+    return SITE + '/' + out
+
 def size(p):
     with Image.open(p.lstrip('/')) as im: return im.size
 
 for f in files:
     src = open(f, encoding='utf-8').read(); out = []
     for line in src.split('\n'):
-        if 'i.ibb.co' in line and 'og:image' not in line and '"image"' not in line and 'preconnect' not in line:
-            line = PAT.sub(lambda m: local(m) or m.group(0), line)
+        if 'i.ibb.co' in line and 'preconnect' not in line:
+            if 'og:image' in line or 'twitter:image' in line:
+                line = PAT.sub(lambda m: og(m) or m.group(0), line)
+            elif '"image"' in line:
+                line = PAT.sub(lambda m: (SITE + local(m)) if local(m) else m.group(0), line)
+            else:
+                line = PAT.sub(lambda m: local(m) or m.group(0), line)
         out.append(line)
     new = '\n'.join(out)
     if 'tw.css' in new or 'cdn.tailwindcss.com' in new:
