@@ -36,17 +36,35 @@
       L.innerHTML = h; host.insertBefore(L, host.firstChild);
     }
 
-    // สติกเกอร์เล็ก ๆ ท้ายหัวข้อ (สลับลาย: เกล็ดหิมะหมุน / ประกายดาว / พระอาทิตย์จิ๋ว / ลมแอร์)
-    var MINI = [
-      '<svg class="dc-mini spin" viewBox="0 0 20 20"><g stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"><path d="M10 1v18M2.2 5.5l15.6 9M2.2 14.5l15.6-9"/></g></svg>',
-      '<svg class="dc-mini tw" viewBox="0 0 20 20"><path d="M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z" fill="#fbbf24"/></svg>',
-      '<svg class="dc-mini bob" viewBox="0 0 20 20"><circle cx="10" cy="10" r="5.5" fill="#fde047" stroke="#f59e0b" stroke-width="1.5"/><g stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round"><path d="M10 1v2.5M10 16.5V19M1 10h2.5M16.5 10H19M3.6 3.6l1.8 1.8M14.6 14.6l1.8 1.8M3.6 16.4l1.8-1.8M14.6 5.4l1.8-1.8"/></g></svg>',
-      '<svg class="dc-mini wind" viewBox="0 0 24 20"><g fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"><path d="M2 6h12a3 3 0 1 0-3-3"/><path d="M2 11h17a3 3 0 1 1-3 3"/><path d="M2 16h8"/></g></svg>'
-    ];
+    // สติกเกอร์การ์ตูนชุดธรรมชาติ (ไฟล์เดียว /stickers.svg ใช้ซ้ำทุกหน้า)
+    var SP = '/stickers.svg?v=1#';
+    function stk(id, cls) { return '<svg class="' + cls + '" viewBox="0 0 64 64"><use href="' + SP + id + '"/></svg>'; }
+    var KEY = [[/น้ำอุ่น/, 'heater'], [/ล้าง/, 'aircon'], [/ซ่อม|อาการ/, 'thermo'], [/ติดตั้ง|ย้าย|บ้าน|หอพัก/, 'house'], [/ประกัน|มั่นใจ|ปลอดภัย/, 'teru'],
+      [/รีวิว|ติชม|ขอบคุณ/, 'flower'], [/ราคา|ค่า|โปร/, 'snowflake'], [/ผลงาน|ภาพ|รูป/, 'sun'], [/พื้นที่|โซน|ตำบล|แผนที่|หมู่บ้าน/, 'fuji'],
+      [/ถาม|คำถาม|เคล็ดลับ|เช็ก/, 'bird'], [/ขั้นตอน|วิธี/, 'leaf'], [/ฝน|ชื้น/, 'raincloud'], [/ใคร|ช่าง|รู้จัก/, 'snowman'], [/สัตว์|ขน/, 'dog']];
+    var ROT = ['sun', 'snowman', 'leaf', 'cat', 'cloud', 'tree', 'squirrel', 'drop', 'rainbow', 'bird', 'flower', 'fuji', 'dog', 'snowflake', 'teru', 'raincloud'];
+    var used = {};
+    function pick(text, i) {
+      for (var n = 0; n < KEY.length; n++) if (KEY[n][0].test(text) && !used[KEY[n][1]]) { used[KEY[n][1]] = 1; return KEY[n][1]; }
+      for (var m = 0; m < ROT.length; m++) { var id = ROT[(i + m) % ROT.length]; if (!used[id]) { used[id] = 1; return id; } }
+      return ROT[i % ROT.length];
+    }
+    var SKIP = 'form, #quoter, .q-wrap, .dc-layer, footer';
     [].forEach.call(document.querySelectorAll('main h2, .wrap h2, section h2'), function (h, i) {
-      if (h.querySelector('.dc-mini') || h.closest('.dc-layer, form, #quoter, .q-wrap')) return;
+      if (h.querySelector('.dc-mini-wrap') || h.closest(SKIP)) return;
       var s = document.createElement('span'); s.className = 'dc-mini-wrap dc-stk'; s.setAttribute('aria-hidden', 'true');
-      s.innerHTML = MINI[i % MINI.length]; h.appendChild(s);
+      s.innerHTML = stk(pick(h.textContent, i), 'dc-mini a' + (i % 3)); h.appendChild(s);
+    });
+    // สติกเกอร์ตัวใหญ่ลอยมุมการ์ด 3 จุดต่อหน้า (ไม่ใส่ในฟอร์ม)
+    var cards = [].filter.call(document.querySelectorAll('.card, .fm-card, main section, main .rounded-2xl, main .rounded-3xl'), function (c) {
+      return !c.closest(SKIP) && !c.querySelector('input, select, textarea, iframe') && !c.closest('.dc-host') && c.offsetHeight > 160 && !c.querySelector('.dc-big');
+    }).filter(function (c, i, a) { return !a.some(function (o) { return o !== c && o.contains(c); }); });
+    var BIG = ['teru', 'squirrel', 'cat', 'tree', 'dog', 'rainbow', 'snowman', 'fuji', 'flower'];
+    var start = (location.pathname.length * 7) % BIG.length;
+    [0.15, 0.5, 0.85].forEach(function (pos, n) {
+      var c = cards[Math.floor(pos * cards.length)]; if (!c || c.querySelector('.dc-big')) return;
+      var d = document.createElement('span'); d.className = 'dc-big-wrap dc-stk ' + (n % 2 ? 'l' : 'r'); d.setAttribute('aria-hidden', 'true');
+      d.innerHTML = stk(BIG[(start + n) % BIG.length], 'dc-big a' + n); c.insertBefore(d, c.firstChild);
     });
     var f = document.querySelector('footer');
     if (f && !f.querySelector('.dc-man')) {
@@ -55,6 +73,6 @@
       d.innerHTML = BIRDS + MAN; f.insertBefore(d, f.firstChild);
     }
   }
-  if (!document.querySelector('link[href*="deco.css"]')) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/deco.css?v=2'; document.head.appendChild(l); }
+  if (!document.querySelector('link[href*="deco.css"]')) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/deco.css?v=3'; document.head.appendChild(l); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', decorate); else decorate();
 })();
