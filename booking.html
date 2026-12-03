@@ -282,7 +282,7 @@
             var z = state.zone; if (!z) return '';
             var where = (state.zname ? state.zname + ' · ' : '') + (state.zkm ? '~' + state.zkm + ' กม. · ' : '');
             if (z === '?') return '🚗 ' + where + 'ไม่แน่ใจโซน ให้ร้านเช็กค่าเดินทาง';
-            if (z === 'p') return '';  // โซนใกล้ร้าน ไม่มีค่าเดินทาง ไม่ต้องขึ้นบรรทัดให้รก
+            if (z === 'p') return '🚗 ' + ZN.p + ' · ' + where + 'ไม่มีค่าเดินทาง';
             if (freeByUnits()) return '🚗 ' + ZN[z] + ' · ' + where + 'ล้าง 3 ชุดขึ้นไป ฟรีค่าเดินทาง (ราคาปกติ)';
             return '🚗 ' + ZN[z] + ' · ' + where + (state.wait && z === 'b' ? 'ขอรอคิวพ่วง (ไม่มีค่าเดินทาง)' : 'รับทราบค่าเดินทาง ' + FEE[z] + ' บาท');
         }
