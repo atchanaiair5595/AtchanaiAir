@@ -17,8 +17,8 @@
 .dc-birds path{animation:dcFlap .5s ease-in-out infinite alternate;transform-origin:center}
 .dc-fdeco{padding-top:4px}
 .dc-truck{display:block;width:min(100%,300px);height:auto;margin:0 auto 6px}
-.dc-man{display:block;width:54px;margin:0 auto 8px;animation:dcWave 3s ease-in-out infinite;transform-origin:50% 100%}
-.dc-man .arm{transform-origin:50px 48px;animation:dcArm .8s ease-in-out infinite alternate}
+.dc-teru{display:block;width:58px;height:58px;margin:0 auto 6px;animation:dcTilt 3.4s ease-in-out infinite;transform-origin:50% 90%}
+.dc-frow{display:flex;align-items:flex-end;justify-content:center;gap:6px}.dc-frow .dc-truck{margin:0}
 @keyframes dcBob{50%{transform:translateY(-6px)}}
 @keyframes dcSpin{to{transform:rotate(360deg)}}
 @keyframes dcWind{to{stroke-dashoffset:-28}}
@@ -28,11 +28,9 @@
 @keyframes dcFly{0%{transform:translateX(0)}60%,100%{transform:translateX(calc(100vw + 160px))}}
 @keyframes dcFlap{to{transform:scaleY(.55)}}
 @keyframes dcTwinkle{0%,100%{transform:scale(.4) rotate(0);opacity:.2}50%{transform:scale(1) rotate(90deg);opacity:1}}
-@keyframes dcArm{to{transform:rotate(-25deg)}}
-@keyframes dcWave{50%{transform:rotate(-5deg)}}
 @media (max-width:640px){.dc-ac{top:8px;left:2%;width:58px}.dc-sun{width:52px}.dc-snow:nth-of-type(n+6){display:none}}
-@media (prefers-reduced-motion:reduce){.dc-layer *,.dc-birds,.dc-birds *,.dc-man,.dc-man *{animation:none!important}.dc-snow,.dc-birds{display:none}}
-@media print{.dc-layer,.dc-birds,.dc-man{display:none}}
+@media (prefers-reduced-motion:reduce){.dc-layer *,.dc-birds,.dc-birds *,.dc-teru{animation:none!important}.dc-snow,.dc-birds{display:none}}
+@media print{.dc-layer,.dc-birds,.dc-fdeco{display:none}}
 .dc-mini-wrap{display:inline-flex;vertical-align:middle;margin-left:.35rem}
 .dc-mini{width:1.6em;height:1.6em}
 .dc-big-wrap{float:right;margin:-4px -2px 6px 10px;shape-outside:circle(50%)}
