@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 150" width="320" height="150">
+  <rect width="320" height="150" fill="#f1f5f9"/>
+  <rect x="0" y="0" width="200" height="150" fill="#fefce8"/>
+  <rect x="200" y="0" width="120" height="150" fill="#e2e8f0"/>
+  <rect x="198" y="0" width="6" height="150" fill="#cbd5e1"/>
+  <rect x="18" y="18" width="150" height="38" rx="9" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="28" y="44" width="130" height="5" rx="2.5" fill="#cbd5e1"/>
+  <circle cx="150" cy="28" r="2.5" fill="#38bdf8"/>
+  <path d="M174 32h16v110" fill="none" stroke="#fff" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M174 32h16v110" fill="none" stroke="#94a3b8" stroke-width="14" stroke-linejoin="round" stroke-opacity=".35"/>
+  <path d="M174 32h16v110" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M190 95h40" stroke="#fff" stroke-width="14"/>
+  <path d="M190 95h40" stroke="#94a3b8" stroke-width="14" stroke-opacity=".35"/>
+  <path d="M190 95h40" stroke="#fff" stroke-width="10"/>
+  <rect x="232" y="70" width="74" height="58" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+  <circle cx="262" cy="99" r="19" fill="none" stroke="#cbd5e1" stroke-width="3"/>
+  <path d="M262 82v34M245 99h34" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="288" y="78" width="12" height="42" rx="2" fill="#e2e8f0"/>
+  <text x="96" y="86" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#0369a1">รางครอบท่อสีขาว</text>
+  <text x="96" y="104" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">เก็บท่อเรียบร้อย ไม่ตากแดด</text>
+  <path d="M150 82 l22 -8" stroke="#0369a1" stroke-width="1.5" fill="none"/>
+</svg>

@@ -266,6 +266,12 @@
                     <label><input type="radio" name="mv_floor" value="ชั้น 2">ชั้น 2</label>
                     <label><input type="radio" name="mv_floor" value="ชั้น 3 ขึ้นไป">ชั้น 3 ขึ้นไป</label>
                 </div>
+                <span class="lbl2">ตัวเลือกเพิ่ม</span>
+                <label class="ck"><input type="checkbox" id="mv_rail"> ต้องการใส่รางครอบท่อ (สวยงาม ทนทาน)</label>
+                <div id="mv_railinfo" hidden>
+                    <img src="/img/rail.svg" width="320" height="150" alt="ภาพวาดตัวอย่างรางครอบท่อสีขาว เก็บท่อแอร์จากเครื่องในห้องไปคอยล์ร้อน" loading="lazy" style="width:100%;height:auto;border-radius:.7rem;margin-top:.5rem">
+                    <p class="note">• ติดตั้งระยะปกติ (ออกหลังชนหลัง) เพิ่ม 1,000 บาท<br>• ระยะยาวกว่านั้น คิดตามจริง 2 เส้นแรก 1,000 บาท เส้นต่อไปเส้นละ 300 บาท</p>
+                </div>
                 <label class="ck" id="mv_farwrap"><input type="checkbox" id="mv_far"> จุดใหม่ต้องเดินท่อไกลกว่าจุดเดิม</label>
                 <p class="note">📍 ที่อยู่หรือหมุดในขั้นที่ 4 ให้ใส่จุดที่ช่างต้องไปถึงก่อน (จุดที่ถอดแอร์)</p>
                 <div class="rpf"><p class="rperr" style="color:#64748b;font-weight:600">ไม่ทราบข้อไหน ข้ามได้เลย</p><button type="button" class="rpok">👍 OK บันทึก</button></div>
@@ -399,7 +405,8 @@
                 used && '🔩 เครื่องที่ถอดมา: ' + [$('mv_lock').checked ? 'ล็อกน้ำยาแล้ว' : 'ไม่ได้ล็อกน้ำยา/ไม่แน่ใจ', $('mv_pipe').checked ? 'มีท่อทองแดง+อุปกรณ์' : 'ไม่มีท่อทองแดง/ไม่แน่ใจ', radio('mv_gas')].filter(Boolean).join(' · '),
                 mv && val('mv_from') && '📤 ถอดจาก: ' + val('mv_from'),
                 dest && '📥 ติดที่: ' + dest,
-                mv && $('mv_far').checked && '📏 จุดใหม่เดินท่อไกลกว่าเดิม'];
+                mv && $('mv_far').checked && '📏 จุดใหม่เดินท่อไกลกว่าเดิม',
+                $('mv_rail').checked && '📐 ต้องการใส่รางครอบท่อ'];
         }
         function otherLines() {
             if (!isOther()) return [];
@@ -415,6 +422,7 @@
             var mv = radio('mv_job') === 'ย้ายแอร์';
             $('mv_fromwrap').hidden = !mv; $('mv_farwrap').hidden = !mv;
             $('mv_toaddrwrap').hidden = radio('mv_to') !== 'ที่อื่น';
+            $('mv_railinfo').hidden = !$('mv_rail').checked;
             $('mv_used').hidden = radio('mv_job') !== 'ติดตั้งแอร์ที่ถอดมาแล้ว';
             $('mv_okmsg').hidden = !($('mv_lock').checked || $('mv_pipe').checked);
         }
