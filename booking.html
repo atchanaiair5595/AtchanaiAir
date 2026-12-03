@@ -174,6 +174,7 @@
     </div>
     <p style="max-width:40rem;margin:.6rem auto 0;padding:0 1rem;text-align:center"><a href="service_family.html" style="display:inline-block;background:#fff7ed;border:1.5px solid #fdba74;color:#9a3412;font-weight:800;font-size:.9rem;border-radius:999px;padding:.5rem 1rem;text-decoration:none">👨‍👩‍👧 จองให้คุณพ่อคุณแม่ที่บ้าน (ลูกหลานจองและโอนแทน) →</a></p>
     <main class="wrap">
+        <div class="zbox" id="locnote" role="status" hidden style="margin-bottom:1rem;font-size:.95rem"></div>
         <div class="card">
             <h2 class="q"><i>1</i> วันที่สะดวก</h2>
             <p class="hint">เลื่อนซ้าย-ขวาเพื่อดูวันอื่น</p>
@@ -557,6 +558,13 @@
                     var want = L.place ? 'p|หมู่บ้านรอบ มทส.' : L.zone + '|' + L.tambon;
                     var op = [].filter.call($('f_zone').options, function (o) { return o.value === want; })[0];
                     if (op) { $('f_zone').value = want; state.zone = want.split('|')[0]; state.zname = want.split('|')[1]; state.zkm = null; }
+                }
+                if (state.zone) {
+                    var ln = $('locnote'), zt = { p: 'โซนชมพู ไม่มีค่าเดินทาง', b: 'โซนฟ้า', r: 'โซนแดง' }[state.zone] || '';
+                    ln.className = 'zbox ' + state.zone; ln.hidden = false;
+                    ln.innerHTML = '<b>✅ ' + (state.pin ? 'ปักหมุดตำแหน่งที่เช็กไว้ให้แล้ว' : 'ใส่พื้นที่ที่เลือกไว้ให้แล้ว') + '</b>' +
+                        '<span>' + (state.pin ? 'ห่างร้านประมาณ ' + state.zkm + ' กม.' : (L.place || L.tambon || '').replace(/[<>&"]/g, '')) + ' · ' + zt + '</span>' +
+                        '<span>ไม่ต้องปักหมุดหรือเลือกตำบลซ้ำ เลือกวัน บริการ แล้วใส่ชื่อได้เลย · <a href="#pin">ดูหรือแก้สถานที่</a></span>';
                 }
             }
         } catch (e) {}

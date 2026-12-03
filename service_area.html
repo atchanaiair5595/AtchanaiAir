@@ -244,11 +244,11 @@
             el.innerHTML = '<h3>' + title + '</h3><p><b>' + INFO[c][0] + '</b></p><p>' + INFO[c][1] + '</p>' + (extra || '') +
                 (nolink ? '' : '<p style="margin-top:.6rem"><a href="booking.html" style="font-weight:800;color:#c2410c">📅 จองคิวเลย →</a></p>');
             var a = el.querySelector('a[href="booking.html"]');
-            if (a && loc) a.addEventListener('click', function () { keep(loc); });
+            if (a && loc) a.addEventListener('click', function () { keep(loc); a.href = 'booking.html?from=area&t=' + Date.now(); });
         }
         var dlg = document.getElementById('zdlg'), dlgLoc = null;
         function closeDlg() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
-        document.getElementById('zdOk').addEventListener('click', function () { if (dlgLoc) keep(dlgLoc); location.href = 'booking.html'; });
+        document.getElementById('zdOk').addEventListener('click', function () { if (dlgLoc) keep(dlgLoc); location.href = 'booking.html?from=area&t=' + Date.now(); });
         document.getElementById('zdNo').addEventListener('click', closeDlg);
         dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDlg(); });
         function openDlg(c, title, extra, loc) {
