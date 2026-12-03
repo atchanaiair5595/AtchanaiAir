@@ -225,6 +225,11 @@
             if (it.model) tags.append(el('span', '', 'รุ่น ' + it.model));
             if (it.freeClean) tags.append(el('span', 'free', '🎁 ล้างแอร์ฟรี 1 ครั้ง'));
             if (tags.childNodes.length) b.append(tags);
+            if (it.btuActual) {
+                var ba = el('p', 'card__why', '📐 ความเย็นจริงตามสเปกผู้ผลิต: ' + Number(it.btuActual).toLocaleString('th-TH') + ' BTU/ชม. ');
+                if (it.brochure || it.specUrl) { var src = el('a', '', '(ดูเอกสารแบรนด์)'); src.href = it.specUrl || it.brochure; src.target = '_blank'; src.rel = 'noopener'; src.style.color = '#2563eb'; src.style.fontWeight = '700'; ba.append(src); }
+                b.append(ba);
+            }
             if (it.price) {
                 var p = el('p', 'card__price', (it.from === 'tiktok' ? '≈ ' : '') + baht(it.price));
                 if (it.regular && it.regular > it.price) p.append(el('del', '', baht(it.regular)));
@@ -245,7 +250,8 @@
                 if (it.specs && it.specs.length) more.append(list('จุดเด่น', it.specs));
                 if (it.warranty && it.warranty.length) more.append(list('ประกันผู้ผลิต', it.warranty));
                 var ws = list('ประกันจากร้าน', ['รับประกันงานติดตั้ง 3 เดือน', 'ท่อทองแดงรั่ว ซ่อมฟรี 1 ปี', 'ฟรีค่าเดินทางในอำเภอเมืองนครราชสีมา', 'ร้านช่วยประสานงานเคลมกับผู้ผลิตให้']); ws.className = 'w-shop'; more.append(ws);
-                if (it.brochure) { var bl = el('a', '', '📄 โบรชัวร์ทางการของแบรนด์'); bl.href = it.brochure; bl.target = '_blank'; bl.rel = 'noopener'; var pp = el('p'); pp.style.marginTop = '.4rem'; pp.append(bl); more.append(pp); }
+                var links = [['brochure', '📄 ดาวน์โหลดโบรชัวร์ทางการ'], ['specUrl', '📑 ตารางสเปกจากผู้ผลิต'], ['official', '🌐 หน้ารุ่นนี้บนเว็บแบรนด์']];
+                links.forEach(function (L) { if (it[L[0]]) { var a = el('a', '', L[1]); a.href = it[L[0]]; a.target = '_blank'; a.rel = 'noopener'; var pp = el('p'); pp.style.marginTop = '.35rem'; pp.append(a); more.append(pp); } });
                 b.append(more);
                 var ask = el('a', 'card__btn', '💬 สอบถาม / จองติดตั้งรุ่นนี้');
                 ask.href = 'https://line.me/R/oaMessage/@195qaimc/?' + encodeURIComponent('สนใจ ' + it.name + (it.model ? ' (รุ่น ' + it.model + ')' : '') + ' ราคา ' + baht(it.price) + ' จากหน้าเว็บค่ะ/ครับ');
