@@ -95,7 +95,7 @@
         .fm-en{background:#eff6ff;border:1px solid #bfdbfe;border-radius:1.1rem;padding:1rem;margin-top:1rem;font-size:.9rem;color:#1e293b}
         .zl{list-style:none;padding:0;margin-top:.5rem;display:flex;flex-wrap:wrap;gap:.4rem}
         .zb{font:inherit;font-size:.9rem;font-weight:700;border-radius:999px;padding:.45rem .8rem;cursor:pointer;border:1.5px solid}
-        .zb.p{background:#fdf2f8;border-color:#f9a8d4;color:#9d174d}.zb.b{background:#eff6ff;border-color:#93c5fd;color:#1e40af}.zb.r{background:#fef2f2;border-color:#fca5a5;color:#991b1b}
+        .zb.p{background:#fdf2f8;border-color:#f472b6;color:#9d174d}.zb.b{background:#eff6ff;border-color:#60a5fa;color:#1e40af}.zb.r{background:#fef2f2;border-color:#fca5a5;color:#991b1b}
         .zb[aria-pressed="true"]{outline:3px solid #0f172a;outline-offset:1px}
         .res{margin-top:.8rem;border-radius:1rem;padding:1rem;font-size:.95rem;border:1.5px solid #e2e8f0;background:#f8fafc}
         .res.p{background:#fdf2f8;border-color:#f9a8d4}.res.b{background:#eff6ff;border-color:#93c5fd}.res.r{background:#fef2f2;border-color:#fca5a5}
@@ -104,6 +104,8 @@
         .legend div{border-radius:.9rem;padding:.75rem .9rem;font-size:.92rem;color:#334155}
         .zone h3{font-size:1rem;font-weight:800;color:#0f172a;margin-top:1rem}
         .zone small{font-weight:600;color:#64748b}
+        .zc{display:inline-flex;align-items:center;justify-content:center;min-width:2.3em;height:2.3em;padding:0 .3em;border-radius:999px;font-weight:800;font-size:.78rem;color:#fff;vertical-align:middle;box-shadow:0 0 0 2px #fff,0 1px 3px rgba(0,0,0,.25);margin-right:.35em;line-height:1}
+        .zc.p{background:#ec4899}.zc.b{background:#3b82f6}.zc.r{background:#ef4444}
     </style>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "พื้นที่บริการล้างแอร์ ซ่อมแอร์ ติดตั้งแอร์ อัชนัยแอร์ โคราช", "url": "https://www.atchanaiair-korat.com/service_area.html", "provider": {"@id": "https://www.atchanaiair-korat.com/"}, "areaServed": [{"@type": "Place", "name": "ตำบลสุรนารี"}, {"@type": "Place", "name": "มหาวิทยาลัยเทคโนโลยีสุรนารี"}, {"@type": "Place", "name": "บ้านโกรกเดือนห้า"}, {"@type": "Place", "name": "ตำบลไชยมงคล"}, {"@type": "Place", "name": "ตำบลหนองบัวศาลา"}, {"@type": "Place", "name": "ตำบลโคกกรวด"}, {"@type": "Place", "name": "ตำบลหนองจะบก"}, {"@type": "Place", "name": "ตำบลปรุใหญ่"}, {"@type": "Place", "name": "ตำบลโพธิ์กลาง"}, {"@type": "Place", "name": "ตำบลในเมือง"}, {"@type": "Place", "name": "ตำบลหัวทะเล"}, {"@type": "Place", "name": "ตำบลหมื่นไวย"}, {"@type": "Place", "name": "ตำบลบ้านเกาะ"}, {"@type": "Place", "name": "ตำบลบ้านใหม่"}, {"@type": "Place", "name": "ตำบลหนองกระทุ่ม"}, {"@type": "Place", "name": "ตำบลธงชัยเหนือ"}, {"@type": "City", "name": "นครราชสีมา"}]}</script>
 </head>
@@ -168,9 +170,9 @@
         <section class="fm-card">
             <h2>🎨 ค่าเดินทางแบ่งตามระยะทางจากร้าน</h2>
             <div class="legend">
-                <div style="background:#fdf2f8;border:1.5px solid #f9a8d4">🩷 <b>ไม่เกิน 20 กม.</b> ไม่มีค่าเดินทาง<br><span style="font-size:.86rem">ล้าง 3 ชุดขึ้นไป ได้โปรลดราคา (ผนัง 400 แขวน 700 สี่ทิศทาง/ตู้ตั้ง 1,200 บาท)</span></div>
-                <div style="background:#eff6ff;border:1.5px solid #93c5fd">🩵 <b>21–30 กม.</b><br>ล้าง 3 ชุดขึ้นไป: ราคาปกติ (ผนัง 500 แขวน 800 สี่ทิศทาง/ตู้ตั้ง 1,500 บาท) <b>ฟรีค่าเดินทาง</b><br>น้อยกว่า 3 ชุด: ค่าเดินทาง 200 บาท</div>
-                <div style="background:#fef2f2;border:1.5px solid #fca5a5">🔴 <b>เกิน 30 กม.</b><br>ล้างแอร์ราคาปกติ (ผนัง 500 แขวน 800 สี่ทิศทาง/ตู้ตั้ง 1,500 บาท) ไม่ร่วมโปรโมชั่นส่วนลด และมีค่าเดินทาง 500 บาททุกกรณี</div>
+                <div style="background:#fdf2f8;border:1.5px solid #f9a8d4"><span class="zc p">≤20</span><b>ไม่เกิน 20 กม.</b> ไม่มีค่าเดินทาง<br><span style="font-size:.86rem">ล้าง 3 ชุดขึ้นไป ได้โปรลดราคา (ผนัง 400 แขวน 700 สี่ทิศทาง/ตู้ตั้ง 1,200 บาท)</span></div>
+                <div style="background:#eff6ff;border:1.5px solid #93c5fd"><span class="zc b">≤30</span><b>21–30 กม.</b><br>ล้าง 3 ชุดขึ้นไป: ราคาปกติ (ผนัง 500 แขวน 800 สี่ทิศทาง/ตู้ตั้ง 1,500 บาท) <b>ฟรีค่าเดินทาง</b><br>น้อยกว่า 3 ชุด: ค่าเดินทาง 200 บาท</div>
+                <div style="background:#fef2f2;border:1.5px solid #fca5a5"><span class="zc r">30++</span><b>เกิน 30 กม.</b><br>ล้างแอร์ราคาปกติ (ผนัง 500 แขวน 800 สี่ทิศทาง/ตู้ตั้ง 1,500 บาท) ไม่ร่วมโปรโมชั่นส่วนลด และมีค่าเดินทาง 500 บาททุกกรณี</div>
                 <div style="background:#f8fafc;border:1.5px solid #e2e8f0;font-size:.86rem">โซนฟ้าและโซนแดงคิดราคาปกติ ไม่ร่วมโปรโมชั่นส่วนลด</div>
             </div>
             <p style="margin-top:.8rem"><b>⏳ โซนฟ้ารอคิวพ่วงได้ ไม่มีค่าเดินทาง:</b> ถ้าไม่รีบ ร้านจะจัดคิวไปพร้อมบ้านอื่นในทิศเดียวกัน แต่ไม่สามารถระบุวันแน่นอนได้ ร้านจะแจ้งเมื่อมีคิวในทิศของคุณ</p>
@@ -222,9 +224,9 @@
         'use strict';
         var SHOP = [14.8583194, 102.0290048];
         var INFO = {
-            p: ['🩷 ไม่มีค่าเดินทาง', 'อยู่ในพื้นที่ใกล้ร้าน ไม่เกิน 20 กม. ล้าง 3 ชุดขึ้นไปได้โปรลดราคา (ผนัง 400 แขวน 700 สี่ทิศทาง/ตู้ตั้ง 1,200 บาท)'],
-            b: ['🩵 ล้าง 3 ชุดขึ้นไป ฟรีค่าเดินทาง', 'ระยะ 21–30 กม. ล้าง 3 ชุดขึ้นไป ราคาปกติ (ผนัง 500 แขวน 800 สี่ทิศทาง/ตู้ตั้ง 1,500 บาท) ฟรีค่าเดินทาง น้อยกว่า 3 ชุด ค่าเดินทาง 200 บาท หรือรอคิวพ่วงได้ ไม่มีค่าเดินทาง (ราคาปกติ ไม่ร่วมโปรโมชั่นส่วนลด)'],
-            r: ['🔴 ค่าเดินทาง 500 บาท', 'ระยะเกิน 30 กม. ล้างแอร์ราคาปกติ (ผนัง 500 แขวน 800 สี่ทิศทาง/ตู้ตั้ง 1,500 บาท) ไม่ร่วมโปรโมชั่นส่วนลด และมีค่าเดินทาง 500 บาท ทุกกรณี']
+            p: ['<span class="zc p">≤20</span>ไม่มีค่าเดินทาง', 'อยู่ในพื้นที่ใกล้ร้าน ไม่เกิน 20 กม. ล้าง 3 ชุดขึ้นไปได้โปรลดราคา (ผนัง 400 แขวน 700 สี่ทิศทาง/ตู้ตั้ง 1,200 บาท)'],
+            b: ['<span class="zc b">≤30</span>ล้าง 3 ชุดขึ้นไป ฟรีค่าเดินทาง', 'ระยะ 21–30 กม. ล้าง 3 ชุดขึ้นไป ราคาปกติ (ผนัง 500 แขวน 800 สี่ทิศทาง/ตู้ตั้ง 1,500 บาท) ฟรีค่าเดินทาง น้อยกว่า 3 ชุด ค่าเดินทาง 200 บาท หรือรอคิวพ่วงได้ ไม่มีค่าเดินทาง (ราคาปกติ ไม่ร่วมโปรโมชั่นส่วนลด)'],
+            r: ['<span class="zc r">30++</span>ค่าเดินทาง 500 บาท', 'ระยะเกิน 30 กม. ล้างแอร์ราคาปกติ (ผนัง 500 แขวน 800 สี่ทิศทาง/ตู้ตั้ง 1,500 บาท) ไม่ร่วมโปรโมชั่นส่วนลด และมีค่าเดินทาง 500 บาท ทุกกรณี']
         };
         function show(el, c, title, extra) {
             el.className = 'res ' + c; el.hidden = false;
