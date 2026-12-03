@@ -53,6 +53,8 @@
         .pick input[type="radio"], .svl input[type="checkbox"] { width: 1.2rem; height: 1.2rem; padding: 0; flex: none; accent-color: #0369a1; }
         .pick input[type="time"] { width: auto; padding: .3rem .5rem; font-size: .95rem; }
         .svl { margin-top: .4rem; }
+        .pick i, .svl i { font-style: normal; }
+        .pick label { gap: .3rem; }
         .svl > div { display: flex; align-items: center; gap: .5rem; border-bottom: 1px solid #f1f5f9; }
         .svl label { flex: 1; min-width: 0; }
         .svl small { margin-left: auto; font-weight: 400; font-size: .76rem; color: #64748b; text-align: right; }
@@ -218,24 +220,24 @@
         <div class="card">
             <h2 class="q"><i>4</i> ช่วงเวลา</h2>
             <div class="pick" id="slots" role="radiogroup" aria-label="เลือกช่วงเวลา">
-                <label><input type="radio" name="slot" value="ช่วงเช้า (8:00–12:00)">เช้า 8–12 น.</label>
-                <label><input type="radio" name="slot" value="ช่วงบ่าย (13:00–17:00)">บ่าย 13–17 น.</label>
-                <label><input type="radio" name="slot" value="เวลาไหนก็ได้ ให้ร้านจัดให้">เวลาไหนก็ได้</label>
-                <label><input type="radio" name="slot" value="t" id="slot_t">ระบุเวลาเอง<input type="time" id="f_time" min="08:00" max="17:00" step="900" aria-label="เวลาที่ต้องการ ระหว่าง 8:00 ถึง 17:00"></label>
+                <label><input type="radio" name="slot" value="ช่วงเช้า (8:00–12:00)"><i aria-hidden="true">🌤️</i>เช้า 8–12 น.</label>
+                <label><input type="radio" name="slot" value="ช่วงบ่าย (13:00–17:00)"><i aria-hidden="true">☀️</i>บ่าย 13–17 น.</label>
+                <label><input type="radio" name="slot" value="เวลาไหนก็ได้ ให้ร้านจัดให้"><i aria-hidden="true">👌</i>เวลาไหนก็ได้</label>
+                <label><input type="radio" name="slot" value="t" id="slot_t"><i aria-hidden="true">⏰</i>ระบุเวลาเอง<input type="time" id="f_time" min="08:00" max="17:00" step="900" aria-label="เวลาที่ต้องการ ระหว่าง 8:00 ถึง 17:00"></label>
             </div>
         </div>
 
         <div class="card">
             <h2 class="q"><i>5</i> ต้องการบริการ <small style="font-weight:400;color:#64748b">(เลือกได้มากกว่า 1)</small></h2>
             <div class="svl" id="svc" role="group" aria-label="เลือกบริการ เลือกได้มากกว่า 1 อย่าง">
-                <div><label><input type="checkbox" data-k="wall" value="ล้างแอร์ผนัง"><span>ล้างแอร์ผนัง</span><small>เริ่ม 500 บาท</small></label></div>
-                <div><label><input type="checkbox" data-k="ceiling" value="ล้างแอร์แขวนใต้ฝ้า"><span>ล้างแอร์แขวนใต้ฝ้า</span><small>800 บาท</small></label></div>
-                <div><label><input type="checkbox" data-k="cassette" value="ล้างแอร์สี่ทิศทาง / ตู้ตั้ง Package"><span>ล้างแอร์สี่ทิศทาง / ตู้ตั้ง Package</span><small>1,500 บาท · 3 ชุดขึ้นไป 1,200</small></label></div>
-                <div><label><input type="checkbox" data-k="repair" value="ซ่อมแอร์ / ตรวจเช็กอาการ" data-d="rp"><span>ซ่อมแอร์ / เช็กอาการ</span><small>ไม่เย็น น้ำหยด เสียงดัง</small></label><button type="button" class="sdet" data-d="rp" hidden>✏️ รายละเอียด</button></div>
-                <div><label><input type="checkbox" data-k="remove" value="ถอดแอร์"><span>ถอดแอร์</span><small>ผนัง 600 · แขวน 800 บาท</small></label></div>
-                <div><label><input type="checkbox" data-k="install" value="ติดตั้ง / ย้ายแอร์" data-d="mv"><span>ติดตั้ง / ย้ายแอร์</span><small>เริ่ม 2,500 บาท</small></label><button type="button" class="sdet" data-d="mv" hidden>✏️ รายละเอียด</button></div>
-                <div><label><input type="checkbox" data-k="sell" value="ขายแอร์เก่า (รับซื้อถึงบ้าน)"><span>ขายแอร์เก่า</span><small>รับซื้อถึงบ้าน</small></label></div>
-                <div><label><input type="checkbox" data-k="other" value="งานช่างอื่น ๆ (ประปา ไฟฟ้า ประตู)" data-d="hm"><span>งานช่างอื่น ๆ</span><small>ประปา ไฟฟ้า ประตู</small></label><button type="button" class="sdet" data-d="hm" hidden>✏️ รายละเอียด</button></div>
+                <div><label><input type="checkbox" data-k="wall" value="ล้างแอร์ผนัง"><span><i aria-hidden="true">🧼</i> ล้างแอร์ผนัง</span><small>เริ่ม 500 บาท</small></label></div>
+                <div><label><input type="checkbox" data-k="ceiling" value="ล้างแอร์แขวนใต้ฝ้า"><span><i aria-hidden="true">🧼</i> ล้างแอร์แขวนใต้ฝ้า</span><small>800 บาท</small></label></div>
+                <div><label><input type="checkbox" data-k="cassette" value="ล้างแอร์สี่ทิศทาง / ตู้ตั้ง Package"><span><i aria-hidden="true">🧼</i> ล้างแอร์สี่ทิศทาง / ตู้ตั้ง Package</span><small>1,500 บาท · 3 ชุดขึ้นไป 1,200</small></label></div>
+                <div><label><input type="checkbox" data-k="repair" value="ซ่อมแอร์ / ตรวจเช็กอาการ" data-d="rp"><span><i aria-hidden="true">🔧</i> ซ่อมแอร์ / เช็กอาการ</span><small>ไม่เย็น น้ำหยด เสียงดัง</small></label><button type="button" class="sdet" data-d="rp" hidden>✏️ รายละเอียด</button></div>
+                <div><label><input type="checkbox" data-k="remove" value="ถอดแอร์"><span><i aria-hidden="true">📦</i> ถอดแอร์</span><small>ผนัง 600 · แขวน 800 บาท</small></label></div>
+                <div><label><input type="checkbox" data-k="install" value="ติดตั้ง / ย้ายแอร์" data-d="mv"><span><i aria-hidden="true">🛠️</i> ติดตั้ง / ย้ายแอร์</span><small>เริ่ม 2,500 บาท</small></label><button type="button" class="sdet" data-d="mv" hidden>✏️ รายละเอียด</button></div>
+                <div><label><input type="checkbox" data-k="sell" value="ขายแอร์เก่า (รับซื้อถึงบ้าน)"><span><i aria-hidden="true">♻️</i> ขายแอร์เก่า</span><small>รับซื้อถึงบ้าน</small></label></div>
+                <div><label><input type="checkbox" data-k="other" value="งานช่างอื่น ๆ (ประปา ไฟฟ้า ประตู)" data-d="hm"><span><i aria-hidden="true">🏠</i> งานช่างอื่น ๆ</span><small>ประปา ไฟฟ้า ประตู</small></label><button type="button" class="sdet" data-d="hm" hidden>✏️ รายละเอียด</button></div>
             </div>
             <dialog class="rp" id="rp" aria-labelledby="rp_h">
                 <button type="button" class="rpx" aria-label="ปิด">✕</button>
