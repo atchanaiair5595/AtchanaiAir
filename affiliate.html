@@ -18,8 +18,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- noindex: ยังไม่มีสินค้า เมื่อใส่สินค้าจริงแล้วให้เปลี่ยนเป็น index และเพิ่มหน้านี้ใน sitemap.xml -->
     <meta name="robots" content="noindex, follow">
-    <title>ของใช้แนะนำจากช่างแอร์ เครื่องฟอกอากาศ เครื่องกรองน้ำ แอร์ลดราคา | ร้านอัชนัยแอร์ โคราช</title>
-    <meta name="description" content="รวมของใช้ที่ช่างแอร์อัชนัยแอร์แนะนำ อุปกรณ์เสริมแอร์ ที่อุดท่อน้ำทิ้งกันงู เครื่องฟอกอากาศ ตัวช่วยลดกลิ่นอับ เครื่องกรองน้ำ และแอร์ราคาพิเศษช่วงแฟลชเซลล์ ซื้อแล้วให้ร้านติดตั้งได้">
+    <title>สินค้าดีแนะนำบอกต่อ แอร์พร้อมติดตั้ง เครื่องทำน้ำอุ่น เครื่องฟอกอากาศ เครื่องกรองน้ำ | ร้านอัชนัยแอร์ โคราช</title>
+    <meta name="description" content="สินค้าที่ช่างอัชนัยแอร์คัดมาแนะนำ แอร์ราคาพร้อมติดตั้ง ประหยัดไฟเบอร์ 5 เครื่องทำน้ำอุ่น เครื่องฟอกอากาศ เครื่องกรองน้ำ และอุปกรณ์เสริม ประกันร้านติดตั้ง 3 เดือน ท่อรั่วซ่อมฟรี 1 ปี">
     <link rel="canonical" href="https://www.atchanaiair-korat.com/affiliate.html">
     <meta property="og:title" content="ของใช้แนะนำจากช่างแอร์ | ร้านอัชนัยแอร์ โคราช">
     <meta property="og:description" content="อุปกรณ์เสริมแอร์ ตัวช่วยลดกลิ่นอับ และแอร์ราคาพิเศษ คัดโดยช่างแอร์">
@@ -47,22 +47,46 @@
         .soon p { text-align: center; font-size: .9rem; color: #1e3a8a; background: repeating-linear-gradient(-45deg, #dbeafe 0 12px, #eff6ff 12px 24px); border: 1px dashed #93c5fd; border-radius: .9rem; padding: .8rem 1rem; }
         .note { max-width: 64rem; margin: .5rem auto 0; padding: 0 1rem; }
         .note p { font-size: .75rem; color: #92400e; background: #fffbeb; border: 1px solid #fde68a; border-radius: .75rem; padding: .55rem .8rem; }
-        .tabs { max-width: 64rem; margin: 1rem auto 0; padding: 0 1rem; display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; }
-        .tabs::-webkit-scrollbar { display: none; }
-        .tabs button { flex: 0 0 auto; font: inherit; font-weight: 700; font-size: .85rem; border: 1px solid #e2e8f0; background: #fff; color: #334155; padding: .4rem .9rem; border-radius: 999px; cursor: pointer; }
-        .tabs button[aria-pressed="true"] { background: #2563eb; border-color: #2563eb; color: #fff; }
-        .grid { max-width: 64rem; margin: 1rem auto 2rem; padding: 0 1rem; display: grid; gap: .7rem; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
+        .cats { max-width: 64rem; margin: 1rem auto 0; padding: 0 1rem; display: flex; gap: .45rem; overflow-x: auto; scrollbar-width: none; }
+        .cats::-webkit-scrollbar { display: none; }
+        .chip { flex: 0 0 auto; font: inherit; font-weight: 700; font-size: .85rem; border: 1.5px solid #cbd5e1; background: #fff; color: #334155; padding: .45rem .95rem; border-radius: 999px; cursor: pointer; }
+        .chip[aria-pressed="true"] { background: #1e3a8a; border-color: #1e3a8a; color: #fff; }
+        .subs { max-width: 64rem; margin: .6rem auto 0; padding: 0 1rem; display: grid; gap: .45rem; }
+        .subs[hidden] { display: none; }
+        .subrow { display: flex; gap: .4rem; overflow-x: auto; scrollbar-width: none; align-items: center; }
+        .subrow::-webkit-scrollbar { display: none; }
+        .subrow b { flex: none; font-size: .78rem; color: #64748b; }
+        .subrow .chip { font-size: .78rem; padding: .3rem .75rem; border-width: 1px; }
+        .subrow .chip[aria-pressed="true"] { background: #f97316; border-color: #f97316; }
+        .grid { max-width: 64rem; margin: 1rem auto 2rem; padding: 0 1rem; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
         .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 1.1rem; overflow: hidden; display: flex; flex-direction: column; }
-        .card__img { aspect-ratio: 1 / 1; background: #f1f5f9; display: flex; align-items: center; justify-content: center; color: #cbd5e1; font-size: 2.5rem; position: relative; }
-        .card__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .card__badge { position: absolute; top: .6rem; left: .6rem; background: #ef4444; color: #fff; font-size: .72rem; font-weight: 800; padding: .2rem .55rem; border-radius: 999px; }
-        .card__body { padding: .7rem .75rem .85rem; display: flex; flex-direction: column; gap: .35rem; flex: 1; }
-        .card__name { font-weight: 800; color: #0f172a; font-size: .9rem; line-height: 1.4; }
-        .card__why { font-size: .76rem; color: #475569; }
-        .card__price { font-weight: 800; color: #ea580c; margin-top: auto; }
-        .card__price small { font-weight: 400; color: #94a3b8; font-size: .72rem; }
-        .card__btn { display: block; text-align: center; text-decoration: none; background: #0f172a; color: #fff; font-weight: 800; font-size: .8rem; padding: .55rem .4rem; border-radius: .75rem; margin-top: .4rem; }
-        .card__install { display: block; text-align: center; font-size: .72rem; font-weight: 700; color: #2563eb; text-decoration: none; }
+        .card__img { aspect-ratio: 4 / 3; background: #f1f5f9; display: flex; align-items: center; justify-content: center; color: #cbd5e1; font-size: 3rem; position: relative; overflow: hidden; }
+        .card__img img { width: 100%; height: 100%; object-fit: contain; display: block; background: #fff; }
+        .b-energy { position: absolute; top: .55rem; left: .55rem; background: #1e3a8a; color: #fff; border-radius: .6rem; padding: .25rem .55rem; font-size: .7rem; font-weight: 800; line-height: 1.25; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,.2); text-decoration: none; }
+        .b-energy span { display: block; color: #facc15; font-size: .85rem; letter-spacing: 1px; }
+        .b-sale { position: absolute; top: .55rem; right: .55rem; background: #ef4444; color: #fff; font-size: .72rem; font-weight: 800; padding: .25rem .6rem; border-radius: .4rem; transform: rotate(4deg); box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+        .b-stock { position: absolute; bottom: .55rem; left: .55rem; font-size: .7rem; font-weight: 800; padding: .2rem .55rem; border-radius: 999px; background: #fff; color: #1e3a8a; border: 1px solid #bfdbfe; }
+        .b-stock.ready { background: #f97316; color: #fff; border-color: #f97316; }
+        .card__img img.b-logo { position: absolute; bottom: .45rem; right: .5rem; width: 34px; height: 34px; border-radius: 50%; border: 2px solid #fff; opacity: .9; object-fit: cover; }
+        .b-energy, .b-sale, .b-stock { z-index: 2; }
+        .card__body { padding: .75rem .85rem .9rem; display: flex; flex-direction: column; gap: .35rem; flex: 1; }
+        .card__brand { font-size: .72rem; font-weight: 800; color: #0369a1; }
+        .card__name { font-weight: 800; color: #0f172a; font-size: .95rem; line-height: 1.4; }
+        .card__tags { display: flex; flex-wrap: wrap; gap: .3rem; }
+        .card__tags span { font-size: .7rem; font-weight: 700; background: #f1f5f9; color: #334155; border-radius: .4rem; padding: .1rem .45rem; }
+        .card__tags .free { background: #fff7ed; color: #c2410c; }
+        .card__why { font-size: .78rem; color: #475569; }
+        .card__price { margin-top: auto; font-weight: 800; color: #ea580c; font-size: 1.25rem; }
+        .card__price del { color: #94a3b8; font-size: .8rem; font-weight: 600; margin-left: .3rem; }
+        .card__price small { display: block; font-weight: 600; color: #64748b; font-size: .72rem; }
+        .card__btn { display: block; text-align: center; text-decoration: none; background: #f97316; color: #fff; font-weight: 800; font-size: .85rem; padding: .6rem .4rem; border-radius: .75rem; margin-top: .3rem; border: 0; font-family: inherit; cursor: pointer; }
+        .card__btn.dark { background: #0f172a; }
+        details.more { font-size: .78rem; color: #334155; border-top: 1px dashed #e2e8f0; padding-top: .4rem; }
+        details.more summary { cursor: pointer; font-weight: 800; color: #1e3a8a; }
+        details.more h3 { font-size: .78rem; margin: .45rem 0 .15rem; color: #0f172a; }
+        details.more ul { padding-left: 1.1rem; }
+        details.more a { color: #2563eb; font-weight: 700; }
+        .w-shop { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: .6rem; padding: .4rem .55rem; margin-top: .3rem; }
         .empty { grid-column: 1 / -1; text-align: center; color: #94a3b8; padding: 2rem 0; }
         .foot { text-align: center; font-size: .75rem; color: #94a3b8; padding: 1.5rem 1rem 2.5rem; border-top: 1px solid #e2e8f0; background: #fff; }
         .foot a { color: #2563eb; font-weight: 700; text-decoration: none; }
@@ -76,7 +100,7 @@
                 <button type="button" class="s-burger" id="siteMenuBtn" aria-label="เปิดเมนูบริการ" aria-controls="siteMenu" aria-expanded="false"><span></span><span></span><span></span></button>
                 <a href="index.html" class="top__name">❄️ อัชนัยแอร์ โคราช</a>
             </div>
-            <div class="lang-wrap"><a class="lang-btn" href="service_en.html" hreflang="en" lang="en" aria-label="English">🇬🇧 <span>EN</span></a><a class="top__line" href="https://lin.ee/Vvo5Bdw" target="_blank" rel="noopener">จองคิวด่วน</a></div>
+            <div class="lang-wrap"><a class="lang-btn" href="service_en.html" hreflang="en" lang="en" aria-label="English">🇬🇧 <span>EN</span></a><a class="top__line" href="booking.html">จองคิวด่วน</a></div>
         </div>
     </header>
     <!-- ===== เมนูหลัก (เริ่ม) : ข้อความเหมือนกันทุกหน้า หน้าตาอยู่ในไฟล์สไตล์ของเมนู ===== -->
@@ -119,65 +143,144 @@
     <span id="main" tabindex="-1"></span>
 
     <section class="hero">
-        <h1>🛒 ของใช้แนะนำ <span>จากช่างแอร์</span></h1>
-        <p>อุปกรณ์เสริมแอร์ เครื่องฟอกอากาศ ตัวช่วยลดกลิ่นอับ เครื่องกรองน้ำ และแอร์ราคาพิเศษช่วงแฟลชเซลล์ ที่ช่างอัชนัยแอร์คัดมาให้</p>
+        <h1>🛒 สินค้าดี <span>แนะนำบอกต่อ</span></h1>
+        <p>ช่างอัชนัยแอร์คัดมาให้ แอร์ราคาพร้อมติดตั้ง เครื่องทำน้ำอุ่น เครื่องฟอกอากาศ เครื่องกรองน้ำ และอุปกรณ์เสริม บางรุ่นมีของพร้อมติดตั้ง บางรุ่นสั่งได้ภายในไม่กี่วัน</p>
     </section>
-    <div class="soon"><p>🚧 <strong>เร็ว ๆ นี้!</strong> ช่างกำลังคัดสินค้าดี ๆ มาให้ อุปกรณ์เสริมแอร์ เครื่องฟอกอากาศ เครื่องกรองน้ำ และแอร์ราคาพิเศษช่วงแฟลชเซลล์</p></div>
-    <div class="note"><p>📢 ลิงก์ในหน้านี้เป็นลิงก์ affiliate ของ TikTok Shop หากซื้อผ่านลิงก์ ร้านได้รับค่าคอมมิชชันเล็กน้อย ราคาสินค้าเท่าเดิม ราคาที่แสดงเป็นราคาโดยประมาณ ราคาจริงดูที่ TikTok Shop</p></div>
+    <div class="soon" id="soon" hidden><p>🚧 <strong>เร็ว ๆ นี้!</strong> ช่างกำลังคัดสินค้าดี ๆ มาให้ สอบถามรุ่นที่สนใจทาง LINE ได้เลย</p></div>
 
-    <div class="tabs" role="group" aria-label="หมวดสินค้า">
-        <button type="button" data-cat="all" aria-pressed="true">ทั้งหมด</button>
-        <button type="button" data-cat="acc" aria-pressed="false">🔧 อุปกรณ์เสริมแอร์</button>
-        <button type="button" data-cat="air" aria-pressed="false">🌿 อากาศในบ้าน</button>
-        <button type="button" data-cat="water" aria-pressed="false">💧 เครื่องกรองน้ำ</button>
-        <button type="button" data-cat="deal" aria-pressed="false">🔥 แอร์ลดราคา</button>
+    <div class="cats" id="cats" role="group" aria-label="หมวดสินค้า">
+        <button type="button" class="chip" data-cat="featured" aria-pressed="true">⭐ แนะนำ</button>
+        <button type="button" class="chip" data-cat="aircon" aria-pressed="false">❄️ เครื่องปรับอากาศ</button>
+        <button type="button" class="chip" data-cat="heater" aria-pressed="false">🚿 เครื่องทำน้ำอุ่น</button>
+        <button type="button" class="chip" data-cat="purifier" aria-pressed="false">🌿 เครื่องฟอกอากาศ</button>
+        <button type="button" class="chip" data-cat="water" aria-pressed="false">💧 เครื่องกรองน้ำ</button>
+        <button type="button" class="chip" data-cat="acc" aria-pressed="false">🔧 อุปกรณ์เสริม</button>
+    </div>
+    <div class="subs" id="subs" hidden>
+        <div class="subrow" id="subBrand" role="group" aria-label="ยี่ห้อ"></div>
+        <div class="subrow" id="subType" role="group" aria-label="ระบบ">
+            <b>ระบบ</b>
+            <button type="button" class="chip" data-type="all" aria-pressed="true">ทั้งหมด</button>
+            <button type="button" class="chip" data-type="inv" aria-pressed="false">Inverter</button>
+            <button type="button" class="chip" data-type="non" aria-pressed="false">ธรรมดา (Non-Inverter)</button>
+            <button type="button" class="chip" data-type="e5" aria-pressed="false">⭐ เบอร์ 5</button>
+            <button type="button" class="chip" data-type="ready" aria-pressed="false">📦 มีของพร้อมติดตั้ง</button>
+        </div>
     </div>
 
-    <main class="grid" id="shopGrid" aria-live="polite"></main>
+    <main class="grid" id="shopGrid"></main>
+
+    <div class="note" id="affNote" hidden><p>📢 สินค้าที่มีปุ่ม "ดูใน TikTok Shop" เป็นลิงก์ affiliate หากซื้อผ่านลิงก์ ร้านได้รับค่าคอมมิชชันเล็กน้อย ราคาสินค้าเท่าเดิม ราคาที่แสดงเป็นราคาโดยประมาณ</p></div>
+    <div class="note"><p>🛡️ <b>ประกันจากร้าน</b> (เฉพาะซื้อพร้อมติดตั้งกับร้าน): รับประกันงานติดตั้ง 3 เดือน · ท่อทองแดงรั่วซ่อมฟรี 1 ปี · ฟรีค่าเดินทางในอำเภอเมืองนครราชสีมา · ร้านช่วยประสานงานเคลมกับผู้ผลิตให้ · ประกันผู้ผลิตเป็นไปตามเงื่อนไขของแต่ละแบรนด์</p></div>
 
     <footer class="foot">
         ร้านอัชนัยแอร์ สาขา มทส. · 357 หมู่ 7 ตำบลสุรนารี อำเภอเมือง จังหวัดนครราชสีมา 30000<br>
         โทร 065-789-3239, 091-669-5595 · <a href="index.html">กลับหน้าแรก</a>
     </footer>
 
-    <script src="products.js"></script>
+    <script src="products.js?v=2"></script>
     <script>
     (function () {
         'use strict';
-        const ICON = { acc: '🔧', air: '🌿', water: '💧', deal: '❄️' };
-        const today = new Date(); today.setHours(0, 0, 0, 0);
-        const live = (window.SHOP_ITEMS || []).filter((it) => !it.until || new Date(it.until + 'T23:59:59') >= today);
-        const grid = document.getElementById('shopGrid');
-        const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
-        const thaiDate = (d) => new Date(d).toLocaleDateString('th-TH', { day: 'numeric', month: 'short' });
+        var demo = /[?&]demo=1/.test(location.search);
+        var ICON = { aircon: '❄️', heater: '🚿', purifier: '🌿', water: '💧', acc: '🔧' };
+        var today = new Date(); today.setHours(0, 0, 0, 0);
+        var all = ((demo ? window.SHOP_DEMO : window.SHOP_ITEMS) || []).filter(function (it) { return !it.until || new Date(it.until + 'T23:59:59') >= today; });
+        var grid = document.getElementById('shopGrid');
+        var st = { cat: 'featured', brand: 'all', type: 'all' };
+        if (!all.length) document.getElementById('soon').hidden = false;
+        document.getElementById('affNote').hidden = !all.some(function (i) { return i.from === 'tiktok'; });
 
-        function render(cat) {
+        function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+        function baht(n) { return '฿' + Number(n).toLocaleString('th-TH'); }
+        function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+        function list(title, items) { var w = el('div'); w.append(el('h3', '', title)); var ul = el('ul'); items.forEach(function (x) { ul.append(el('li', '', x)); }); w.append(ul); return w; }
+
+        function card(it) {
+            var c = el('article', 'card'), pic = el('div', 'card__img');
+            if (it.img) { var im = el('img'); im.src = 'img/shop/' + it.img; im.alt = it.name + (it.model ? ' รุ่น ' + it.model : ''); im.loading = 'lazy'; im.width = 640; im.height = 480; pic.append(im); }
+            else { var ic = el('span', '', ICON[it.cat] || '🛒'); ic.setAttribute('aria-hidden', 'true'); pic.append(ic); }
+            if (it.energy5) {
+                var e = el(it.labelUrl ? 'a' : 'span', 'b-energy', 'ประหยัดไฟเบอร์ 5');
+                var stars = el('span', '', '★'.repeat(it.energy5)); e.append(stars);
+                e.setAttribute('aria-label', 'ฉลากประหยัดไฟเบอร์ 5 ' + it.energy5 + ' ดาว');
+                if (it.labelUrl) { e.href = it.labelUrl; e.target = '_blank'; e.rel = 'noopener'; }
+                pic.append(e);
+            }
+            if (it.regular && it.regular > it.price) pic.append(el('span', 'b-sale', '🔖 ลด ' + baht(it.regular - it.price)));
+            if (it.from === 'shop') {
+                pic.append(el('span', 'b-stock' + (it.stock === 'ready' ? ' ready' : ''), it.stock === 'ready' ? '📦 มีของพร้อมติดตั้ง' : '🚚 สั่งสินค้า ' + (it.lead || '3–7 วันทำการ')));
+                var lg = el('img', 'b-logo'); lg.src = '/img/mascot-96.png'; lg.alt = ''; lg.width = 34; lg.height = 34; pic.append(lg);
+            }
+            var b = el('div', 'card__body');
+            if (it.brand) b.append(el('p', 'card__brand', it.brand + (it.series ? ' · ' + it.series : '')));
+            b.append(el('h2', 'card__name', it.name));
+            var tags = el('div', 'card__tags');
+            if (it.btu) tags.append(el('span', '', Number(it.btu).toLocaleString('th-TH') + ' BTU'));
+            if (it.cat === 'aircon' && it.inverter != null) tags.append(el('span', '', it.inverter ? 'Inverter' : 'ธรรมดา'));
+            if (it.model) tags.append(el('span', '', 'รุ่น ' + it.model));
+            if (it.freeClean) tags.append(el('span', 'free', '🎁 ล้างแอร์ฟรี 1 ครั้ง'));
+            if (tags.childNodes.length) b.append(tags);
+            if (it.price) {
+                var p = el('p', 'card__price', (it.from === 'tiktok' ? '≈ ' : '') + baht(it.price));
+                if (it.regular && it.regular > it.price) p.append(el('del', '', baht(it.regular)));
+                p.append(el('small', '', it.from === 'shop' ? (it.cat === 'aircon' || it.cat === 'heater' ? 'ราคาพร้อมติดตั้งมาตรฐาน' : 'ราคาจากร้าน') : 'ราคาโดยประมาณ ดูราคาจริงใน TikTok'));
+                if (it.regular && it.regular > it.price) p.append(el('small', '', 'ราคาขีดฆ่า = ' + (it.regularNote || 'ราคาตั้งของแบรนด์ + ค่าติดตั้งแยกปกติ')));
+                b.append(p);
+            }
+            if (it.from === 'shop') {
+                b.append(el('p', 'card__why', it.pay === 'after' ? '💳 ชำระหลังติดตั้งเสร็จ (เงินสด / โอน / บัตรเครดิต)' : '💳 สั่งสินค้า มัดจำ 50% ส่วนที่เหลือชำระหลังติดตั้ง'));
+                var more = el('details', 'more'); more.append(el('summary', '', 'ดูรายละเอียดและประกัน'));
+                if (it.specs && it.specs.length) more.append(list('จุดเด่น', it.specs));
+                if (it.warranty && it.warranty.length) more.append(list('ประกันผู้ผลิต', it.warranty));
+                var ws = list('ประกันจากร้าน', ['รับประกันงานติดตั้ง 3 เดือน', 'ท่อทองแดงรั่ว ซ่อมฟรี 1 ปี', 'ฟรีค่าเดินทางในอำเภอเมืองนครราชสีมา', 'ร้านช่วยประสานงานเคลมกับผู้ผลิตให้']); ws.className = 'w-shop'; more.append(ws);
+                if (it.brochure) { var bl = el('a', '', '📄 โบรชัวร์ทางการของแบรนด์'); bl.href = it.brochure; bl.target = '_blank'; bl.rel = 'noopener'; var pp = el('p'); pp.style.marginTop = '.4rem'; pp.append(bl); more.append(pp); }
+                b.append(more);
+                var ask = el('a', 'card__btn', '💬 สอบถาม / จองติดตั้งรุ่นนี้');
+                ask.href = 'https://line.me/R/oaMessage/@195qaimc/?' + encodeURIComponent('สนใจ ' + it.name + (it.model ? ' (รุ่น ' + it.model + ')' : '') + ' ราคา ' + baht(it.price) + ' จากหน้าเว็บค่ะ/ครับ');
+                ask.target = '_blank'; ask.rel = 'noopener'; b.append(ask);
+            } else if (it.link) {
+                if (it.specs && it.specs[0]) b.append(el('p', 'card__why', it.specs[0]));
+                var t = el('a', 'card__btn dark', 'ดูใน TikTok Shop'); t.href = it.link; t.target = '_blank'; t.rel = 'sponsored nofollow noopener'; b.append(t);
+            }
+            c.append(pic, b); return c;
+        }
+
+        function render() {
+            var items;
+            if (st.cat === 'featured') { items = all.filter(function (i) { return i.featured; }); if (!items.length) items = all; items = shuffle(items).slice(0, 8); }
+            else items = all.filter(function (i) { return i.cat === st.cat; });
+            if (st.cat === 'aircon') {
+                if (st.brand !== 'all') items = items.filter(function (i) { return i.brand === st.brand; });
+                if (st.type === 'inv') items = items.filter(function (i) { return i.inverter === true; });
+                if (st.type === 'non') items = items.filter(function (i) { return i.inverter === false; });
+                if (st.type === 'e5') items = items.filter(function (i) { return i.energy5 > 0; });
+                if (st.type === 'ready') items = items.filter(function (i) { return i.stock === 'ready'; });
+                items.sort(function (a, b) { return (a.btu || 0) - (b.btu || 0) || a.price - b.price; });
+            }
             grid.replaceChildren();
-            const list = live.filter((it) => cat === 'all' || it.cat === cat);
-            if (!list.length) { grid.append(el('p', 'empty', '🛒 สินค้าหมวดนี้ เร็ว ๆ นี้ค่ะ')); return; }
-            list.forEach((it) => {
-                const card = el('article', 'card');
-                const pic = el('div', 'card__img');
-                if (it.img) { const img = el('img'); img.src = 'img/shop/' + it.img; img.alt = it.name; img.loading = 'lazy'; img.width = 600; img.height = 600; pic.append(img); }
-                else pic.append(ICON[it.cat] || '🛒');
-                if (it.until) pic.append(el('span', 'card__badge', '🔥 ถึง ' + thaiDate(it.until)));
-                const body = el('div', 'card__body');
-                body.append(el('h2', 'card__name', it.name));
-                if (it.why) body.append(el('p', 'card__why', it.why));
-                if (it.price) { const p = el('p', 'card__price', '≈ ฿' + Number(it.price).toLocaleString('th-TH') + ' '); p.append(el('small', '', 'ราคาโดยประมาณ')); body.append(p); }
-                const btn = el('a', 'card__btn', 'ดูสินค้าใน TikTok Shop');
-                btn.href = it.link; btn.target = '_blank'; btn.rel = 'sponsored nofollow noopener';
-                body.append(btn);
-                if (it.cat === 'deal') { const ins = el('a', 'card__install', '🛠️ ซื้อแล้วให้อัชนัยแอร์ติดตั้ง เริ่มต้น 2,500 บาท →'); ins.href = 'service_install.html'; body.append(ins); }
-                card.append(pic, body);
-                grid.append(card);
+            if (!items.length) { grid.append(el('p', 'empty', '🛒 ยังไม่มีสินค้าในหมวดนี้ สอบถามรุ่นที่ต้องการทาง LINE ได้เลยค่ะ')); return; }
+            items.forEach(function (i) { grid.append(card(i)); });
+        }
+
+        function pressGroup(box, btn) { [].forEach.call(box.querySelectorAll('.chip'), function (x) { x.setAttribute('aria-pressed', String(x === btn)); }); }
+        function buildBrands() {
+            var box = document.getElementById('subBrand'); box.replaceChildren(el('b', '', 'ยี่ห้อ'));
+            var brands = []; all.forEach(function (i) { if (i.cat === 'aircon' && i.brand && brands.indexOf(i.brand) < 0) brands.push(i.brand); });
+            ['all'].concat(brands.sort()).forEach(function (br) {
+                var x = el('button', 'chip', br === 'all' ? 'ทุกยี่ห้อ' : br); x.type = 'button'; x.dataset.brand = br; x.setAttribute('aria-pressed', String(br === st.brand)); box.append(x);
             });
         }
-        document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => {
-            document.querySelectorAll('.tabs button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-            render(b.dataset.cat);
-        }));
-        render('all');
+        document.getElementById('cats').addEventListener('click', function (e) {
+            var btn = e.target.closest('.chip'); if (!btn) return;
+            pressGroup(this, btn); st.cat = btn.dataset.cat; st.brand = 'all'; st.type = 'all';
+            var subs = document.getElementById('subs'); subs.hidden = st.cat !== 'aircon';
+            if (st.cat === 'aircon') { buildBrands(); pressGroup(document.getElementById('subType'), document.querySelector('#subType [data-type="all"]')); }
+            render();
+        });
+        document.getElementById('subBrand').addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (!b) return; pressGroup(this, b); st.brand = b.dataset.brand; render(); });
+        document.getElementById('subType').addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (!b) return; pressGroup(this, b); st.type = b.dataset.type; render(); });
+        render();
     })();
     </script>
 </body>
