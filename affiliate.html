@@ -222,6 +222,7 @@
             var tags = el('div', 'card__tags');
             if (it.btu) tags.append(el('span', '', Number(it.btu).toLocaleString('th-TH') + ' BTU'));
             if (it.cat === 'aircon' && it.inverter != null) tags.append(el('span', '', it.inverter ? 'Inverter' : 'ธรรมดา'));
+            if (it.tier) tags.append(el('span', '', 'ระดับ: ' + it.tier));
             if (it.model) tags.append(el('span', '', 'รุ่น ' + it.model));
             if (it.freeClean) tags.append(el('span', 'free', '🎁 ล้างแอร์ฟรี 1 ครั้ง'));
             if (tags.childNodes.length) b.append(tags);
