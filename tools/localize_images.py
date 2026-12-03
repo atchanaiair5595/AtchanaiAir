@@ -6,7 +6,7 @@
 import re, glob, io, os, sys, urllib.request
 from PIL import Image, ImageOps
 
-OUT = 'img/x'; MAXW = 1600; Q = 80
+OUT = 'img/x'; MAXW = 1200; MAXH = 1600; Q = 74
 PAT = re.compile(r'https://i\.ibb\.co/([A-Za-z0-9]+)/([^"\'\s)<>]+)')
 os.makedirs(OUT, exist_ok=True)
 files = sorted(glob.glob('*.html') + glob.glob('news/*.html'))
@@ -23,7 +23,7 @@ def local(m):
             data = urllib.request.urlopen(req, timeout=60).read()
             im = ImageOps.exif_transpose(Image.open(io.BytesIO(data)))
             if im.mode not in ('RGB', 'RGBA'): im = im.convert('RGBA' if 'A' in im.getbands() or im.mode == 'P' else 'RGB')
-            if im.width > MAXW: im = im.resize((MAXW, round(im.height * MAXW / im.width)), Image.LANCZOS)
+            im.thumbnail((MAXW, MAXH), Image.LANCZOS)
             im.save(path, 'WEBP', quality=Q, method=6)
             print('saved', path, os.path.getsize(path) // 1024, 'KB')
         except Exception as e:
@@ -50,11 +50,3 @@ for f in files:
     if not re.search(r'(src|href|url\()\s*=?\s*["\'(]?https://i\.ibb\.co', re.sub(r'.*(og:image|preconnect).*', '', new)):
         new = re.sub(r'\s*<link rel="preconnect" href="https://i\.ibb\.co"[^>]*>', '', new)
     if new != src: open(f, 'w', encoding='utf-8').write(new); print('updated', f)
-
-# ย่อรูปในเว็บที่ยังหนักเกิน 150 KB
-for p in glob.glob('img/*.webp'):
-    if os.path.getsize(p) > 150_000:
-        im = Image.open(p); im.load()
-        if im.width > 1200: im = im.resize((1200, round(im.height * 1200 / im.width)), Image.LANCZOS)
-        buf = io.BytesIO(); im.save(buf, 'WEBP', quality=76, method=6)
-        if buf.tell() < os.path.getsize(p) * 0.85: open(p, 'wb').write(buf.getvalue()); print('shrunk', p, buf.tell() // 1024, 'KB')
