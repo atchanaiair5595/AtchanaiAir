@@ -466,7 +466,7 @@
         function freeByUnits() { return state.zone === 'b' && isClean() && state.units >= 3; }
         var FEE = { b: 200, r: 500 }, ZN = { p: 'โซนชมพู', b: 'โซนฟ้า', r: 'โซนแดง' };
         function showP() { return !state.svc || isClean(); }
-        function renderZone() {
+        function zoneBody() {
             var z = state.zone, box = $('zbox');
             if (!z) { box.hidden = true; return; }
             box.hidden = false; box.className = 'zbox ' + (z === '?' ? '' : z);
@@ -481,20 +481,30 @@
 
             [].forEach.call(box.querySelectorAll('input[name="zw"]'), function (i) { i.onchange = function () { state.wait = i.value === '1'; update(); }; });
         }
-        var _rz = renderZone;
-        renderZone = function () {
-            _rz();
+        // ปักหมุดหรือเลือกพื้นที่แล้ว ยุบเหลือกล่องเดียว มีปุ่มเล็กไว้เปลี่ยน
+        function renderZone() {
+            zoneBody();
             var mode = state.zone && state.pin ? 'pin' : state.zone && state.pre ? 'area' : '';
             $('zbox').parentNode.classList.toggle('pre', !!mode);
             $('loclbl').textContent = mode === 'pin' ? 'บ้านเลขที่ / จุดสังเกต (ไม่บังคับ)' : mode ? 'บ้านเลขที่ / จุดสังเกต' : 'หรือพิมพ์ที่อยู่คร่าว ๆ';
             if (!mode) return;
             $('zbox').insertAdjacentHTML('afterbegin', '<div class="zhead"><b>✅ ' + (mode === 'pin' ? 'ปักหมุดแล้ว</b><a href="' + state.pin + '" target="_blank" rel="noopener">ดูแผนที่</a>' : state.pre + '</b>') +
-                '<button type="button" id="rezone">' + (mode === 'pin' ? 'ปักใหม่' : 'เปลี่ยน') + '</button></div>');
+                '<button type="button" id="rezone">เปลี่ยน</button></div>');
             $('rezone').onclick = function () {
-                if (mode === 'pin') { this.textContent = 'กำลังหา…'; $('pin').click(); }
-                else { state.pre = ''; update(); }
+                state.pin = ''; state.pre = ''; state.zone = null; state.zkm = null; state.zname = ''; $('f_zone').value = '';
+                saveLoc(null); update();
             };
-        };
+        }
+        // จำพื้นที่ไว้ในเครื่องลูกค้า ใช้ร่วมกับหน้าพื้นที่บริการ จนกว่าลูกค้าจะเปลี่ยนเอง
+        function saveLoc(o) { try { if (o) localStorage.setItem('aa_loc', JSON.stringify(o)); else localStorage.removeItem('aa_loc'); } catch (e) {} }
+        function setPin(lat, lon) {
+            state.pin = 'https://maps.google.com/?q=' + lat.toFixed(6) + ',' + lon.toFixed(6);
+            state.zkm = km(lat, lon); state.zone = state.zkm <= 20 ? 'p' : state.zkm <= 30 ? 'b' : 'r'; state.zname = ''; state.pre = '';
+        }
+        function setArea(value, place) {
+            var v = value.split('|');
+            state.zone = v[0]; state.zname = v[1] === 'ไม่แน่ใจ' ? '' : v[1]; state.zkm = null; state.pre = place || v[1];
+        }
         function zoneLine() {
             var z = state.zone; if (!z) return '';
             var where = (state.zname ? state.zname + ' · ' : '') + (state.zkm ? '~' + state.zkm + ' กม. · ' : '');
@@ -504,9 +514,8 @@
             return '🚗 ' + ZN[z] + ' · ' + where + (state.wait && z === 'b' ? 'ขอรอคิวพ่วง (ไม่มีค่าเดินทาง)' : 'รับทราบค่าเดินทาง ' + FEE[z] + ' บาท');
         }
         $('f_zone').addEventListener('change', function () {
-            var v = this.value.split('|'); state.pre = '';
-            if (!this.value) { if (!state.zkm) { state.zone = null; state.zname = ''; } }
-            else { state.zone = v[0]; state.zname = v[1] === 'ไม่แน่ใจ' ? '' : v[1]; state.zkm = null; }
+            if (this.value) { setArea(this.value); saveLoc({ tambon: this.value }); }
+            else { state.pre = ''; if (!state.pin) { state.zone = null; state.zname = ''; } }
             update();
         });
         $('pin').addEventListener('click', function () {
@@ -515,11 +524,8 @@
             if (!navigator.geolocation) { msg.textContent = 'เครื่องนี้ปักหมุดอัตโนมัติไม่ได้ กรุณาพิมพ์ที่อยู่ หรือส่งโลเคชันในแชท LINE แทน'; return; }
             btn.textContent = '⏳ กำลังหาตำแหน่ง...';
             navigator.geolocation.getCurrentPosition(function (p) {
-                var ll = p.coords.latitude.toFixed(6) + ',' + p.coords.longitude.toFixed(6);
-                state.pin = 'https://maps.google.com/?q=' + ll; state.pre = '';
-                state.zkm = km(p.coords.latitude, p.coords.longitude); state.zone = state.zkm <= 20 ? 'p' : state.zkm <= 30 ? 'b' : 'r'; state.zname = '';
-                btn.textContent = '✅ ปักหมุดแล้ว (กดอีกครั้งเพื่อปักใหม่)'; btn.classList.add('ok');
-                msg.innerHTML = 'ตรวจตำแหน่งได้ที่ <a href="' + state.pin + '" target="_blank" rel="noopener">ดูบนแผนที่</a> · ถ้าตอนนี้ไม่ได้อยู่หน้างาน ให้พิมพ์ที่อยู่แทน';
+                setPin(p.coords.latitude, p.coords.longitude); saveLoc({ lat: p.coords.latitude, lon: p.coords.longitude });
+                btn.textContent = '📍 ปักหมุดตำแหน่งที่อยู่ตอนนี้'; msg.hidden = true;
                 update();
             }, function () {
                 btn.textContent = '📍 ปักหมุดตำแหน่งที่อยู่ตอนนี้';
@@ -568,20 +574,15 @@
             $('after').hidden = false;
             if (window.gtag) gtag('event', 'booking_line', { service: state.svc, units: state.units });
         });
-        // รับจุดที่ลูกค้าเช็กไว้จากหน้าพื้นที่บริการ (ภายใน 2 ชม.) จะได้ไม่ต้องปักหมุดหรือเลือกตำบลซ้ำ
+        // ใช้พื้นที่ที่ลูกค้าเคยเช็กหรือปักไว้ ไม่ต้องทำซ้ำ
         try {
-            var L = JSON.parse(sessionStorage.getItem('aa_loc') || 'null');
-            if (L && Date.now() - L.t < 72e5) {
-                if (typeof L.lat === 'number' && typeof L.lon === 'number') {
-                    state.pin = 'https://maps.google.com/?q=' + L.lat.toFixed(6) + ',' + L.lon.toFixed(6);
-                    state.zkm = km(L.lat, L.lon); state.zone = state.zkm <= 20 ? 'p' : state.zkm <= 30 ? 'b' : 'r'; state.zname = '';
-                    
-                } else if (L.tambon || L.place) {
-                    if (L.place) $('f_loc').value = String(L.place).slice(0, 80);
-                    var want = L.place ? 'p|หมู่บ้านรอบ มทส.' : L.zone + '|' + L.tambon;
-                    var op = [].filter.call($('f_zone').options, function (o) { return o.value === want; })[0];
-                    if (op) { $('f_zone').value = want; state.zone = want.split('|')[0]; state.zname = want.split('|')[1]; state.zkm = null;  state.pre = String(L.place || L.tambon).replace(/[<>&"]/g, '').slice(0, 60); }
-                }
+            var L = JSON.parse(localStorage.getItem('aa_loc') || 'null');
+            if (L && typeof L.lat === 'number' && typeof L.lon === 'number') setPin(L.lat, L.lon);
+            else if (L && L.tambon && [].some.call($('f_zone').options, function (o) { return o.value === L.tambon; })) {
+                $('f_zone').value = L.tambon;
+                var pl = L.place ? String(L.place).replace(/[<>&"]/g, '').slice(0, 60) : '';
+                if (pl) $('f_loc').value = pl;
+                setArea(L.tambon, pl);
             }
         } catch (e) {}
         $('copy').onclick = function () { copy(); this.textContent = '✅ คัดลอกแล้ว'; };

@@ -220,7 +220,7 @@
                 <p id="zdT" style="font-weight:800;font-size:1.1rem;margin:1rem 0 .7rem;text-align:center">ต้องการจองคิวเลยไหมคะ?</p>
                 <button type="button" id="zdOk" style="display:block;width:100%;border:0;border-radius:999px;background:#f97316;color:#fff;font:inherit;font-weight:800;font-size:1.15rem;padding:.9rem;cursor:pointer">OK จองคิวเลย</button>
                 <button type="button" id="zdNo" style="display:block;width:100%;border:1.5px solid #cbd5e1;border-radius:999px;background:#fff;color:#334155;font:inherit;font-weight:700;padding:.7rem;margin-top:.6rem;cursor:pointer">ยังก่อน ขอดูรายละเอียด</button>
-                <p style="font-size:.8rem;color:#64748b;margin-top:.7rem;text-align:center">กด OK แล้วไม่ต้องเลือกซ้ำ เว็บใส่พื้นที่นี้ในแบบจองให้เลย</p>
+                <p style="font-size:.8rem;color:#64748b;margin-top:.7rem;text-align:center">เว็บจำพื้นที่นี้ไว้ให้แล้ว ไม่ต้องเช็กซ้ำ</p>
             </div>
         </dialog>
         <div class="cta">
@@ -237,53 +237,63 @@
             b: ['<span class="zc b">≤30</span>ล้าง 3 ชุดขึ้นไป ฟรีค่าเดินทาง', 'ระยะ 21–30 กม. ล้าง 3 ชุดขึ้นไป ราคาปกติ (ผนัง 500 แขวน 800 สี่ทิศทาง/ตู้ตั้ง 1,500 บาท) ฟรีค่าเดินทาง น้อยกว่า 3 ชุด ค่าเดินทาง 200 บาท หรือรอคิวพ่วงได้ ไม่มีค่าเดินทาง (ราคาปกติ ไม่ร่วมโปรโมชั่นส่วนลด)'],
             r: ['<span class="zc r">30++</span>ค่าเดินทาง 500 บาท', 'ระยะเกิน 30 กม. ล้างแอร์ราคาปกติ (ผนัง 500 แขวน 800 สี่ทิศทาง/ตู้ตั้ง 1,500 บาท) ไม่ร่วมโปรโมชั่นส่วนลด และมีค่าเดินทาง 500 บาท ทุกกรณี']
         };
-        // ส่งต่อจุดที่เช็กไว้ไปหน้าจองคิว เก็บในเครื่องลูกค้าเท่านั้น (ไม่ใส่ในลิงก์)
-        function keep(o) { try { o.t = Date.now(); sessionStorage.setItem('aa_loc', JSON.stringify(o)); } catch (e) {} }
-        function show(el, c, title, extra, loc, nolink) {
+        // จำพื้นที่ที่เช็กไว้ในเครื่องลูกค้า (ไม่ใส่ในลิงก์) หน้าจองคิวหยิบไปใช้ต่อ ไม่ต้องเช็กซ้ำ
+        function keep(o) { try { localStorage.setItem('aa_loc', JSON.stringify(o)); } catch (e) {} }
+        function show(el, c, title, extra, nolink) {
             el.className = 'res ' + c; el.hidden = false;
             el.innerHTML = '<h3>' + title + '</h3><p><b>' + INFO[c][0] + '</b></p><p>' + INFO[c][1] + '</p>' + (extra || '') +
                 (nolink ? '' : '<p style="margin-top:.6rem"><a href="booking.html" style="font-weight:800;color:#c2410c">📅 จองคิวเลย →</a></p>');
-            var a = el.querySelector('a[href="booking.html"]');
-            if (a && loc) a.addEventListener('click', function () { keep(loc); a.href = 'booking.html?from=area&t=' + Date.now(); });
         }
-        var dlg = document.getElementById('zdlg'), dlgLoc = null;
+        var dlg = document.getElementById('zdlg');
         function closeDlg() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
-        document.getElementById('zdOk').addEventListener('click', function () { if (dlgLoc) keep(dlgLoc); location.href = 'booking.html?from=area&t=' + Date.now(); });
+        document.getElementById('zdOk').addEventListener('click', function () { location.href = 'booking.html'; });
         document.getElementById('zdNo').addEventListener('click', closeDlg);
         dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDlg(); });
-        function openDlg(c, title, extra, loc) {
-            dlgLoc = loc;
-            show(document.getElementById('zdRes'), c, title, extra, null, true);
+        // แสดงผลในหน้า และเด้งถามจองคิวเฉพาะตอนลูกค้ากดเช็กเอง (ask)
+        function result(el, c, title, extra, ask) {
+            show(document.getElementById(el), c, title, extra);
+            if (!ask) return;
+            show(document.getElementById('zdRes'), c, title, extra, true);
             if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
         }
-        document.querySelectorAll('.zb').forEach(function (b) {
-            b.addEventListener('click', function () {
-                document.querySelectorAll('.zb').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
-                b.setAttribute('aria-pressed', 'true');
-                var el, c, title, extra, loc;
-                if (b.dataset.v) { el = 'vRes'; c = 'p'; title = b.dataset.t; extra = ''; loc = { place: b.dataset.t, zone: 'p' }; }
-                else { el = 'tRes'; c = b.dataset.c; title = 'ต.' + b.dataset.t + ' (ประมาณ ' + b.dataset.km + ' กม.)'; extra = '<p style="font-size:.85rem;color:#64748b">แถว' + b.dataset.near + '</p>'; loc = { tambon: 'ต.' + b.dataset.t, zone: c }; }
-                show(document.getElementById(el), c, title, extra, loc);
-                openDlg(c, title, extra, loc);
-            });
-        });
+        function pick(b, ask) {
+            document.querySelectorAll('.zb').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+            b.setAttribute('aria-pressed', 'true');
+            if (b.dataset.v) { if (ask) keep({ tambon: 'p|หมู่บ้านรอบ มทส.', place: b.dataset.t }); result('vRes', 'p', b.dataset.t, '', ask); return; }
+            if (ask) keep({ tambon: b.dataset.c + '|ต.' + b.dataset.t });
+            result('tRes', b.dataset.c, 'ต.' + b.dataset.t + ' (ประมาณ ' + b.dataset.km + ' กม.)', '<p style="font-size:.85rem;color:#64748b">แถว' + b.dataset.near + '</p>', ask);
+        }
+        document.querySelectorAll('.zb').forEach(function (b) { b.addEventListener('click', function () { pick(b, true); }); });
         function km(a, b) {
             var R = 6371, r = Math.PI / 180, dLat = (b[0] - a[0]) * r, dLon = (b[1] - a[1]) * r;
             var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
             return 2 * R * Math.asin(Math.sqrt(h));
         }
-        document.getElementById('geoBtn').addEventListener('click', function () {
+        function geo(lat, lon, ask) {
+            var d = Math.round(km(SHOP, [lat, lon]) * 1.15);
+            result('geoRes', d <= 20 ? 'p' : d <= 30 ? 'b' : 'r', 'บ้านคุณห่างร้านประมาณ ' + d + ' กม.', '<p style="font-size:.85rem;color:#64748b">เป็นระยะโดยประมาณ ร้านยืนยันค่าเดินทางอีกครั้งตอนนัดคิว</p>', ask);
+        }
+        var geoBtn = document.getElementById('geoBtn');
+        geoBtn.addEventListener('click', function () {
             var out = document.getElementById('geoRes'); out.hidden = false; out.className = 'res'; out.textContent = 'กำลังหาตำแหน่ง…';
             if (!navigator.geolocation) { out.textContent = 'มือถือเครื่องนี้หาตำแหน่งไม่ได้ เลือกตำบลด้านล่างแทนได้ค่ะ'; return; }
             navigator.geolocation.getCurrentPosition(function (p) {
-                var d = Math.round(km(SHOP, [p.coords.latitude, p.coords.longitude]) * 1.15);
-                var c = d <= 20 ? 'p' : d <= 30 ? 'b' : 'r';
-                var loc = { lat: +p.coords.latitude.toFixed(6), lon: +p.coords.longitude.toFixed(6) };
-                var note = '<p style="font-size:.85rem;color:#64748b">เป็นระยะโดยประมาณ ร้านยืนยันค่าเดินทางอีกครั้งตอนนัดคิว</p>';
-                show(out, c, 'บ้านคุณห่างร้านประมาณ ' + d + ' กม.', note, loc);
-                openDlg(c, 'บ้านคุณห่างร้านประมาณ ' + d + ' กม.', note, loc);
+                var lat = +p.coords.latitude.toFixed(6), lon = +p.coords.longitude.toFixed(6);
+                keep({ lat: lat, lon: lon }); geoBtn.textContent = '📍 เช็กใหม่จากตำแหน่งตอนนี้'; geo(lat, lon, true);
             }, function () { out.textContent = 'หาตำแหน่งไม่ได้ ลองเปิดตำแหน่ง (GPS) หรือเลือกตำบลด้านล่างแทนได้ค่ะ'; }, { timeout: 10000 });
         });
+        // เคยเช็กไว้แล้ว แสดงผลเดิมเลย ไม่ต้องกดซ้ำ
+        try {
+            var L = JSON.parse(localStorage.getItem('aa_loc') || 'null');
+            if (L && typeof L.lat === 'number') { geoBtn.textContent = '📍 เช็กใหม่จากตำแหน่งตอนนี้'; geo(L.lat, L.lon, false); }
+            else if (L && L.tambon) {
+                [].some.call(document.querySelectorAll('.zb'), function (b) {
+                    var hit = L.place ? b.dataset.v && b.dataset.t === L.place : !b.dataset.v && b.dataset.c + '|ต.' + b.dataset.t === L.tambon;
+                    if (hit) pick(b, false);
+                    return hit;
+                });
+            }
+        } catch (e) {}
     })();
     </script>
     <footer class="foot">
