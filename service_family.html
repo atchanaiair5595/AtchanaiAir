@@ -206,7 +206,9 @@
                 <fieldset>
                     <legend>ผู้จอง (คุณ)</legend>
                     <label>ชื่อผู้จอง *<input id="b_name" autocomplete="name" maxlength="60"></label>
-                    <label>ตอนนี้อยู่ที่ไหน<input id="b_where" maxlength="60" placeholder="เช่น กรุงเทพฯ / เกาหลี / เยอรมนี"></label>
+                    <label>การชำระเงิน
+                        <select id="b_pay"><option>ฉันโอนจ่ายให้ร้านเอง</option><option>คนที่บ้านจ่ายเอง</option></select>
+                    </label>
                 </fieldset>
                 <fieldset>
                     <legend>บ้านที่ให้ช่างไป</legend>
@@ -244,14 +246,14 @@
         function message() {
             return [
                 '👨‍👩‍👧 จองให้คนที่บ้าน (ลูกหลานจองแทน จากเว็บ)',
-                '🙋 ผู้จอง: ' + v('b_name') + (v('b_where') ? ' (อยู่ที่ ' + v('b_where') + ')' : ''),
+                '🙋 ผู้จอง: ' + v('b_name'),
                 '🏠 คนที่บ้าน: ' + v('h_name') + ' · โทร ' + v('h_phone'),
                 '📍 ที่อยู่: ' + v('h_loc'),
                 '🔧 ' + v('h_svc') + ' จำนวน ' + (v('h_units') || '1') + ' เครื่อง',
                 v('h_when') && '📅 วันที่สะดวก: ' + v('h_when'),
                 v('h_note') && '📝 ' + v('h_note'),
                 $('h_photo').checked && '📸 ขอรูปถ่ายงานส่งทางแชท',
-                '💳 ผู้จองเป็นผู้ชำระเงิน (โอน)'
+                '💳 ' + (v('b_pay').indexOf('ฉัน') === 0 ? 'ผู้จองโอนจ่ายเอง' : 'คนที่บ้านจ่ายเอง')
             ].filter(Boolean).join('\n');
         }
         $('f_line').addEventListener('click', function (e) {
