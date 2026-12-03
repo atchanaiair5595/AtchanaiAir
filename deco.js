@@ -66,10 +66,9 @@
       f.classList.add('dc-foot');
       var d = document.createElement('div'); d.setAttribute('aria-hidden', 'true'); d.className = 'dc-fdeco';
       var hasTruck = document.querySelector('main img[src*="truck.svg"], header img[src*="truck.svg"]');
-      var teru = '<span class="dc-stk" style="display:inline-block">' + stk('teru', 'dc-teru') + '</span>';
-      d.innerHTML = BIRDS + '<div class="dc-frow">' + teru + (hasTruck ? '' : '<img class="dc-truck" src="/img/truck.svg?v=3" alt="" width="540" height="296" loading="lazy" decoding="async">') + '</div>'; f.insertBefore(d, f.firstChild);
+      d.innerHTML = BIRDS + '<div class="dc-frow">' + (hasTruck ? '' : '<img class="dc-truck" src="/img/truck.svg?v=3" alt="" width="540" height="296" loading="lazy" decoding="async">') + '</div>'; f.insertBefore(d, f.firstChild);
     }
   }
-  if (!document.querySelector('link[href*="deco.css"]')) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/deco.css?v=7'; document.head.appendChild(l); }
+  if (!document.querySelector('link[href*="deco.css"]')) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/deco.css?v=8'; document.head.appendChild(l); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', decorate); else decorate();
 })();
