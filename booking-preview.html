@@ -69,6 +69,14 @@
         .rp .rpok { font: inherit; font-weight: 800; width: 100%; padding: 1.05rem .8rem; border: 0; border-radius: 1rem; background: #f97316; color: #fff; cursor: pointer; font-size: 1.25rem; box-shadow: 0 4px 0 #c2410c; }
         .rp .rperr { color: #b91c1c; font-weight: 700; font-size: .85rem; margin: 0 0 .5rem; }
         .card { scroll-margin-top: 5rem; }
+        .rp .note { font-size: .82rem; color: #64748b; margin: .3rem 0 0; }
+        .rp textarea { font: inherit; width: 100%; min-height: 4.5rem; margin-top: .3rem; padding: .6rem .7rem; border: 1.5px solid #cbd5e1; border-radius: .7rem; background: #fff; }
+        .rb { display: grid; gap: .5rem; margin-top: .4rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); }
+        .rb label { position: relative; display: flex; flex-direction: column; gap: .35rem; padding: .6rem .7rem; border: 1.5px solid #cbd5e1; border-radius: .9rem; background: #fff; cursor: pointer; font-weight: 700; font-size: .9rem; color: #334155; }
+        .rb label:has(input:checked) { border-color: #0369a1; background: #e0f2fe; box-shadow: 0 0 0 2px #0369a1; }
+        .rb input { position: absolute; top: .55rem; right: .55rem; width: 1.15rem; height: 1.15rem; accent-color: #0369a1; }
+        .rb img { width: 100%; height: auto; border-radius: .6rem; background: #f1f5f9; }
+        .rb small { font-weight: 500; color: #64748b; font-size: .78rem; }
         .rpsum { display: block; width: 100%; text-align: left; font: inherit; font-size: .88rem; margin-top: .7rem; padding: .7rem .8rem; border: 1.5px dashed #f97316; border-radius: .9rem; background: #fff7ed; color: #334155; cursor: pointer; white-space: pre-line; }
         .rpsum b { color: #9a3412; }
         .rp h3 { font-size: .95rem; font-weight: 800; color: #9a3412; margin: 0; }
@@ -192,7 +200,7 @@
                 <button type="button" class="chip opt" aria-pressed="false" data-k="other" data-v="งานช่างอื่น ๆ (ประปา ไฟฟ้า ประตู)">🏠 งานช่างอื่น ๆ<small>ประปา ไฟฟ้า ประตู</small></button>
             </div>
             <dialog class="rp" id="rp" aria-labelledby="rp_h">
-                <button type="button" class="rpx" id="rp_x" aria-label="ปิด">✕</button>
+                <button type="button" class="rpx" aria-label="ปิด">✕</button>
                 <h3 id="rp_h">🩺 บอกอาการแอร์ ช่างจะเตรียมอะไหล่ไปให้ตรง</h3>
                 <span class="lbl2" id="rp_l1">อาการที่พบ (เลือกได้หลายข้อ)</span>
                 <div class="grid" id="sym" role="group" aria-labelledby="rp_l1">
@@ -213,7 +221,55 @@
                     <label class="lbl2">ประกันจากบริษัท<select id="rp_war"><option value="">— เลือก —</option><option>ยังมีประกัน</option><option>หมดประกันแล้ว</option><option value="ไม่แน่ใจประกัน">ไม่แน่ใจ</option></select></label>
                 </div>
                 <label class="ck"><input type="checkbox" id="rp_surge"> ก่อนแอร์เสีย ที่บ้านเคยมีไฟตก ไฟกระชาก หรือไฟดับ</label>
-                <div class="rpf"><p class="rperr" id="rp_err" style="color:#64748b;font-weight:600" >ไม่ทราบข้อไหน ข้ามได้เลย ช่างจะเช็กให้ที่หน้างาน</p><button type="button" class="rpok" id="rp_ok">👍 OK บันทึกอาการ</button></div>
+                <div class="rpf"><p class="rperr" id="rp_err" style="color:#64748b;font-weight:600" >ไม่ทราบข้อไหน ข้ามได้เลย ช่างจะเช็กให้ที่หน้างาน</p><button type="button" class="rpok">👍 OK บันทึกอาการ</button></div>
+            </dialog>
+            <dialog class="rp" id="mv" aria-labelledby="mv_h">
+                <button type="button" class="rpx" aria-label="ปิด">✕</button>
+                <h3 id="mv_h">🛠️ รายละเอียดงานติดตั้ง / ย้ายแอร์</h3>
+                <span class="lbl2" id="mv_l0">งานที่ต้องการ</span>
+                <div class="rb" role="radiogroup" aria-labelledby="mv_l0">
+                    <label><input type="radio" name="mv_job" value="ย้ายแอร์" checked>🚚 ย้ายแอร์<small>ถอดจากจุดเดิม ไปติดจุดใหม่</small></label>
+                    <label><input type="radio" name="mv_job" value="ติดตั้งแอร์ (มีเครื่องแล้ว)">📦 ติดตั้งแอร์<small>มีเครื่องแล้ว ให้ช่างไปติด</small></label>
+                </div>
+                <span class="lbl2" id="mv_l1">แอร์ของคุณเป็นแบบไหน</span>
+                <div class="rb" role="radiogroup" aria-labelledby="mv_l1">
+                    <label><input type="radio" name="mv_ac" value="แอร์ผนัง"><img src="/img/ac-wall.webp" width="320" height="104" alt="ตัวอย่างแอร์ผนัง เครื่องยาวติดบนผนัง" loading="lazy">แอร์ผนัง<small>เครื่องยาว ติดบนผนัง</small></label>
+                    <label><input type="radio" name="mv_ac" value="แอร์แขวน"><img src="/img/ac-ceiling.webp" width="320" height="108" alt="ตัวอย่างแอร์แขวน เครื่องใหญ่ติดใต้ฝ้า" loading="lazy">แอร์แขวน<small>เครื่องใหญ่ ติดใต้ฝ้าหรือชิดเพดาน</small></label>
+                    <label><input type="radio" name="mv_ac" value="แอร์แบบอื่น/ไม่แน่ใจ">❓ แบบอื่น / ไม่แน่ใจ<small>สี่ทิศทาง ตู้ตั้ง หรือส่งรูปในแชท</small></label>
+                </div>
+                <label class="lbl2" id="mv_fromwrap">📤 ถอดจากที่ไหน<input type="text" id="mv_from" placeholder="เช่น ห้องนอนชั้น 2 / หอพัก... ห้อง 305"></label>
+                <span class="lbl2" id="mv_l2">📥 ติดตั้งที่ไหน</span>
+                <div class="rb" role="radiogroup" aria-labelledby="mv_l2">
+                    <label><input type="radio" name="mv_to" value="บ้านหลังเดิม">🏠 บ้านหลังเดิม</label>
+                    <label><input type="radio" name="mv_to" value="ที่อื่น">📍 ที่อื่น</label>
+                </div>
+                <label class="lbl2" id="mv_toaddrwrap" hidden>ที่อยู่ปลายทาง<input type="text" id="mv_toaddr" placeholder="เช่น หมู่บ้าน... ต.สุรนารี"></label>
+                <span class="lbl2" id="mv_l3">ชั้นที่จะติด</span>
+                <div class="rb" role="radiogroup" aria-labelledby="mv_l3">
+                    <label><input type="radio" name="mv_floor" value="ชั้น 1">ชั้น 1</label>
+                    <label><input type="radio" name="mv_floor" value="ชั้น 2">ชั้น 2</label>
+                    <label><input type="radio" name="mv_floor" value="ชั้น 3 ขึ้นไป">ชั้น 3 ขึ้นไป</label>
+                </div>
+                <label class="ck" id="mv_farwrap"><input type="checkbox" id="mv_far"> จุดใหม่ต้องเดินท่อไกลกว่าจุดเดิม</label>
+                <p class="note">📍 ที่อยู่หรือหมุดในขั้นที่ 4 ให้ใส่จุดที่ช่างต้องไปถึงก่อน (จุดที่ถอดแอร์)</p>
+                <div class="rpf"><p class="rperr" style="color:#64748b;font-weight:600">ไม่ทราบข้อไหน ข้ามได้เลย</p><button type="button" class="rpok">👍 OK บันทึก</button></div>
+            </dialog>
+            <dialog class="rp" id="hm" aria-labelledby="hm_h">
+                <button type="button" class="rpx" aria-label="ปิด">✕</button>
+                <h3 id="hm_h">🧰 งานช่างอื่น ๆ ต้องการให้ทำอะไร</h3>
+                <span class="lbl2" id="hm_l1">เลือกงาน (เลือกได้หลายข้อ)</span>
+                <div class="grid" id="hmc" role="group" aria-labelledby="hm_l1">
+                    <button type="button" class="chip" aria-pressed="false" data-v="ประตู/หน้าต่าง">🚪 ประตู หน้าต่าง ลูกบิด บานพับ</button>
+                    <button type="button" class="chip" aria-pressed="false" data-v="ก๊อกน้ำ/ท่อน้ำ">🚰 ก๊อกน้ำ สายชำระ ท่อรั่ว</button>
+                    <button type="button" class="chip" aria-pressed="false" data-v="ชักโครก/ลูกลอย">🚽 ชักโครก ลูกลอย</button>
+                    <button type="button" class="chip" aria-pressed="false" data-v="หลอดไฟ/โคมไฟ">💡 หลอดไฟ โคมไฟ</button>
+                    <button type="button" class="chip" aria-pressed="false" data-v="ปลั๊ก/สวิตช์">🔌 เพิ่มปลั๊ก สวิตช์</button>
+                    <button type="button" class="chip" aria-pressed="false" data-v="เจาะผนัง แขวนชั้นวาง/ทีวี">📺 เจาะผนัง แขวนชั้นวาง ทีวี</button>
+                    <button type="button" class="chip" aria-pressed="false" data-v="ซ่อมรอยร้าวปูน">🧱 รอยร้าวปูนเล็กน้อย</button>
+                    <button type="button" class="chip" aria-pressed="false" data-v="อื่น ๆ">✍️ อื่น ๆ</button>
+                </div>
+                <label class="lbl2">อยากให้ช่างทำอะไร (พิมพ์เพิ่มได้)<textarea id="hm_txt" placeholder="เช่น ก๊อกในห้องน้ำชั้น 2 น้ำซึม / ติดราวผ้าม่าน 2 จุด"></textarea></label>
+                <div class="rpf"><p class="rperr" style="color:#64748b;font-weight:600">ส่งรูปจุดที่ต้องการให้ทำในแชท LINE ได้ ช่างจะประเมินให้</p><button type="button" class="rpok">👍 OK บันทึก</button></div>
             </dialog>
             <button type="button" class="rpsum" id="rp_sum" aria-label="บอกหรือแก้ไขอาการแอร์" hidden></button>
             <div class="step"><span style="font-weight:700;font-size:.9rem;color:#334155">จำนวนเครื่อง</span>
@@ -313,13 +369,48 @@
             update();
         });
         ['rp_code', 'rp_brand', 'rp_type', 'rp_age', 'rp_war', 'rp_surge'].forEach(function (id) { $(id).addEventListener('input', function () { update(); }); $(id).addEventListener('change', function () { update(); }); });
-        function openRp() { var d = $('rp'); if (d.open) return; if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
-        function closeRp() { var d = $('rp'); if (d.close) d.close(); else d.removeAttribute('open'); }
-        $('svc').addEventListener('click', function (e) { if (e.target.closest('[data-k="repair"]')) openRp(); });
-        $('rp_sum').onclick = openRp;
-        $('rp_x').onclick = closeRp;
-        $('rp_ok').onclick = function () { closeRp(); var c = $('f_name').closest('.card'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-        $('rp').addEventListener('click', function (e) { if (e.target === this) closeRp(); });
+        // ติดตั้ง / ย้ายแอร์
+        function isMove() { return /ติดตั้ง|ย้ายแอร์/.test(state.svc || ''); }
+        function isOther() { return /งานช่างอื่น/.test(state.svc || ''); }
+        function radio(n) { var r = document.querySelector('input[name="' + n + '"]:checked'); return r ? r.value : ''; }
+        function moveLines() {
+            if (!isMove()) return [];
+            var job = radio('mv_job'), mv = job === 'ย้ายแอร์', to = radio('mv_to'), fl = radio('mv_floor');
+            var toTxt = to === 'ที่อื่น' ? 'ที่อื่น' + (val('mv_toaddr') ? ' ' + val('mv_toaddr') : '') : to;
+            var dest = [toTxt, fl].filter(Boolean).join(' · ');
+            return ['🛠️ ' + [job, radio('mv_ac')].filter(Boolean).join(' · '),
+                mv && val('mv_from') && '📤 ถอดจาก: ' + val('mv_from'),
+                dest && '📥 ติดที่: ' + dest,
+                mv && $('mv_far').checked && '📏 จุดใหม่เดินท่อไกลกว่าเดิม'];
+        }
+        function otherLines() {
+            if (!isOther()) return [];
+            var c = [].map.call($('hmc').querySelectorAll('[aria-pressed="true"]'), function (b) { return b.dataset.v; });
+            return [c.length && '🧰 งาน: ' + c.join(', '), val('hm_txt') && '✍️ ' + val('hm_txt').replace(/\s*\n\s*/g, ' / ')];
+        }
+        function extraLines() { return repairLines().concat(moveLines(), otherLines()).filter(Boolean); }
+        $('hmc').addEventListener('click', function (e) {
+            var b = e.target.closest('button'); if (!b) return;
+            b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); update();
+        });
+        function syncMove() {
+            var mv = radio('mv_job') === 'ย้ายแอร์';
+            $('mv_fromwrap').hidden = !mv; $('mv_farwrap').hidden = !mv;
+            $('mv_toaddrwrap').hidden = radio('mv_to') !== 'ที่อื่น';
+        }
+        ['mv', 'hm'].forEach(function (id) { $(id).addEventListener('input', function () { syncMove(); update(); }); $(id).addEventListener('change', function () { syncMove(); update(); }); });
+        syncMove();
+        // หน้าต่างเด้ง
+        function curDlg() { return isRepair() ? $('rp') : isMove() ? $('mv') : isOther() ? $('hm') : null; }
+        function openDlg() { var d = curDlg(); if (!d || d.open) return; if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
+        function closeDlg(d) { if (d.close) d.close(); else d.removeAttribute('open'); }
+        $('svc').addEventListener('click', function (e) { if (e.target.closest('[data-k="repair"],[data-k="install"],[data-k="other"]')) openDlg(); });
+        $('rp_sum').onclick = openDlg;
+        [].forEach.call(document.querySelectorAll('dialog.rp'), function (d) {
+            d.querySelector('.rpx').onclick = function () { closeDlg(d); };
+            d.querySelector('.rpok').onclick = function () { closeDlg(d); var c = $('f_name').closest('.card'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+            d.addEventListener('click', function (e) { if (e.target === d) closeDlg(d); });
+        });
         $('minus').onclick = function () { state.units = Math.max(1, state.units - 1); update(); };
         $('plus').onclick = function () { state.units = Math.min(50, state.units + 1); update(); };
         ['f_name', 'f_phone', 'f_loc', 'f_note'].forEach(function (id) { $(id).addEventListener('input', update); });
@@ -387,7 +478,7 @@
                 'สวัสดีค่ะ/ครับ ขอคิวจากหน้าเว็บ 🙏',
                 '📅 ' + (state.day || '-') + ' · ' + (state.slot || '-'),
                 '🔧 ' + (state.svc || '-') + ' จำนวน ' + state.units + ' เครื่อง',
-                repairLines()[0], repairLines()[1], repairLines()[2],
+                extraLines().join('\n'),
                 '👤 ' + (val('f_name') || '-') + (val('f_phone') ? ' · โทร ' + val('f_phone') : ''),
                 '📍 ' + (val('f_loc') || (state.pin ? 'ตามหมุด' : '-')),
                 state.pin && '🗺️ หมุด: ' + state.pin,
@@ -403,10 +494,11 @@
         }
         function update() {
             $('units').textContent = state.units;
-            var rl = repairLines().filter(Boolean);
-            $('rp_sum').hidden = !isRepair();
-            $('rp_sum').innerHTML = rl.length ? '' : '<b>🩺 กดเพื่อบอกอาการแอร์ (ไม่บังคับ)</b>';
-            if (rl.length) { $('rp_sum').textContent = rl.join('\n') + '\n'; var eb = document.createElement('b'); eb.textContent = '✏️ แก้ไขอาการ'; $('rp_sum').appendChild(eb); }
+            var rl = extraLines(), d = curDlg(), lab = isRepair() ? 'อาการแอร์' : isMove() ? 'รายละเอียดการติดตั้ง/ย้าย' : 'งานที่ต้องการ';
+            $('rp_sum').hidden = !d;
+            $('rp_sum').textContent = rl.length ? rl.join('\n') + '\n' : '';
+            var eb = document.createElement('b'); eb.textContent = rl.length ? '✏️ แก้ไข' + lab : '👉 กดเพื่อบอก' + lab + ' (ไม่บังคับ)'; $('rp_sum').appendChild(eb);
+            $('rp_sum').setAttribute('aria-label', 'บอกหรือแก้ไข' + lab);
             renderZone();
             $('sum').textContent = message();
             var ok = missing().length === 0;
