@@ -79,6 +79,11 @@
         .pinmsg a { color: #2563eb; font-weight: 700; }
         .foot { text-align: center; font-size: .75rem; color: #94a3b8; padding: 1.5rem 1rem 2.5rem; border-top: 1px solid #e2e8f0; background: #fff; }
         .foot a { color: #2563eb; font-weight: 700; text-decoration: none; }
+        .zbox { border-radius: .9rem; padding: .75rem .85rem; font-size: .88rem; color: #334155; border: 1.5px solid #e2e8f0; background: #f8fafc; display: grid; gap: .4rem; }
+        .zbox.p { background: #fdf2f8; border-color: #f9a8d4; } .zbox.b { background: #eff6ff; border-color: #93c5fd; } .zbox.r { background: #fef2f2; border-color: #fca5a5; }
+        .zbox b { color: #0f172a; } .zbox label { display: flex; gap: .45rem; align-items: flex-start; font-weight: 600; font-size: .86rem; }
+        .zbox input { width: auto; margin-top: .25rem; }
+        select { font: inherit; font-size: 1rem; padding: .6rem .75rem; border: 1px solid #cbd5e1; border-radius: .7rem; background: #fff; width: 100%; }
     </style>
 </head>
 <body>
@@ -110,6 +115,7 @@
         <nav class="s-more" aria-label="เมนูอื่น ๆ">
             <a href="booking.html">📅 จองคิวออนไลน์</a>
             <a href="service_family.html">👨‍👩‍👧 จองให้พ่อแม่ที่บ้าน</a>
+            <a href="service_area.html">📍 พื้นที่บริการ ค่าเดินทาง</a>
             <a href="about.html">🏡 รู้จักอัชนัยแอร์</a>
             <a href="service_dorm.html">🏢 ล้างแอร์หอพัก รีสอร์ท</a>
             <a href="service_corporate.html">🏛️ ดูแลแอร์รายปี องค์กร</a>
@@ -179,6 +185,9 @@
                     <button type="button" class="pin" id="pin">📍 ปักหมุดตำแหน่งที่อยู่ตอนนี้</button>
                     <p class="pinmsg" id="pinmsg" hidden></p>
                     <label>หรือพิมพ์ที่อยู่คร่าว ๆ<input id="f_loc" placeholder="เช่น หอ... ประตู 4 มทส. / หมู่บ้าน..."></label>
+                    <label>ตำบล<select id="f_zone"><option value="">— เลือกตำบล (ช่วยคำนวณค่าเดินทาง) —</option><option value="p|หมู่บ้านรอบ มทส.">หมู่บ้านรอบ มทส. / ใกล้ร้าน</option><optgroup label="ไม่เกิน 20 กม."><option value="p|ต.สุรนารี">ต.สุรนารี</option><option value="p|ต.ไชยมงคล">ต.ไชยมงคล</option><option value="p|ต.โคกกรวด">ต.โคกกรวด</option><option value="p|ต.หนองบัวศาลา">ต.หนองบัวศาลา</option><option value="p|ต.โพธิ์กลาง">ต.โพธิ์กลาง</option><option value="p|ต.หมื่นไวย">ต.หมื่นไวย</option><option value="p|ต.ในเมือง">ต.ในเมือง</option><option value="p|ต.ธงชัยเหนือ">ต.ธงชัยเหนือ</option><option value="p|ต.บ้านใหม่">ต.บ้านใหม่</option><option value="p|ต.บ้านเกาะ">ต.บ้านเกาะ</option><option value="p|ต.หัวทะเล">ต.หัวทะเล</option><option value="p|ต.หนองกระทุ่ม">ต.หนองกระทุ่ม</option></optgroup><optgroup label="21–30 กม."><option value="b|ต.จอหอ">ต.จอหอ</option><option value="b|ต.พุดซา">ต.พุดซา</option><option value="b|ต.สีมุม">ต.สีมุม</option><option value="b|ต.มะเริง">ต.มะเริง</option><option value="b|ต.ขามทะเลสอ">ต.ขามทะเลสอ</option></optgroup><optgroup label="เกิน 30 กม."><option value="r|ต.ด่านเกวียน">ต.ด่านเกวียน</option><option value="r|ต.พะเนา">ต.พะเนา</option><option value="r|ต.เมืองปัก">ต.เมืองปัก</option><option value="r|ต.บึงอ้อ">ต.บึงอ้อ</option><option value="r|ต.บ้านโพธิ์">ต.บ้านโพธิ์</option><option value="r|ต.ท่าอ่าง">ต.ท่าอ่าง</option><option value="r|ต.โคกสูง">ต.โคกสูง</option><option value="r|ต.หนองไข่น้ำ">ต.หนองไข่น้ำ</option><option value="r|ต.สะแกราช">ต.สะแกราช</option></optgroup><option value="?|ไม่แน่ใจ">ไม่แน่ใจ / ไม่อยู่ในรายการ</option></select></label>
+                    <div class="zbox" id="zbox" role="status" hidden></div>
+                    <p class="pinmsg"><a href="service_area.html">ดูพื้นที่บริการและค่าเดินทางทั้งหมด</a></p>
                 </div>
                 <label>รายละเอียดเพิ่มเติม<textarea id="f_note" placeholder="ไม่บังคับ เช่น อาการแอร์ ชั้นที่ ที่จอดรถ"></textarea></label>
             </div>
@@ -243,6 +252,46 @@
         $('plus').onclick = function () { state.units = Math.min(50, state.units + 1); update(); };
         ['f_name', 'f_phone', 'f_loc', 'f_note'].forEach(function (id) { $(id).addEventListener('input', update); });
 
+        // ===== โซนค่าเดินทาง (ชมพู/ฟ้า/แดง) =====
+        var SHOP = [14.8583194, 102.0290048];
+        state.zone = null; state.zkm = null; state.zname = ''; state.wait = false;
+        function km(lat, lon) {
+            var r = Math.PI / 180, dLat = (lat - SHOP[0]) * r, dLon = (lon - SHOP[1]) * r;
+            var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(SHOP[0] * r) * Math.cos(lat * r) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+            return Math.round(2 * 6371 * Math.asin(Math.sqrt(h)) * 1.15);
+        }
+        function isClean() { return /ล้างแอร์/.test(state.svc || ''); }
+        function freeByUnits() { return state.zone === 'b' && isClean() && state.units >= 3; }
+        var FEE = { b: 200, r: 500 }, ZN = { p: 'โซนชมพู', b: 'โซนฟ้า', r: 'โซนแดง' };
+        function renderZone() {
+            var z = state.zone, box = $('zbox');
+            if (!z) { box.hidden = true; return; }
+            box.hidden = false; box.className = 'zbox ' + (z === '?' ? '' : z);
+            if (z === '?') { box.innerHTML = 'ร้านจะเช็กระยะทางและแจ้งค่าเดินทาง (ถ้ามี) ให้ทราบก่อนยืนยันคิวค่ะ'; return; }
+            var dist = state.zkm ? ' (ประมาณ ' + state.zkm + ' กม.)' : '';
+            if (z === 'p') { box.innerHTML = '🩷 <b>อยู่ในพื้นที่ใกล้ร้าน ไม่มีค่าเดินทาง</b>' + dist + (isClean() ? '<span>ล้าง 3 ชุดขึ้นไปได้โปรลดราคา (ผนัง 400 แขวน 700 สี่ทิศทาง/ตู้ตั้ง 1,200 บาท)</span>' : ''); return; }
+            if (freeByUnits()) { box.innerHTML = (z === 'b' ? '🩵' : '🔴') + ' <b>' + ZN[z] + dist + ': ล้าง 3 ชุดขึ้นไป ฟรีค่าเดินทาง</b><span>คิดราคาปกติ (ผนัง 500 แขวน 800 สี่ทิศทาง/ตู้ตั้ง 1,500 บาท) ไม่ร่วมโปรโมชั่นส่วนลด</span>'; return; }
+            box.innerHTML = (z === 'b' ? '🩵' : '🔴') + ' <b>' + ZN[z] + dist + ': ค่าเดินทาง ' + FEE[z] + ' บาท</b>' +
+                (isClean() ? '<span>' + (z === 'b' ? 'ล้าง 3 ชุดขึ้นไปฟรีค่าเดินทาง (ราคาปกติ ผนัง 500 แขวน 800 สี่ทิศทาง/ตู้ตั้ง 1,500 บาท)' : 'ล้างแอร์ราคาปกติ (ผนัง 500 แขวน 800 สี่ทิศทาง/ตู้ตั้ง 1,500 บาท) ไม่ร่วมโปรโมชั่นส่วนลด') + '</span>' : '') +
+(z === 'b' ? '<label><input type="radio" name="zw" value="0"' + (state.wait ? '' : ' checked') + '> จ่ายค่าเดินทาง ได้คิวตามวันที่เลือก</label>' +
+                '<label><input type="radio" name="zw" value="1"' + (state.wait ? ' checked' : '') + '> รอคิวพ่วงไปพร้อมบ้านอื่นในทิศเดียวกัน ไม่มีค่าเดินทาง (ร้านแจ้งวันให้ ระบุวันแน่นอนไม่ได้)</label>' : '');
+
+            [].forEach.call(box.querySelectorAll('input[name="zw"]'), function (i) { i.onchange = function () { state.wait = i.value === '1'; update(); }; });
+        }
+        function zoneLine() {
+            var z = state.zone; if (!z) return '';
+            var where = (state.zname ? state.zname + ' · ' : '') + (state.zkm ? '~' + state.zkm + ' กม. · ' : '');
+            if (z === '?') return '🚗 ' + where + 'ไม่แน่ใจโซน ให้ร้านเช็กค่าเดินทาง';
+            if (z === 'p') return '🚗 ' + ZN.p + ' · ' + where + 'ไม่มีค่าเดินทาง';
+            if (freeByUnits()) return '🚗 ' + ZN[z] + ' · ' + where + 'ล้าง 3 ชุดขึ้นไป ฟรีค่าเดินทาง (ราคาปกติ)';
+            return '🚗 ' + ZN[z] + ' · ' + where + (state.wait && z === 'b' ? 'ขอรอคิวพ่วง (ไม่มีค่าเดินทาง)' : 'รับทราบค่าเดินทาง ' + FEE[z] + ' บาท');
+        }
+        $('f_zone').addEventListener('change', function () {
+            var v = this.value.split('|');
+            if (!this.value) { if (!state.zkm) { state.zone = null; state.zname = ''; } }
+            else { state.zone = v[0]; state.zname = v[1] === 'ไม่แน่ใจ' ? '' : v[1]; state.zkm = null; }
+            update();
+        });
         $('pin').addEventListener('click', function () {
             var btn = this, msg = $('pinmsg');
             msg.hidden = false;
@@ -251,6 +300,7 @@
             navigator.geolocation.getCurrentPosition(function (p) {
                 var ll = p.coords.latitude.toFixed(6) + ',' + p.coords.longitude.toFixed(6);
                 state.pin = 'https://maps.google.com/?q=' + ll;
+                state.zkm = km(p.coords.latitude, p.coords.longitude); state.zone = state.zkm <= 20 ? 'p' : state.zkm <= 30 ? 'b' : 'r'; state.zname = '';
                 btn.textContent = '✅ ปักหมุดแล้ว (กดอีกครั้งเพื่อปักใหม่)'; btn.classList.add('ok');
                 msg.innerHTML = 'ตรวจตำแหน่งได้ที่ <a href="' + state.pin + '" target="_blank" rel="noopener">ดูบนแผนที่</a> · ถ้าตอนนี้ไม่ได้อยู่หน้างาน ให้พิมพ์ที่อยู่แทน';
                 update();
@@ -268,6 +318,7 @@
                 '👤 ' + (val('f_name') || '-') + (val('f_phone') ? ' · โทร ' + val('f_phone') : ''),
                 '📍 ' + (val('f_loc') || (state.pin ? 'ตามหมุด' : '-')),
                 state.pin && '🗺️ หมุด: ' + state.pin,
+                zoneLine(),
                 val('f_note') && '📝 ' + val('f_note')
             ].filter(Boolean).join('\n');
         }
@@ -279,6 +330,7 @@
         }
         function update() {
             $('units').textContent = state.units;
+            renderZone();
             $('sum').textContent = message();
             var ok = missing().length === 0;
             $('send').setAttribute('aria-disabled', ok ? 'false' : 'true');
