@@ -176,6 +176,14 @@
         </section>
 
         <section class="fm-card">
+            <h2>🔎 บ้านฉันอยู่โซนสีอะไร</h2>
+            <p>กดปุ่มตอนอยู่ที่บ้าน เว็บจะคำนวณระยะทางโดยประมาณจากร้าน แล้วบอกโซนสีกับค่าเดินทางทันที</p>
+            <button type="button" class="fm-send" id="geoBtn" style="border:0;width:100%;cursor:pointer;background:#1e3a8a;font:inherit;font-weight:800;margin-top:.7rem">📍 เช็กโซนจากตำแหน่งของฉัน</button>
+            <p style="font-size:.85rem;color:#64748b;margin-top:.5rem">ไม่ได้อยู่บ้านตอนนี้? <a href="#zoneList">เลือกหมู่บ้านหรือตำบลด้านล่างแทน</a></p>
+            <div class="res" id="geoRes" role="status" hidden></div>
+        </section>
+
+        <section class="fm-card" id="zoneList">
             <h2>🏡 หมู่บ้านและจุดสังเกตใกล้ร้าน</h2>
             <p>ร้านอยู่ ต.สุรนารี ใกล้ มทส. หมู่บ้านเหล่านี้อยู่ในระยะใกล้ ช่างไปถึงไว และกลับไปดูแลได้ทันทีถ้ามีปัญหา <b>ไม่มีค่าเดินทาง</b></p>
             <div class="zone"><h3>📍 รอบ มทส. ใกล้ร้านที่สุด</h3>
@@ -184,13 +192,6 @@
             <ul class="zl"><li><button type="button" class="zb p" aria-pressed="false" data-t="เอื้องงามวิลล์" data-c="p" data-v="1">เอื้องงามวิลล์</button></li><li><button type="button" class="zb p" aria-pressed="false" data-t="เดอะเฮ้าส์ โซลูชั่น" data-c="p" data-v="1">เดอะเฮ้าส์ โซลูชั่น</button></li><li><button type="button" class="zb p" aria-pressed="false" data-t="สุรนารีวิลล์ โครงการ 1" data-c="p" data-v="1">สุรนารีวิลล์ โครงการ 1</button></li><li><button type="button" class="zb p" aria-pressed="false" data-t="สุรนารีวิลเลจ (หนองจะบก)" data-c="p" data-v="1">สุรนารีวิลเลจ (หนองจะบก)</button></li><li><button type="button" class="zb p" aria-pressed="false" data-t="ไพรเวท ปาร์ค" data-c="p" data-v="1">ไพรเวท ปาร์ค</button></li><li><button type="button" class="zb p" aria-pressed="false" data-t="แอร์เพลนปาร์ค" data-c="p" data-v="1">แอร์เพลนปาร์ค</button></li><li><button type="button" class="zb p" aria-pressed="false" data-t="สุรสวัสดิ์แลนด์" data-c="p" data-v="1">สุรสวัสดิ์แลนด์</button></li><li><button type="button" class="zb p" aria-pressed="false" data-t="สมบัติธานี" data-c="p" data-v="1">สมบัติธานี</button></li><li><button type="button" class="zb p" aria-pressed="false" data-t="ปรุใหญ่" data-c="p" data-v="1">ปรุใหญ่</button></li><li><button type="button" class="zb p" aria-pressed="false" data-t="ยางใหญ่" data-c="p" data-v="1">ยางใหญ่</button></li><li><button type="button" class="zb p" aria-pressed="false" data-t="ยางน้อย" data-c="p" data-v="1">ยางน้อย</button></li><li><button type="button" class="zb p" aria-pressed="false" data-t="เพลินหวาน (สุรนารายณ์ ซ.16)" data-c="p" data-v="1">เพลินหวาน (สุรนารายณ์ ซ.16)</button></li><li><button type="button" class="zb p" aria-pressed="false" data-t="หนองบัวศาลา" data-c="p" data-v="1">หนองบัวศาลา</button></li><li><button type="button" class="zb p" aria-pressed="false" data-t="แถวสวนสัตว์โคราช" data-c="p" data-v="1">แถวสวนสัตว์โคราช</button></li><li><button type="button" class="zb p" aria-pressed="false" data-t="แถว มรภ.นครราชสีมา" data-c="p" data-v="1">แถว มรภ.นครราชสีมา</button></li><li><button type="button" class="zb p" aria-pressed="false" data-t="แถว ร.ร.ราชสีมาวิทยาลัย" data-c="p" data-v="1">แถว ร.ร.ราชสีมาวิทยาลัย</button></li><li><button type="button" class="zb p" aria-pressed="false" data-t="แถว ร.ร.อุบลรัตนราชกัญญาฯ" data-c="p" data-v="1">แถว ร.ร.อุบลรัตนราชกัญญาฯ</button></li><li><button type="button" class="zb p" aria-pressed="false" data-t="แถว ร.ร.สุรนารีวิทยา" data-c="p" data-v="1">แถว ร.ร.สุรนารีวิทยา</button></li></ul></div>
             <div class="res" id="vRes" role="status" hidden></div>
             <p style="font-size:.85rem;color:#64748b;margin-top:.8rem">หมู่บ้านของคุณไม่อยู่ในรายชื่อ ดูตามตำบลด้านล่าง หรือกดเช็กจากตำแหน่งได้เลย</p>
-        </section>
-
-        <section class="fm-card">
-            <h2>📍 เช็กจากตำแหน่งบ้านของคุณ</h2>
-            <p>กดปุ่มตอนอยู่ที่บ้าน เว็บจะคำนวณระยะทางโดยประมาณจากร้าน</p>
-            <button type="button" class="fm-send" id="geoBtn" style="border:0;width:100%;cursor:pointer;background:#1e3a8a;font:inherit;font-weight:800;margin-top:.7rem">📍 เช็กจากตำแหน่งปัจจุบัน</button>
-            <div class="res" id="geoRes" role="status" hidden></div>
         </section>
 
         <section class="fm-card">
