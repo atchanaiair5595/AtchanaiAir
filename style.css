@@ -273,3 +273,14 @@ h1, h2, h3, h4, h5, h6 {
 .nz-new{align-self:flex-start;background:#f97316;color:#fff;font-size:.7rem;font-weight:800;border-radius:999px;padding:.1rem .55rem}
 .nz-title{font-size:.88rem;font-weight:800;color:#1e3a8a;line-height:1.45 !important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .nz-date{font-size:.75rem;color:#64748b}
+
+/* ปุ่มเช็กพื้นที่ หน้าแรก: ตัวหนังสือไฟนีออน */
+.neon-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem; background: radial-gradient(circle at 50% 30%, #1e3a5f 0%, #0b1220 75%); border: 2px solid #22d3ee; box-shadow: 0 0 10px rgba(34, 211, 238, .45), inset 0 0 12px rgba(34, 211, 238, .25); color: #fff; }
+.neon-a, .neon-b { display: block; font-weight: 900; line-height: 1.25; }
+.neon-a { font-size: 1.08rem; color: #ecfeff; text-shadow: 0 0 4px #22d3ee, 0 0 10px #22d3ee, 0 0 18px #0891b2; }
+.neon-b { font-size: 1rem; color: #fff7ed; text-shadow: 0 0 4px #fb923c, 0 0 10px #f97316, 0 0 18px #ea580c; }
+.neon-tile:hover, .neon-tile:focus-visible { border-color: #fb923c; box-shadow: 0 0 16px rgba(251, 146, 60, .6), inset 0 0 12px rgba(34, 211, 238, .3); }
+@media (prefers-reduced-motion: no-preference) {
+  .neon-a { animation: neonPulse 2.8s ease-in-out infinite; }
+  @keyframes neonPulse { 0%, 100% { text-shadow: 0 0 4px #22d3ee, 0 0 10px #22d3ee, 0 0 18px #0891b2; } 50% { text-shadow: 0 0 3px #22d3ee, 0 0 6px #22d3ee, 0 0 10px #0891b2; } }
+}
