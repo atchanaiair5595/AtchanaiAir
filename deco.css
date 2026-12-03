@@ -16,6 +16,7 @@
 .dc-birds{position:absolute;top:8px;left:-80px;width:64px;pointer-events:none;animation:dcFly 22s linear infinite}
 .dc-birds path{animation:dcFlap .5s ease-in-out infinite alternate;transform-origin:center}
 .dc-fdeco{padding-top:4px}
+.dc-truck{display:block;width:min(100%,360px);height:auto;margin:0 auto 10px;border-radius:14px;box-shadow:0 2px 8px rgba(15,23,42,.12)}
 .dc-man{display:block;width:54px;margin:0 auto 8px;animation:dcWave 3s ease-in-out infinite;transform-origin:50% 100%}
 .dc-man .arm{transform-origin:50px 48px;animation:dcArm .8s ease-in-out infinite alternate}
 @keyframes dcBob{50%{transform:translateY(-6px)}}

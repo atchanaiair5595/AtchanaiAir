@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" role="img" aria-label="รถกระบะ Suzuki Carry ของร้านอัชนัยแอร์ ช่างไนกำลังขับไปหาลูกค้า">
+<style>
+.mv1{animation:mv 40s linear infinite}.mv2{animation:mv 18s linear infinite}.mv3{animation:mv 7s linear infinite}.mv4{animation:mv 1.6s linear infinite}
+@keyframes mv{to{transform:translateX(-800px)}}
+.wheel{transform-box:fill-box;transform-origin:center;animation:spin .55s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bounce{animation:bob .45s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(2.5px)}}
+.puff{transform-box:fill-box;transform-origin:center;animation:puff 1.4s ease-out infinite}
+.puff.b{animation-delay:.7s}
+@keyframes puff{0%{transform:translate(0,0) scale(.4);opacity:.8}100%{transform:translate(-60px,-14px) scale(1.4);opacity:0}}
+.sun{transform-box:fill-box;transform-origin:center;animation:spin 30s linear infinite}
+.spd{animation:spd .8s linear infinite}.spd.b{animation-delay:.4s}
+@keyframes spd{0%{transform:translateX(30px);opacity:0}30%{opacity:.9}100%{transform:translateX(-40px);opacity:0}}
+.blink{animation:blink 3.5s infinite}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.hand{transform-box:fill-box;transform-origin:20% 90%;animation:wave 1.2s ease-in-out infinite alternate}
+@keyframes wave{to{transform:rotate(-18deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".75" stop-color="#e0f2fe"/></linearGradient>
+<g id="cl"><path d="M0 30a16 16 0 0 1 6-30a22 22 0 0 1 40-4a17 17 0 0 1 28 10a14 14 0 0 1 2 24z" fill="#fff"/></g>
+<g id="tr"><rect x="-4" y="0" width="8" height="26" fill="#92400e"/><circle cx="0" cy="-8" r="18" fill="#4ade80" stroke="#15803d" stroke-width="2"/><circle cx="-6" cy="-12" r="4" fill="#bbf7d0"/></g>
+<g id="pole"><rect x="-3" y="0" width="6" height="120" fill="#94a3b8"/><rect x="-18" y="8" width="36" height="5" rx="2" fill="#64748b"/></g>
+<g id="hill"><path d="M0 120Q100 30 200 100T400 90T600 110T800 120z" fill="#86efac"/></g>
+</defs>
+<rect width="800" height="360" fill="url(#sky)"/>
+<g class="sun"><g fill="#fbbf24"><path d="M690 20l6 14h-12zM690 104l-6-14h12zM648 62l14-6v12zM732 62l-14 6V56z"/></g></g>
+<circle cx="690" cy="62" r="24" fill="#fde047" stroke="#f59e0b" stroke-width="3"/>
+<g fill="#78350f"><circle cx="682" cy="58" r="3"/><circle cx="698" cy="58" r="3"/></g><path d="M682 68q8 7 16 0" stroke="#78350f" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g class="mv1"><use href="#cl" x="60" y="40"/><use href="#cl" x="380" y="70" transform="scale(1)"/><use href="#cl" x="560" y="30"/><use href="#cl" x="860" y="40"/><use href="#cl" x="1180" y="70"/><use href="#cl" x="1360" y="30"/></g>
+<g class="mv2" opacity=".9"><use href="#hill" y="140"/><use href="#hill" x="800" y="140"/></g>
+<g class="mv3"><use href="#tr" x="40" y="236"/><use href="#tr" x="250" y="230"/><use href="#tr" x="470" y="238"/><use href="#tr" x="690" y="232"/><use href="#tr" x="840" y="236"/><use href="#tr" x="1050" y="230"/><use href="#tr" x="1270" y="238"/><use href="#tr" x="1490" y="232"/>
+<use href="#pole" x="150" y="140"/><use href="#pole" x="550" y="140"/><use href="#pole" x="950" y="140"/><use href="#pole" x="1350" y="140"/>
+<path d="M150 150Q350 175 550 150M950 150Q1150 175 1350 150M550 150Q750 175 950 150" stroke="#475569" stroke-width="1.5" fill="none"/></g>
+<rect y="262" width="800" height="98" fill="#64748b"/><rect y="262" width="800" height="8" fill="#94a3b8"/><rect y="352" width="800" height="8" fill="#94a3b8"/>
+<g class="mv4"><g fill="#fff"><rect x="0" y="310" width="60" height="7" rx="3"/><rect x="100" y="310" width="60" height="7" rx="3"/><rect x="200" y="310" width="60" height="7" rx="3"/><rect x="300" y="310" width="60" height="7" rx="3"/><rect x="400" y="310" width="60" height="7" rx="3"/><rect x="500" y="310" width="60" height="7" rx="3"/><rect x="600" y="310" width="60" height="7" rx="3"/><rect x="700" y="310" width="60" height="7" rx="3"/><rect x="800" y="310" width="60" height="7" rx="3"/><rect x="900" y="310" width="60" height="7" rx="3"/><rect x="1000" y="310" width="60" height="7" rx="3"/><rect x="1100" y="310" width="60" height="7" rx="3"/><rect x="1200" y="310" width="60" height="7" rx="3"/><rect x="1300" y="310" width="60" height="7" rx="3"/><rect x="1400" y="310" width="60" height="7" rx="3"/><rect x="1500" y="310" width="60" height="7" rx="3"/></g></g>
+<ellipse cx="420" cy="300" rx="250" ry="10" fill="#1e293b" opacity=".25"/>
+<g stroke="#fff" stroke-width="4" stroke-linecap="round"><path class="spd" d="M130 200h50"/><path class="spd b" d="M110 232h60"/><path class="spd" d="M140 262h40"/></g>
+<circle class="puff" cx="168" cy="270" r="10" fill="#e2e8f0"/><circle class="puff b" cx="168" cy="270" r="10" fill="#e2e8f0"/>
+<g class="bounce">
+ <!-- แร็คหลังคา + บันได -->
+ <g stroke="#475569" stroke-width="5" stroke-linecap="round"><path d="M200 182V136M340 182V136M200 136h290"/></g>
+ <g><rect x="150" y="118" width="350" height="14" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+  <g stroke="#64748b" stroke-width="3">
+   <path d="M180 120v10M215 120v10M250 120v10M285 120v10M320 120v10M355 120v10M390 120v10M425 120v10M460 120v10"/></g></g>
+ <!-- กระบะ -->
+ <path d="M178 186h290v76H178z" fill="#fff" stroke="#1e3a8a" stroke-width="3.5" stroke-linejoin="round"/>
+ <!-- ของในกระบะ -->
+ <rect x="214" y="160" width="46" height="28" rx="5" fill="#f97316" stroke="#9a3412" stroke-width="2.5"/><rect x="222" y="152" width="30" height="10" rx="3" fill="#1e293b"/><circle cx="237" cy="174" r="6" fill="#fde68a" stroke="#9a3412" stroke-width="2"/>
+ <path d="M272 186v-24h28v24" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/><path d="M270 162q16-10 32 0" fill="none" stroke="#0369a1" stroke-width="2.5"/>
+ <circle cx="336" cy="174" r="14" fill="none" stroke="#16a34a" stroke-width="5"/><circle cx="336" cy="174" r="7" fill="none" stroke="#16a34a" stroke-width="4"/>
+ <path d="M366 186v-20h34v20" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2.5"/><path d="M372 166l8-10h12l2 10" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2"/>
+ <path d="M178 186h290" stroke="#1e3a8a" stroke-width="3.5"/>
+ <path d="M178 230h290" stroke="#f97316" stroke-width="7"/><path d="M178 240h290" stroke="#1e3a8a" stroke-width="4"/>
+ <text x="323" y="222" text-anchor="middle" font-family="'Arial Rounded MT Bold','Varela Round',Arial,sans-serif" font-weight="900" font-size="34" fill="#1e3a8a" stroke="#fff" stroke-width="1" paint-order="stroke">Atchanai<tspan fill="#f97316">air</tspan></text>
+ <path d="M192 196v56M454 196v56" stroke="#cbd5e1" stroke-width="2"/>
+ <!-- ห้องคนขับ (หัวตัด) -->
+ <path d="M468 262V122q0-8 8-8h88q12 0 16 12l14 70q2 10 2 20v46z" fill="#fff" stroke="#1e3a8a" stroke-width="3.5" stroke-linejoin="round"/>
+ <path d="M574 128l12 60h-22l-6-60z" fill="#bae6fd" stroke="#1e3a8a" stroke-width="2.5"/>
+ <path d="M484 130h64v58h-64z" fill="#e0f2fe" stroke="#1e3a8a" stroke-width="2.5"/>
+ <!-- ช่างไนขับรถ -->
+ <g>
+  <path d="M492 190q4-24 30-24t30 24z" fill="#1e293b"/><path d="M514 168l8 10 8-10" fill="#334155"/>
+  <circle cx="522" cy="150" r="21" fill="#fcd9b6" stroke="#7c2d12" stroke-width="2"/>
+  <path d="M500 150q-6-12 0-20l2 6q2-12 12-14l-2 6q8-8 18-6l-4 5q10-2 16 6l-6 1q8 6 6 16q-4-8-10-9q-2 6-10 5q-4-5-12-2q-6 0-10 6z" fill="#3f2a1d"/>
+  <g class="blink" style="transform-box:fill-box;transform-origin:center"><path d="M514 146l1.6 3.4 3.4 1.6-3.4 1.6-1.6 3.4-1.6-3.4-3.4-1.6 3.4-1.6z" fill="#1e293b"/><path d="M530 146l1.6 3.4 3.4 1.6-3.4 1.6-1.6 3.4-1.6-3.4-3.4-1.6 3.4-1.6z" fill="#1e293b"/></g>
+  <circle cx="509" cy="159" r="3.6" fill="#fb7185" opacity=".6"/><circle cx="535" cy="159" r="3.6" fill="#fb7185" opacity=".6"/>
+  <path d="M515 160q7 3 14 0" stroke="#3f2a1d" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <path d="M516 164q6 5 12 0" fill="#fff" stroke="#7c2d12" stroke-width="1.6" stroke-linecap="round"/>
+  <g fill="#3f2a1d" opacity=".35"><circle cx="516" cy="168" r=".9"/><circle cx="520" cy="169" r=".9"/><circle cx="524" cy="169" r=".9"/><circle cx="528" cy="168" r=".9"/></g>
+  <path d="M498 124l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fbbf24"/>
+  <circle cx="548" cy="178" r="10" fill="none" stroke="#334155" stroke-width="3.5"/>
+  <g class="hand"><path d="M544 178l8-14" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/><rect x="547" y="152" width="11" height="12" rx="4" fill="#fcd9b6" stroke="#7c2d12" stroke-width="1.5"/><rect x="549" y="144" width="5" height="11" rx="2.5" fill="#fcd9b6" stroke="#7c2d12" stroke-width="1.5"/></g>
+ </g>
+ <path d="M484 196h70v30" fill="none" stroke="#1e3a8a" stroke-width="2.5"/><rect x="540" y="204" width="12" height="4" rx="2" fill="#1e3a8a"/>
+ <path d="M468 228h128" stroke="#f97316" stroke-width="7"/>
+ <rect x="586" y="238" width="16" height="12" rx="3" fill="#fde047" stroke="#a16207" stroke-width="2"/>
+ <path d="M462 262h140v10H462z" fill="#334155"/><path d="M170 262h40v10h-40z" fill="#334155"/>
+ <rect x="474" y="124" width="6" height="18" rx="2" fill="#1e3a8a"/><path d="M596 150h10v14h-8" fill="#475569"/>
+</g>
+<!-- ล้อ -->
+<path d="M210 262a40 40 0 0 1 80 0zM500 262a40 40 0 0 1 80 0z" fill="#1e293b"/>
+<g><circle cx="250" cy="270" r="30" fill="#1e293b"/><circle cx="250" cy="270" r="17" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+ <g class="wheel"><circle cx="250" cy="270" r="17" fill="none"/><path d="M250 255v30M235 270h30M239.4 259.4l21.2 21.2M260.6 259.4l-21.2 21.2" stroke="#64748b" stroke-width="3.5"/><circle cx="250" cy="270" r="5" fill="#475569"/></g></g>
+<g><circle cx="540" cy="270" r="30" fill="#1e293b"/><circle cx="540" cy="270" r="17" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+ <g class="wheel"><circle cx="540" cy="270" r="17" fill="none"/><path d="M540 255v30M525 270h30M529.4 259.4l21.2 21.2M550.6 259.4l-21.2 21.2" stroke="#64748b" stroke-width="3.5"/><circle cx="540" cy="270" r="5" fill="#475569"/></g></g>
+<path d="M208 262a42 42 0 0 1 84 0M498 262a42 42 0 0 1 84 0" fill="none" stroke="#1e3a8a" stroke-width="3.5"/>
+</svg>
