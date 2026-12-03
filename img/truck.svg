@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="110 92 540 244" role="img" aria-label="รถกระบะ Suzuki Carry ของร้านอัชนัยแอร์ ช่างไนกำลังขับไปหาลูกค้า">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="110 40 540 296" role="img" aria-label="รถกระบะ Suzuki Carry ของร้านอัชนัยแอร์ ช่างไนกำลังขับไปหาลูกค้า">
 <style>
-.mv1{animation:mv 40s linear infinite}.mv2{animation:mv 18s linear infinite}.mv3{animation:mv 7s linear infinite}.mv4{animation:mv 1.6s linear infinite}.mvc{animation:mvc 3s linear infinite}
-@keyframes mvc{to{transform:translateX(-500px)}}
+.mv1{animation:mvcl 14s linear infinite}@keyframes mvcl{to{transform:translateX(-800px)}}.mv2{animation:mv 18s linear infinite}.mv3{animation:mv 7s linear infinite}.mv4{animation:mv 1.6s linear infinite}.mvr{animation:mvr .9s linear infinite}.mvr2{animation:mvr2 .6s linear infinite}
+@keyframes mvr{to{transform:translateX(-60px)}}@keyframes mvr2{to{transform:translateX(-40px)}}
 @keyframes mv{to{transform:translateX(-800px)}}
 .wheel{transform-box:fill-box;transform-origin:center;animation:spin .55s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -25,19 +25,12 @@
 <g id="pole"><rect x="-3" y="0" width="6" height="120" fill="#94a3b8"/><rect x="-18" y="8" width="36" height="5" rx="2" fill="#64748b"/></g>
 <g id="hill"><path d="M0 120Q100 30 200 100T400 90T600 110T800 120z" fill="#86efac"/></g>
 </defs>
-<g class="mvc"><g fill="#fff" stroke="#bae6fd" stroke-width="2">
-<path d="M100 318a18 18 0 0 1 10-32a24 24 0 0 1 44-6a20 20 0 0 1 34 8a16 16 0 0 1 4 30z"/>
-<path d="M230 322a16 16 0 0 1 8-28a22 22 0 0 1 40-4a18 18 0 0 1 30 10a14 14 0 0 1 2 22z"/>
-<path d="M350 318a18 18 0 0 1 10-32a24 24 0 0 1 44-6a20 20 0 0 1 34 8a16 16 0 0 1 4 30z"/>
-<path d="M480 322a16 16 0 0 1 8-28a22 22 0 0 1 40-4a18 18 0 0 1 30 10a14 14 0 0 1 2 22z"/>
-<path d="M600 318a18 18 0 0 1 10-32a24 24 0 0 1 44-6a20 20 0 0 1 34 8a16 16 0 0 1 4 30z"/>
-<path d="M730 322a16 16 0 0 1 8-28a22 22 0 0 1 40-4a18 18 0 0 1 30 10a14 14 0 0 1 2 22z"/>
-<path d="M850 318a18 18 0 0 1 10-32a24 24 0 0 1 44-6a20 20 0 0 1 34 8a16 16 0 0 1 4 30z"/>
-<path d="M980 322a16 16 0 0 1 8-28a22 22 0 0 1 40-4a18 18 0 0 1 30 10a14 14 0 0 1 2 22z"/>
-<path d="M1100 318a18 18 0 0 1 10-32a24 24 0 0 1 44-6a20 20 0 0 1 34 8a16 16 0 0 1 4 30z"/>
-<path d="M1230 322a16 16 0 0 1 8-28a22 22 0 0 1 40-4a18 18 0 0 1 30 10a14 14 0 0 1 2 22z"/>
-</g></g>
-<g stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"><path class="spd" d="M130 200h50"/><path class="spd b" d="M110 232h60"/><path class="spd" d="M140 262h40"/></g>
+<g class="mv1" opacity=".95"><use href="#cl" x="130" y="70"/><use href="#cl" x="420" y="58" transform=""/><use href="#cl" x="700" y="80"/><use href="#cl" x="930" y="70"/><use href="#cl" x="1220" y="58"/><use href="#cl" x="1500" y="80"/></g>
+<rect x="0" y="292" width="1000" height="44" fill="#64748b"/><rect x="0" y="292" width="1000" height="5" fill="#94a3b8"/><rect x="0" y="331" width="1000" height="5" fill="#94a3b8"/>
+<g class="mvr" fill="#fff"><rect x="0" y="312" width="34" height="5" rx="2.5"/><rect x="60" y="312" width="34" height="5" rx="2.5"/><rect x="120" y="312" width="34" height="5" rx="2.5"/><rect x="180" y="312" width="34" height="5" rx="2.5"/><rect x="240" y="312" width="34" height="5" rx="2.5"/><rect x="300" y="312" width="34" height="5" rx="2.5"/><rect x="360" y="312" width="34" height="5" rx="2.5"/><rect x="420" y="312" width="34" height="5" rx="2.5"/><rect x="480" y="312" width="34" height="5" rx="2.5"/><rect x="540" y="312" width="34" height="5" rx="2.5"/><rect x="600" y="312" width="34" height="5" rx="2.5"/><rect x="660" y="312" width="34" height="5" rx="2.5"/><rect x="720" y="312" width="34" height="5" rx="2.5"/><rect x="780" y="312" width="34" height="5" rx="2.5"/><rect x="840" y="312" width="34" height="5" rx="2.5"/><rect x="900" y="312" width="34" height="5" rx="2.5"/><rect x="960" y="312" width="34" height="5" rx="2.5"/><rect x="1020" y="312" width="34" height="5" rx="2.5"/><rect x="1080" y="312" width="34" height="5" rx="2.5"/><rect x="1140" y="312" width="34" height="5" rx="2.5"/><rect x="1200" y="312" width="34" height="5" rx="2.5"/><rect x="1260" y="312" width="34" height="5" rx="2.5"/><rect x="1320" y="312" width="34" height="5" rx="2.5"/><rect x="1380" y="312" width="34" height="5" rx="2.5"/><rect x="1440" y="312" width="34" height="5" rx="2.5"/><rect x="1500" y="312" width="34" height="5" rx="2.5"/><rect x="1560" y="312" width="34" height="5" rx="2.5"/><rect x="1620" y="312" width="34" height="5" rx="2.5"/><rect x="1680" y="312" width="34" height="5" rx="2.5"/></g>
+<g class="mvr2" fill="#cbd5e1"><rect x="0" y="297" width="14" height="3"/><rect x="40" y="297" width="14" height="3"/><rect x="80" y="297" width="14" height="3"/><rect x="120" y="297" width="14" height="3"/><rect x="160" y="297" width="14" height="3"/><rect x="200" y="297" width="14" height="3"/><rect x="240" y="297" width="14" height="3"/><rect x="280" y="297" width="14" height="3"/><rect x="320" y="297" width="14" height="3"/><rect x="360" y="297" width="14" height="3"/><rect x="400" y="297" width="14" height="3"/><rect x="440" y="297" width="14" height="3"/><rect x="480" y="297" width="14" height="3"/><rect x="520" y="297" width="14" height="3"/><rect x="560" y="297" width="14" height="3"/><rect x="600" y="297" width="14" height="3"/><rect x="640" y="297" width="14" height="3"/><rect x="680" y="297" width="14" height="3"/><rect x="720" y="297" width="14" height="3"/><rect x="760" y="297" width="14" height="3"/><rect x="800" y="297" width="14" height="3"/><rect x="840" y="297" width="14" height="3"/><rect x="880" y="297" width="14" height="3"/><rect x="920" y="297" width="14" height="3"/><rect x="960" y="297" width="14" height="3"/><rect x="1000" y="297" width="14" height="3"/><rect x="1040" y="297" width="14" height="3"/><rect x="1080" y="297" width="14" height="3"/><rect x="1120" y="297" width="14" height="3"/><rect x="1160" y="297" width="14" height="3"/><rect x="1200" y="297" width="14" height="3"/><rect x="1240" y="297" width="14" height="3"/><rect x="1280" y="297" width="14" height="3"/><rect x="1320" y="297" width="14" height="3"/><rect x="1360" y="297" width="14" height="3"/><rect x="1400" y="297" width="14" height="3"/><rect x="1440" y="297" width="14" height="3"/><rect x="1480" y="297" width="14" height="3"/><rect x="1520" y="297" width="14" height="3"/><rect x="1560" y="297" width="14" height="3"/><rect x="1600" y="297" width="14" height="3"/><rect x="1640" y="297" width="14" height="3"/><rect x="1680" y="297" width="14" height="3"/></g>
+<ellipse cx="400" cy="300" rx="215" ry="6" fill="#1e293b" opacity=".3"/>
+<g stroke="#fff" stroke-width="4" stroke-linecap="round"><path class="spd" d="M130 200h50"/><path class="spd b" d="M110 232h60"/><path class="spd" d="M140 262h40"/></g>
 <circle class="puff" cx="168" cy="270" r="10" fill="#e2e8f0"/><circle class="puff b" cx="168" cy="270" r="10" fill="#e2e8f0"/>
 <g class="bounce">
  <!-- แร็คหลังคา + บันได -->
