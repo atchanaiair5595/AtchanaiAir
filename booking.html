@@ -180,19 +180,16 @@
     <p style="max-width:40rem;margin:.6rem auto 0;padding:0 1rem;text-align:center"><a href="service_family.html" style="display:inline-block;background:#fff7ed;border:1.5px solid #fdba74;color:#9a3412;font-weight:800;font-size:.9rem;border-radius:999px;padding:.5rem 1rem;text-decoration:none">👨‍👩‍👧 จองให้คุณพ่อคุณแม่ที่บ้าน (ลูกหลานจองและโอนแทน) →</a></p>
     <main class="wrap">
         <div class="card">
-            <h2 class="q"><i>1</i> สถานที่และข้อมูลติดต่อ</h2>
+            <h2 class="q"><i>1</i> สถานที่</h2>
             <div class="row">
                 <div class="locbox">
-                    <span class="lbl">สถานที่ (เลือกอย่างใดอย่างหนึ่ง หรือทั้งสองอย่าง)</span>
+                    <span class="lbl">ปักหมุด หรือเลือกตำบล</span>
                     <button type="button" class="pin" id="pin">📍 ปักหมุดตำแหน่งที่อยู่ตอนนี้</button>
                     <p class="pinmsg" id="pinmsg" hidden></p>
-                    <label><span id="loclbl">หรือพิมพ์ที่อยู่คร่าว ๆ</span><input id="f_loc" placeholder="เช่น หอ... ประตู 4 มทส. / หมู่บ้าน..."></label>
                     <label class="zsel">ตำบล<select id="f_zone"><option value="">— เลือกตำบล (ช่วยคำนวณค่าเดินทาง) —</option><option value="p|หมู่บ้านรอบ มทส.">หมู่บ้านรอบ มทส. / ใกล้ร้าน</option><optgroup label="≤20 กม. (ชมพู)"><option value="p|ต.สุรนารี">ต.สุรนารี</option><option value="p|ต.ไชยมงคล">ต.ไชยมงคล</option><option value="p|ต.โคกกรวด">ต.โคกกรวด</option><option value="p|ต.หนองบัวศาลา">ต.หนองบัวศาลา</option><option value="p|ต.โพธิ์กลาง">ต.โพธิ์กลาง</option><option value="p|ต.หมื่นไวย">ต.หมื่นไวย</option><option value="p|ต.ในเมือง">ต.ในเมือง</option><option value="p|ต.ธงชัยเหนือ">ต.ธงชัยเหนือ</option><option value="p|ต.บ้านใหม่">ต.บ้านใหม่</option><option value="p|ต.บ้านเกาะ">ต.บ้านเกาะ</option><option value="p|ต.หัวทะเล">ต.หัวทะเล</option><option value="p|ต.หนองกระทุ่ม">ต.หนองกระทุ่ม</option></optgroup><optgroup label="≤30 กม. (ฟ้า)"><option value="b|ต.จอหอ">ต.จอหอ</option><option value="b|ต.พุดซา">ต.พุดซา</option><option value="b|ต.สีมุม">ต.สีมุม</option><option value="b|ต.มะเริง">ต.มะเริง</option><option value="b|ต.ขามทะเลสอ">ต.ขามทะเลสอ</option></optgroup><optgroup label="30++ กม. (แดง)"><option value="r|ต.ด่านเกวียน">ต.ด่านเกวียน</option><option value="r|ต.พะเนา">ต.พะเนา</option><option value="r|ต.เมืองปัก">ต.เมืองปัก</option><option value="r|ต.บึงอ้อ">ต.บึงอ้อ</option><option value="r|ต.บ้านโพธิ์">ต.บ้านโพธิ์</option><option value="r|ต.ท่าอ่าง">ต.ท่าอ่าง</option><option value="r|ต.โคกสูง">ต.โคกสูง</option><option value="r|ต.หนองไข่น้ำ">ต.หนองไข่น้ำ</option><option value="r|ต.สะแกราช">ต.สะแกราช</option></optgroup><option value="?|ไม่แน่ใจ">ไม่แน่ใจ / ไม่อยู่ในรายการ</option></select></label>
                     <div class="zbox" id="zbox" role="status" hidden></div>
                     <p class="pinmsg zlink"><a href="service_area.html">ดูพื้นที่บริการและค่าเดินทางทั้งหมด</a></p>
                 </div>
-                <label>ชื่อ<input id="f_name" autocomplete="name" placeholder="เช่น คุณแอน"></label>
-                <label>เบอร์โทร<input id="f_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="ไม่บังคับ"></label>
             </div>
         </div>
 
@@ -203,7 +200,16 @@
         </div>
 
         <div class="card">
-            <h2 class="q"><i>3</i> ช่วงเวลา</h2>
+            <h2 class="q"><i>3</i> ข้อมูลติดต่อ</h2>
+            <div class="row">
+                <label>ชื่อ<input id="f_name" autocomplete="name" placeholder="เช่น คุณแอน"></label>
+                <label>เบอร์โทร<input id="f_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="ไม่บังคับ"></label>
+                <label><span id="loclbl">บ้านเลขที่ / จุดสังเกต</span><input id="f_loc" placeholder="เช่น หอ... ประตู 4 มทส. / หมู่บ้าน..."></label>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 class="q"><i>4</i> ช่วงเวลา</h2>
             <div class="grid" id="slots" role="group" aria-label="เลือกช่วงเวลา">
                 <button type="button" class="chip opt" aria-pressed="false" data-v="ช่วงเช้า (8:00–12:00)">🌤️ ช่วงเช้า<small>8:00–12:00</small></button>
                 <button type="button" class="chip opt" aria-pressed="false" data-v="ช่วงบ่าย (13:00–17:00)">☀️ ช่วงบ่าย<small>13:00–17:00</small></button>
@@ -212,7 +218,7 @@
         </div>
 
         <div class="card">
-            <h2 class="q"><i>4</i> ต้องการบริการ</h2>
+            <h2 class="q"><i>5</i> ต้องการบริการ</h2>
             <div class="grid" id="svc" role="group" aria-label="เลือกบริการ">
                 <button type="button" class="chip opt" aria-pressed="false" data-k="wall" data-v="ล้างแอร์ผนัง">🧼 ล้างแอร์ผนัง<small>เริ่ม 500 บาท</small></button>
                 <button type="button" class="chip opt" aria-pressed="false" data-k="ceiling" data-v="ล้างแอร์แขวนใต้ฝ้า">🧼 ล้างแอร์แขวนใต้ฝ้า<small>800 บาท</small></button>
@@ -295,7 +301,7 @@
                     <p class="note">• ติดตั้งระยะปกติ (ออกหลังชนหลัง) เพิ่ม 1,000 บาท<br>• ระยะยาวกว่านั้น คิดตามจริง 2 เส้นแรก 1,000 บาท เส้นต่อไปเส้นละ 300 บาท</p>
                 </div>
                 <label class="ck" id="mv_farwrap"><input type="checkbox" id="mv_far"> จุดใหม่ต้องเดินท่อไกลกว่าจุดเดิม</label>
-                <p class="note">📍 ที่อยู่หรือหมุดในขั้นที่ 1 ให้ใส่จุดที่ช่างต้องไปถึงก่อน (จุดที่ถอดแอร์)</p>
+                <p class="note">📍 หมุดในขั้นที่ 1 ให้ใส่จุดที่ช่างต้องไปถึงก่อน (จุดที่ถอดแอร์)</p>
                 <div class="rpf"><p class="rperr" style="color:#64748b;font-weight:600">ไม่ทราบข้อไหน ข้ามได้เลย</p><button type="button" class="rpok">👍 OK บันทึก</button></div>
             </dialog>
             <dialog class="rp" id="hm" aria-labelledby="hm_h">
@@ -322,13 +328,13 @@
         </div>
 
         <div class="card" id="notecard">
-            <h2 class="q"><i>5</i> รายละเอียดเพิ่มเติม</h2>
+            <h2 class="q"><i>6</i> รายละเอียดเพิ่มเติม</h2>
             <div class="row">
                 <label>บอกเพิ่มได้ ไม่บังคับ<textarea id="f_note" placeholder="ไม่บังคับ เช่น อาการแอร์ ชั้นที่ ที่จอดรถ"></textarea></label>
             </div>
         </div>
 
-        <p class="q" style="margin-top:1rem"><i>6</i> ตรวจข้อความก่อนส่ง</p>
+        <p class="q" style="margin-top:1rem"><i>7</i> ตรวจข้อความก่อนส่ง</p>
         <div class="sum" id="sum"></div>
         <a class="send" id="send" href="https://lin.ee/Vvo5Bdw" target="_blank" rel="noopener" aria-disabled="true">💬 ส่งขอคิวทาง LINE</a>
         <p class="err" id="err" hidden></p>
@@ -486,7 +492,7 @@
             zoneBody();
             var mode = state.zone && state.pin ? 'pin' : state.zone && state.pre ? 'area' : '';
             $('zbox').parentNode.classList.toggle('pre', !!mode);
-            $('loclbl').textContent = mode === 'pin' ? 'บ้านเลขที่ / จุดสังเกต (ไม่บังคับ)' : mode ? 'บ้านเลขที่ / จุดสังเกต' : 'หรือพิมพ์ที่อยู่คร่าว ๆ';
+            $('loclbl').textContent = mode === 'pin' ? 'บ้านเลขที่ / จุดสังเกต (ไม่บังคับ)' : 'บ้านเลขที่ / จุดสังเกต';
             if (!mode) return;
             $('zbox').insertAdjacentHTML('afterbegin', '<div class="zhead"><b>✅ ' + (mode === 'pin' ? 'ปักหมุดแล้ว</b><a href="' + state.pin + '" target="_blank" rel="noopener">ดูแผนที่</a>' : state.pre + '</b>') +
                 '<button type="button" id="rezone">เปลี่ยน</button></div>');
