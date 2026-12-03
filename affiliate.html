@@ -81,6 +81,10 @@
         .card__price small { display: block; font-weight: 600; color: #64748b; font-size: .72rem; }
         .card__btn { display: block; text-align: center; text-decoration: none; background: #f97316; color: #fff; font-weight: 800; font-size: .85rem; padding: .6rem .4rem; border-radius: .75rem; margin-top: .3rem; border: 0; font-family: inherit; cursor: pointer; }
         .card__btn.dark { background: #0f172a; }
+        .value { background: #fff7ed; border: 1px solid #fed7aa; border-radius: .7rem; padding: .5rem .6rem; font-size: .74rem; color: #7c2d12; }
+        .value b { display: block; font-size: .78rem; color: #c2410c; margin-bottom: .15rem; }
+        .value ul { list-style: none; padding: 0; display: grid; gap: .1rem; }
+        .value small { display: block; margin-top: .25rem; color: #9a3412; font-size: .68rem; }
         details.more { font-size: .78rem; color: #334155; border-top: 1px dashed #e2e8f0; padding-top: .4rem; }
         details.more summary { cursor: pointer; font-weight: 800; color: #1e3a8a; }
         details.more h3 { font-size: .78rem; margin: .45rem 0 .15rem; color: #0f172a; }
@@ -229,6 +233,13 @@
                 b.append(p);
             }
             if (it.from === 'shop') {
+                if (it.cat === 'aircon') {
+                    var v = el('div', 'value'); v.append(el('b', '', '✨ ซื้อพร้อมติดตั้งกับร้าน คุ้มกว่าแยกซื้อ'));
+                    var vu = el('ul');
+                    ['🔧 ท่อทองแดงตามระยะมาตรฐาน (แยกซื้อ ท่อเพิ่มเมตรละ 400)', '📏 แถมรางครอบท่อ ตามระยะมาตรฐาน', '♻️ ถอดรื้อแอร์ตัวเก่าให้ฟรี (ปกติ 600–800)', '🛡️ ท่อรั่วซ่อมฟรี 1 ปี · ประกันงานติดตั้ง 3 เดือน'].concat(it.freeClean ? ['🎁 ล้างแอร์ฟรี 1 ครั้ง'] : []).forEach(function (x) { vu.append(el('li', '', x)); });
+                    v.append(vu); v.append(el('small', '', '*งานนอกมาตรฐาน เช่น ลากท่อยาวพิเศษ หรือย้ายจุดตามต้องการ มีค่าใช้จ่ายเพิ่ม แจ้งก่อนเริ่มงาน'));
+                    b.append(v);
+                }
                 b.append(el('p', 'card__why', it.pay === 'after' ? '💳 ชำระหลังติดตั้งเสร็จ (เงินสด / โอน / บัตรเครดิต)' : '💳 สั่งสินค้า มัดจำ 50% ส่วนที่เหลือชำระหลังติดตั้ง'));
                 var more = el('details', 'more'); more.append(el('summary', '', 'ดูรายละเอียดและประกัน'));
                 if (it.specs && it.specs.length) more.append(list('จุดเด่น', it.specs));
