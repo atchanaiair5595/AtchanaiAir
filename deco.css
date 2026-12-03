@@ -31,11 +31,11 @@
 @media (max-width:640px){.dc-ac{top:8px;left:2%;width:58px}.dc-sun{width:52px}.dc-snow:nth-of-type(n+6){display:none}}
 @media (prefers-reduced-motion:reduce){.dc-layer *,.dc-birds,.dc-birds *,.dc-teru{animation:none!important}.dc-snow,.dc-birds{display:none}}
 @media print{.dc-layer,.dc-birds,.dc-fdeco{display:none}}
-.dc-mini-wrap{display:inline-flex;vertical-align:middle;margin-left:.35rem}
-.dc-mini{width:1.6em;height:1.6em}
-.dc-big-wrap{float:right;margin:-4px -2px 6px 10px;shape-outside:circle(50%)}
-.dc-big-wrap.l{float:left;margin:-4px 10px 6px -2px}
-.dc-big{width:clamp(48px,12vw,66px);height:clamp(48px,12vw,66px);display:block}
+.dc-mini-wrap{position:absolute;right:0;top:-1.15em;pointer-events:none;z-index:1;line-height:0}
+.dc-mini{width:30px;height:30px}
+.dc-big-wrap{position:absolute;right:2px;bottom:-16px;pointer-events:none;z-index:2;line-height:0}
+.dc-big-wrap.l{right:auto;left:2px}
+.dc-big{width:46px;height:46px;display:block}
 .a0{animation:dcBob 3s ease-in-out infinite}.a1{animation:dcTilt 3.4s ease-in-out infinite;transform-origin:50% 90%}.a2{animation:dcPop 2.6s ease-in-out infinite}
 .a3{animation:dcFlip 5s ease-in-out infinite}.a4{animation:dcShake 4s ease-in-out infinite;transform-origin:50% 80%}
 @keyframes dcFlip{0%,40%{transform:scaleX(1)}50%,90%{transform:scaleX(-1)}100%{transform:scaleX(1)}}
