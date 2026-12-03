@@ -78,7 +78,7 @@
     var storm = /thunder/.test(sym), wet = rain >= 0.5 || /rain|sleet|shower/.test(sym);
     var swing = (w.tmax24 != null && w.tmin24 != null) ? w.tmax24 - w.tmin24 : 0;
     if (storm || (wet && (w.tmax12 || t) >= 32)) return 'variable';
-    if (!wet && swing >= 8 && w.tmax24 >= 28) return 'swing';
+    if (!wet && swing >= 7 && w.tmax24 >= 28) return 'swing';
     if (t >= 35 || (w.tmax12 || 0) >= 36) return 'hot';
     if (wet || rh >= 85) return 'rainy';
     if (t <= 22) return 'cool';
