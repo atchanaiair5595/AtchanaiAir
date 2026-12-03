@@ -175,7 +175,6 @@
     </div>
     <p style="max-width:40rem;margin:.6rem auto 0;padding:0 1rem;text-align:center"><a href="service_family.html" style="display:inline-block;background:#fff7ed;border:1.5px solid #fdba74;color:#9a3412;font-weight:800;font-size:.9rem;border-radius:999px;padding:.5rem 1rem;text-decoration:none">👨‍👩‍👧 จองให้คุณพ่อคุณแม่ที่บ้าน (ลูกหลานจองและโอนแทน) →</a></p>
     <main class="wrap">
-        <div class="zbox" id="locnote" role="status" hidden style="margin-bottom:1rem;font-size:.95rem"></div>
         <div class="card">
             <h2 class="q"><i>1</i> สถานที่และข้อมูลติดต่อ</h2>
             <div class="row">
@@ -559,19 +558,13 @@
                     state.zkm = km(L.lat, L.lon); state.zone = state.zkm <= 20 ? 'p' : state.zkm <= 30 ? 'b' : 'r'; state.zname = '';
                     $('pin').textContent = '✅ ปักหมุดแล้ว (กดอีกครั้งเพื่อปักใหม่)'; $('pin').classList.add('ok');
                     $('pinmsg').hidden = false;
-                    $('pinmsg').innerHTML = 'ใช้ตำแหน่งที่เช็กโซนไว้แล้ว <a href="' + state.pin + '" target="_blank" rel="noopener">ดูบนแผนที่</a> · ถ้าไม่ใช่หน้างาน กดปักใหม่หรือพิมพ์ที่อยู่แทนได้';
+                    $('pin').textContent = '✅ ปักหมุดตำแหน่งที่เช็กไว้ให้แล้ว ไม่ต้องกดซ้ำ';
+                    $('pinmsg').innerHTML = '<a href="' + state.pin + '" target="_blank" rel="noopener">ดูบนแผนที่</a> · ถ้าไม่ใช่หน้างาน กดปุ่มเพื่อปักใหม่ หรือพิมพ์ที่อยู่แทนได้';
                 } else if (L.tambon || L.place) {
                     if (L.place) $('f_loc').value = String(L.place).slice(0, 80);
                     var want = L.place ? 'p|หมู่บ้านรอบ มทส.' : L.zone + '|' + L.tambon;
                     var op = [].filter.call($('f_zone').options, function (o) { return o.value === want; })[0];
-                    if (op) { $('f_zone').value = want; state.zone = want.split('|')[0]; state.zname = want.split('|')[1]; state.zkm = null; }
-                }
-                if (state.zone) {
-                    var ln = $('locnote'), zt = { p: 'โซนชมพู ไม่มีค่าเดินทาง', b: 'โซนฟ้า', r: 'โซนแดง' }[state.zone] || '';
-                    ln.className = 'zbox ' + state.zone; ln.hidden = false;
-                    ln.innerHTML = '<b>✅ ' + (state.pin ? 'ปักหมุดตำแหน่งที่เช็กไว้ให้แล้ว' : 'ใส่พื้นที่ที่เลือกไว้ให้แล้ว') + '</b>' +
-                        '<span>' + (state.pin ? 'ห่างร้านประมาณ ' + state.zkm + ' กม.' : (L.place || L.tambon || '').replace(/[<>&"]/g, '')) + ' · ' + zt + '</span>' +
-                        '<span>ไม่ต้องปักหมุดหรือเลือกตำบลซ้ำ เลือกวัน บริการ แล้วใส่ชื่อได้เลย · <a href="#pin">ดูหรือแก้สถานที่</a></span>';
+                    if (op) { $('f_zone').value = want; state.zone = want.split('|')[0]; state.zname = want.split('|')[1]; state.zkm = null;  $('pinmsg').hidden = false; $('pinmsg').textContent = '✅ ใส่พื้นที่ที่เลือกไว้ให้แล้ว ไม่ต้องเลือกซ้ำ'; }
                 }
             }
         } catch (e) {}
