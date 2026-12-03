@@ -237,8 +237,8 @@
             b: ['<span class="zc b">≤30</span>ล้าง 3 ชุดขึ้นไป ฟรีค่าเดินทาง', 'ระยะ 21–30 กม. ล้าง 3 ชุดขึ้นไป ราคาปกติ (ผนัง 500 แขวน 800 สี่ทิศทาง/ตู้ตั้ง 1,500 บาท) ฟรีค่าเดินทาง น้อยกว่า 3 ชุด ค่าเดินทาง 200 บาท หรือรอคิวพ่วงได้ ไม่มีค่าเดินทาง (ราคาปกติ ไม่ร่วมโปรโมชั่นส่วนลด)'],
             r: ['<span class="zc r">30++</span>ค่าเดินทาง 500 บาท', 'ระยะเกิน 30 กม. ล้างแอร์ราคาปกติ (ผนัง 500 แขวน 800 สี่ทิศทาง/ตู้ตั้ง 1,500 บาท) ไม่ร่วมโปรโมชั่นส่วนลด และมีค่าเดินทาง 500 บาท ทุกกรณี']
         };
-        // จำพื้นที่ที่เช็กไว้ในเครื่องลูกค้า (ไม่ใส่ในลิงก์) หน้าจองคิวหยิบไปใช้ต่อ ไม่ต้องเช็กซ้ำ
-        function keep(o) { try { localStorage.setItem('aa_loc', JSON.stringify(o)); } catch (e) {} }
+        // จำพื้นที่ที่เช็กไว้เฉพาะระหว่างเปิดเว็บรอบนี้ (ไม่ใส่ในลิงก์) หน้าจองคิวหยิบไปใช้ต่อ ไม่ต้องเช็กซ้ำ
+        function keep(o) { try { o.t = Date.now(); sessionStorage.setItem('aa_loc', JSON.stringify(o)); } catch (e) {} }
         function show(el, c, title, extra, nolink) {
             el.className = 'res ' + c; el.hidden = false;
             el.innerHTML = '<h3>' + title + '</h3><p><b>' + INFO[c][0] + '</b></p><p>' + INFO[c][1] + '</p>' + (extra || '') +
@@ -284,7 +284,9 @@
         });
         // เคยเช็กไว้แล้ว แสดงผลเดิมเลย ไม่ต้องกดซ้ำ
         try {
-            var L = JSON.parse(localStorage.getItem('aa_loc') || 'null');
+            localStorage.removeItem('aa_loc');
+            var L = JSON.parse(sessionStorage.getItem('aa_loc') || 'null');
+            if (L && !(Date.now() - L.t < 72e5)) L = null; // เกิน 2 ชม. ให้เช็กใหม่
             if (L && typeof L.lat === 'number') { geoBtn.textContent = '📍 เช็กใหม่จากตำแหน่งตอนนี้'; geo(L.lat, L.lon, false); }
             else if (L && L.tambon) {
                 [].some.call(document.querySelectorAll('.zb'), function (b) {
