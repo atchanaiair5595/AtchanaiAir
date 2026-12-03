@@ -81,11 +81,15 @@
 <g stroke="#fff" stroke-width="4" stroke-linecap="round"><path class="spd" d="M130 200h50"/><path class="spd b" d="M110 232h60"/><path class="spd" d="M140 262h40"/></g>
 <circle class="puff" cx="168" cy="270" r="10" fill="#e2e8f0"/><circle class="puff b" cx="168" cy="270" r="10" fill="#e2e8f0"/>
 <g class="bounce">
- <!-- แร็คหลังคา + บันได -->
- <g stroke="#475569" stroke-width="5" stroke-linecap="round"><path d="M200 182V136M340 182V136M200 136h290"/></g>
- <g><rect x="150" y="118" width="350" height="14" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
-  <g stroke="#64748b" stroke-width="3">
-   <path d="M180 120v10M215 120v10M250 120v10M285 120v10M320 120v10M355 120v10M390 120v10M425 120v10M460 120v10"/></g></g>
+ <!-- บันไดพาดเฉียงจากท้ายกระบะขึ้นไปบนหัวรถ -->
+ <g stroke="#475569" stroke-width="5" stroke-linecap="round"><path d="M452 186V112M452 112h30"/></g>
+ <g transform="translate(192 172) rotate(-14)">
+  <rect x="-14" y="-8" width="440" height="16" rx="5" fill="#cbd5e1" stroke="#64748b" stroke-width="2.2"/>
+  <path d="M-8 -3h428M-8 3h428" stroke="#f1f5f9" stroke-width="2"/>
+  <g stroke="#64748b" stroke-width="3.2"><path d="M14 -7v14M52 -7v14M90 -7v14M128 -7v14M166 -7v14M204 -7v14M242 -7v14M280 -7v14M318 -7v14M356 -7v14M394 -7v14"/></g>
+  <rect x="-18" y="-9" width="10" height="18" rx="3" fill="#f97316"/><rect x="420" y="-9" width="10" height="18" rx="3" fill="#f97316"/>
+ </g>
+ <path d="M300 150l8 36M306 148l-10 4" stroke="#f97316" stroke-width="3" stroke-linecap="round" fill="none"/>
  <!-- กระบะ -->
  <path d="M178 186h290v76H178z" fill="#fff" stroke="#1e3a8a" stroke-width="3.5" stroke-linejoin="round"/>
  <!-- ของในกระบะ -->
