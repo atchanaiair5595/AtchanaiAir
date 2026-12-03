@@ -542,6 +542,24 @@
             $('after').hidden = false;
             if (window.gtag) gtag('event', 'booking_line', { service: state.svc, units: state.units });
         });
+        // รับจุดที่ลูกค้าเช็กไว้จากหน้าพื้นที่บริการ (ภายใน 2 ชม.) จะได้ไม่ต้องปักหมุดหรือเลือกตำบลซ้ำ
+        try {
+            var L = JSON.parse(sessionStorage.getItem('aa_loc') || 'null');
+            if (L && Date.now() - L.t < 72e5) {
+                if (typeof L.lat === 'number' && typeof L.lon === 'number') {
+                    state.pin = 'https://maps.google.com/?q=' + L.lat.toFixed(6) + ',' + L.lon.toFixed(6);
+                    state.zkm = km(L.lat, L.lon); state.zone = state.zkm <= 20 ? 'p' : state.zkm <= 30 ? 'b' : 'r'; state.zname = '';
+                    $('pin').textContent = '✅ ปักหมุดแล้ว (กดอีกครั้งเพื่อปักใหม่)'; $('pin').classList.add('ok');
+                    $('pinmsg').hidden = false;
+                    $('pinmsg').innerHTML = 'ใช้ตำแหน่งที่เช็กโซนไว้แล้ว <a href="' + state.pin + '" target="_blank" rel="noopener">ดูบนแผนที่</a> · ถ้าไม่ใช่หน้างาน กดปักใหม่หรือพิมพ์ที่อยู่แทนได้';
+                } else if (L.tambon || L.place) {
+                    if (L.place) $('f_loc').value = String(L.place).slice(0, 80);
+                    var want = L.place ? 'p|หมู่บ้านรอบ มทส.' : L.zone + '|' + L.tambon;
+                    var op = [].filter.call($('f_zone').options, function (o) { return o.value === want; })[0];
+                    if (op) { $('f_zone').value = want; state.zone = want.split('|')[0]; state.zname = want.split('|')[1]; state.zkm = null; }
+                }
+            }
+        } catch (e) {}
         $('copy').onclick = function () { copy(); this.textContent = '✅ คัดลอกแล้ว'; };
         // เลือกบริการ/จำนวนไว้ให้ล่วงหน้าจากลิงก์ เช่น booking.html?svc=wall&units=3
         try {
