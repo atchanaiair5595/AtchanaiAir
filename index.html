@@ -121,7 +121,7 @@
                 <a href="service_install.html" class="text-slate-600 hover:text-blue-600 transition">ติดตั้ง/ย้ายแอร์</a>
                 <a href="service_install.html#tradein" class="text-orange-500 hover:text-blue-600 transition">รับซื้อแอร์เก่า</a>
                 <a href="service_handyman.html" class="text-slate-600 hover:text-blue-600 transition">สารพัดช่าง</a>
-                <a href="#quoter" class="text-slate-600 hover:text-blue-600 transition">ใบเสนอราคา</a>
+                <a href="quote.html" class="text-slate-600 hover:text-blue-600 transition">ใบเสนอราคา</a>
             </div>
             <div class="lang-wrap"><a class="lang-btn" href="service_en.html" hreflang="en" lang="en" aria-label="English">🇬🇧 <span>EN</span></a><a href="booking.html" class="text-xs font-extrabold bg-orange-500 hover:bg-orange-600 text-white px-3 py-2 rounded-xl flex items-center gap-1.5 shadow transition">
                 <i class="fas fa-calendar-check text-sm" aria-hidden="true"></i> จองคิวด่วน
@@ -151,7 +151,7 @@
             <a href="service_dorm.html">🏢 ล้างแอร์หอพัก รีสอร์ท</a>
             <a href="service_corporate.html">🏛️ ดูแลแอร์รายปี องค์กร</a>
             <a href="service_handyman.html">🏠 สารพัดช่างรอบ มทส.</a>
-            <a href="index.html#quoter">📋 คำนวณใบเสนอราคา</a>
+            <a href="quote.html">📋 สร้างใบเสนอราคา</a>
             <a href="btu.html">🧮 คำนวณ BTU แอร์</a>
             <a href="aircost.html">⚡ คำนวณค่าไฟแอร์</a>
             <a href="faq.html">❓ คำถามที่พบบ่อย</a>
@@ -191,7 +191,7 @@
             <!-- ทางลัด 4 ปุ่ม -->
             <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 mt-6">
                 <a href="booking.html" class="bg-orange-500 text-white rounded-2xl p-3 text-center shadow-sm hover:bg-orange-600 transition"><span class="block text-2xl">📅</span><span class="block font-black text-sm">จองคิวช่าง</span><span class="block text-xs opacity-90">เลือกวันที่สะดวก</span></a>
-                <a href="#quoter" class="bg-white border border-slate-200 rounded-2xl p-3 text-center shadow-sm hover:border-blue-300 transition"><span class="block text-2xl">📋</span><span class="block font-black text-sm text-slate-900">ใบเสนอราคา</span><span class="block text-xs text-slate-500">คำนวณราคาเองได้</span></a>
+                <a href="quote.html" class="bg-white border border-slate-200 rounded-2xl p-3 text-center shadow-sm hover:border-blue-300 transition"><span class="block text-2xl">📋</span><span class="block font-black text-sm text-slate-900">ใบเสนอราคา</span><span class="block text-xs text-slate-500">คำนวณราคาเองได้</span></a>
                 <a href="btu.html" class="bg-white border border-slate-200 rounded-2xl p-3 text-center shadow-sm hover:border-blue-300 transition"><span class="block text-2xl">❄️</span><span class="block font-black text-sm text-slate-900">คำนวณ BTU</span><span class="block text-xs text-slate-500">แอร์ขนาดไหนดี</span></a>
                 <a href="aircost.html" class="bg-white border border-slate-200 rounded-2xl p-3 text-center shadow-sm hover:border-blue-300 transition"><span class="block text-2xl">⚡</span><span class="block font-black text-sm text-slate-900">ค่าไฟแอร์</span><span class="block text-xs text-slate-500">เดือนละกี่บาท</span></a>
             </div>
@@ -302,107 +302,23 @@
         </div>
     </section>
 
-    <!-- ===== ระบบใบเสนอราคา (เริ่ม) : หน้าตาทั้งหมดอยู่ใน quote.css / ราคาอยู่ใน quote.js ===== -->
-    <section id="quoter" class="q-wrap">
-        <div class="q-form no-print">
-            <h2 class="q-form__title">📋 ระบบออกใบเสนอราคาอัตโนมัติ</h2>
-            <p class="q-form__hint">เลือกจำนวนเครื่อง ระบบจะคิดราคามาตรฐานของร้านให้ทันที แล้วบันทึกเป็น PDF หรือส่งอีเมลได้เลย</p>
-
-            <div class="q-fields">
-                <label class="q-field">ชื่อลูกค้า / ชื่อหน่วยงาน
-                    <input type="text" id="clientName" maxlength="80" placeholder="ระบุชื่อผู้รับบริการ" autocomplete="organization">
-                </label>
-                <label class="q-field">เบอร์โทรศัพท์ติดต่อ
-                    <input type="tel" id="clientPhone" maxlength="20" placeholder="ระบุเบอร์โทร" autocomplete="tel">
-                </label>
-            </div>
-
-            <!-- รายการและราคาถูกสร้างจากตาราง PRICE_LIST ใน quote.js (แก้ราคาที่เดียว) -->
-            <div id="qItems" class="q-items"></div>
-
-            <div class="q-group q-custom">
-                <p class="q-group__title">➕ เพิ่มรายการอื่นด้วยตนเอง</p>
-                <div class="q-custom__row">
-                    <input type="text" id="customName" maxlength="80" placeholder="ชื่อรายการ เช่น ซ่อมแอร์รั่ว" aria-label="ชื่อรายการ">
-                    <input type="number" id="customPrice" min="0" step="1" inputmode="decimal" placeholder="ราคา/หน่วย" aria-label="ราคาต่อหน่วย">
-                    <input type="number" id="customQty" min="1" max="99" step="1" value="1" inputmode="numeric" aria-label="จำนวน">
-                    <button type="button" id="qBtnAdd" class="q-btn q-btn--add">เพิ่มเข้าใบเสนอราคา</button>
-                </div>
-                <p id="customMsg" class="q-custom__msg" role="status"></p>
-                <ul id="customList" class="q-custom__list"></ul>
-            </div>
-
-            <div class="q-vat">
-                <label><input type="radio" name="vatToggle" value="no" checked> ไม่คิดภาษีมูลค่าเพิ่ม</label>
-                <label><input type="radio" name="vatToggle" value="yes"> คิด VAT 7% (ออกใบกำกับภาษี)</label>
-            </div>
-
-            <div class="q-actions">
-                <button type="button" id="qBtnPdf" class="q-btn q-btn--primary" disabled>🖨️ พิมพ์ / บันทึกเป็น PDF</button>
-                <button type="button" id="qBtnMail" class="q-btn q-btn--ghost" disabled>✉️ ส่งรายการทางอีเมล</button>
-            </div>
-            <p class="q-form__note">บนมือถือ: กดปุ่มพิมพ์ แล้วเลือกเครื่องพิมพ์เป็น “บันทึกเป็น PDF”</p>
-        </div>
-
-        <div class="q-card" id="qCard">
-            <div class="q-head">
-                <img loading="lazy" decoding="async" class="q-head__logo" src="/img/logo-wide.webp" alt="โลโก้ อัชนัยแอร์ โคราช โทร 091-669-5595, 065-789-3239" width="114" height="64">
-                <div class="q-head__info">
-                    <div class="q-head__row">
-                        <h2 class="q-head__name">อัชนัยแอร์ (สำนักงานใหญ่)</h2>
-                        <span class="q-head__badge">ใบเสนอราคา / ใบแจ้งราคากลาง</span>
-                    </div>
-                    <p>357 หมู่ 7 ตำบลสุรนารี อำเภอเมือง จังหวัดนครราชสีมา 30000</p>
-                    <p><strong>โทรศัพท์: 091-669-5595, 065-789-3239</strong></p>
-                    <p class="q-muted">เว็บไซต์: www.atchanaiair-korat.com</p>
-                    <p class="q-head__slogan">รวดเร็ว ซื่อสัตย์ คุ้มค่า ได้มาตรฐาน | เรื่องแอร์เรียก...อัชนัยแอร์</p>
-                </div>
-            </div>
-
-            <div class="q-meta">
-                <div class="q-meta__client">
-                    <p><strong>เรียนลูกค้า / หน่วยงาน:</strong> <span id="previewClientName">-</span></p>
-                    <p><strong>เบอร์โทรติดต่อลูกค้า:</strong> <span id="previewClientPhone">-</span></p>
-                </div>
-                <div class="q-meta__doc">
-                    <p><strong>เลขที่เอกสาร:</strong> <span id="docNumber">-</span></p>
-                    <p><strong>วันที่ออกเอกสาร:</strong> <span id="docDate">-</span></p>
-                    <p><strong>เงื่อนไขการชำระเงิน:</strong> เงินสด / โอน / บัตรเครดิต (สแกน QR) ชำระทันทีหลังงานเสร็จ</p>
-                </div>
-            </div>
-
-            <table class="q-table">
-                <thead>
-                    <tr>
-                        <th class="q-col-name">รายละเอียดรายการบริการงานแอร์</th>
-                        <th class="q-col-num">ราคา/หน่วย</th>
-                        <th class="q-col-qty">จำนวน</th>
-                        <th class="q-col-num">รวมเงิน (บาท)</th>
-                    </tr>
-                </thead>
-                <tbody id="invoiceItemsTable"></tbody>
-            </table>
-
-            <div class="q-sum">
-                <div class="q-sum__row"><span>รวมเป็นเงิน (Subtotal):</span><span id="valSubtotal">0.00</span></div>
-                <div class="q-sum__row"><span>ภาษีมูลค่าเพิ่ม (VAT 7%):</span><span id="valVat">0.00</span></div>
-                <div class="q-sum__row q-sum__row--total"><span>จำนวนเงินทั้งสิ้น:</span><span id="valTotal">0.00</span></div>
-            </div>
-
-            <p class="q-disclaimer">ใบเสนอราคาเบื้องต้นจากระบบอัตโนมัติหน้าเว็บไซต์ ราคาจริงอาจเปลี่ยนแปลงตามสภาพหน้างาน</p>
-            <p class="q-disclaimer q-disclaimer--line">หากต้องการเรทราคาพิเศษ หรือต้องการยืนยันราคาจากทางร้าน สามารถทัก LINE ทางร้านได้เลยค่ะ (LINE: @195QAIMC)</p>
-
-            <div class="q-foot">
-                <img decoding="async" class="q-foot__img" src="/img/x/RG62KxHr-thao-wessuwan.webp" alt="ผ้ายันต์ท้าวเวสสุวรรณ ร้านอัชนัยแอร์" width="64" height="96" loading="lazy">
-                <div>
-                    <p class="q-foot__thanks">" ทางร้านหวังเป็นอย่างยิ่งว่าจะได้รับใช้ท่านในโอกาสนี้ 🙏 "</p>
-                    <p><strong>รวดเร็ว ซื่อสัตย์ คุ้มค่า ได้มาตรฐาน | เรื่องแอร์...เรียกอัชนัยแอร์</strong></p>
-                    <p>โทร: 091-669-5595, 065-789-3239 | LINE official: @195QAIMC</p>
-                </div>
-            </div>
+    <!-- ===== ใบเสนอราคา (ย้ายไปหน้า quote.html) ===== -->
+    <section class="no-print max-w-4xl mx-auto px-4 py-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <a href="quote.html" class="block text-white rounded-3xl p-5 shadow-lg transition hover:opacity-95" style="background:linear-gradient(135deg,#f97316,#ea580c)">
+                <span class="block text-3xl">📋</span>
+                <span class="block text-xl font-black mt-1">สร้างใบเสนอราคาด้วยตัวเอง</span>
+                <span class="block text-sm opacity-95 mt-1">คิดราคาตามมาตรฐานร้านทันที บันทึก PDF หรือส่งอีเมลได้</span>
+                <span class="inline-block mt-3 bg-white text-orange-600 font-extrabold text-sm px-4 py-2 rounded-xl">เริ่มสร้างใบเสนอราคา →</span>
+            </a>
+            <a href="project-quote.html" class="block text-white rounded-3xl p-5 shadow-lg transition hover:opacity-95" style="background:linear-gradient(135deg,#1e3a8a,#0f172a)">
+                <span class="block text-3xl">📐</span>
+                <span class="block text-xl font-black mt-1">ขอใบเสนอราคางานเหมา / โครงการ</span>
+                <span class="block text-sm opacity-95 mt-1">ส่งรูปหน้างานและสเปก ร้านเสนอราคาให้ ออกใบกำกับภาษีได้</span>
+                <span class="inline-block mt-3 bg-white text-blue-900 font-extrabold text-sm px-4 py-2 rounded-xl">ส่งรายละเอียด →</span>
+            </a>
         </div>
     </section>
-    <!-- ===== ระบบใบเสนอราคา (จบ) ===== -->
 
     <!-- ===== 4) วิดีโอ + แผนที่ (2 คอลัมน์) ===== -->
     <section class="no-print max-w-4xl mx-auto px-4 py-6">
@@ -476,7 +392,6 @@
     </footer>
 
     <script src="script.js"></script>
-    <script src="quote.js"></script>
     <script src="weather.js?v=6" defer></script>
 <script src="/deco.js?v=9" defer></script>
 </body>
