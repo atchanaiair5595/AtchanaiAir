@@ -100,6 +100,10 @@
         .info { margin-top: 1rem; font-size: .84rem; color: #475569; display: grid; gap: .35rem; }
         .locbox { display: grid; gap: .45rem; }
         .locbox .lbl { font-weight: 700; font-size: .88rem; color: #334155; }
+        .locbox.pre > .lbl, .locbox.pre > #pin, .locbox.pre > #pinmsg, .locbox.pre > .zsel, .locbox.pre > .zlink { display: none; }
+        .locbox.pre > #zbox { order: -1; }
+        .zhead { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; margin-bottom: .35rem; }
+        .zhead button { margin-left: auto; border: 1.5px solid #cbd5e1; background: #fff; color: #1e3a8a; font: inherit; font-size: .8rem; font-weight: 700; border-radius: 999px; padding: .3rem .8rem; min-height: 2rem; cursor: pointer; }
         .pin { font: inherit; font-weight: 800; font-size: .95rem; padding: .7rem; border-radius: .8rem; border: 1.5px dashed #0369a1; background: #f0f9ff; color: #0369a1; cursor: pointer; }
         .pin.ok { border-style: solid; background: #eff6ff; border-color: #1e3a8a; color: #1e3a8a; }
         .pinmsg { font-size: .8rem; color: #475569; }
@@ -182,10 +186,10 @@
                     <span class="lbl">สถานที่ (เลือกอย่างใดอย่างหนึ่ง หรือทั้งสองอย่าง)</span>
                     <button type="button" class="pin" id="pin">📍 ปักหมุดตำแหน่งที่อยู่ตอนนี้</button>
                     <p class="pinmsg" id="pinmsg" hidden></p>
-                    <label>หรือพิมพ์ที่อยู่คร่าว ๆ<input id="f_loc" placeholder="เช่น หอ... ประตู 4 มทส. / หมู่บ้าน..."></label>
-                    <label>ตำบล<select id="f_zone"><option value="">— เลือกตำบล (ช่วยคำนวณค่าเดินทาง) —</option><option value="p|หมู่บ้านรอบ มทส.">หมู่บ้านรอบ มทส. / ใกล้ร้าน</option><optgroup label="≤20 กม. (ชมพู)"><option value="p|ต.สุรนารี">ต.สุรนารี</option><option value="p|ต.ไชยมงคล">ต.ไชยมงคล</option><option value="p|ต.โคกกรวด">ต.โคกกรวด</option><option value="p|ต.หนองบัวศาลา">ต.หนองบัวศาลา</option><option value="p|ต.โพธิ์กลาง">ต.โพธิ์กลาง</option><option value="p|ต.หมื่นไวย">ต.หมื่นไวย</option><option value="p|ต.ในเมือง">ต.ในเมือง</option><option value="p|ต.ธงชัยเหนือ">ต.ธงชัยเหนือ</option><option value="p|ต.บ้านใหม่">ต.บ้านใหม่</option><option value="p|ต.บ้านเกาะ">ต.บ้านเกาะ</option><option value="p|ต.หัวทะเล">ต.หัวทะเล</option><option value="p|ต.หนองกระทุ่ม">ต.หนองกระทุ่ม</option></optgroup><optgroup label="≤30 กม. (ฟ้า)"><option value="b|ต.จอหอ">ต.จอหอ</option><option value="b|ต.พุดซา">ต.พุดซา</option><option value="b|ต.สีมุม">ต.สีมุม</option><option value="b|ต.มะเริง">ต.มะเริง</option><option value="b|ต.ขามทะเลสอ">ต.ขามทะเลสอ</option></optgroup><optgroup label="30++ กม. (แดง)"><option value="r|ต.ด่านเกวียน">ต.ด่านเกวียน</option><option value="r|ต.พะเนา">ต.พะเนา</option><option value="r|ต.เมืองปัก">ต.เมืองปัก</option><option value="r|ต.บึงอ้อ">ต.บึงอ้อ</option><option value="r|ต.บ้านโพธิ์">ต.บ้านโพธิ์</option><option value="r|ต.ท่าอ่าง">ต.ท่าอ่าง</option><option value="r|ต.โคกสูง">ต.โคกสูง</option><option value="r|ต.หนองไข่น้ำ">ต.หนองไข่น้ำ</option><option value="r|ต.สะแกราช">ต.สะแกราช</option></optgroup><option value="?|ไม่แน่ใจ">ไม่แน่ใจ / ไม่อยู่ในรายการ</option></select></label>
+                    <label><span id="loclbl">หรือพิมพ์ที่อยู่คร่าว ๆ</span><input id="f_loc" placeholder="เช่น หอ... ประตู 4 มทส. / หมู่บ้าน..."></label>
+                    <label class="zsel">ตำบล<select id="f_zone"><option value="">— เลือกตำบล (ช่วยคำนวณค่าเดินทาง) —</option><option value="p|หมู่บ้านรอบ มทส.">หมู่บ้านรอบ มทส. / ใกล้ร้าน</option><optgroup label="≤20 กม. (ชมพู)"><option value="p|ต.สุรนารี">ต.สุรนารี</option><option value="p|ต.ไชยมงคล">ต.ไชยมงคล</option><option value="p|ต.โคกกรวด">ต.โคกกรวด</option><option value="p|ต.หนองบัวศาลา">ต.หนองบัวศาลา</option><option value="p|ต.โพธิ์กลาง">ต.โพธิ์กลาง</option><option value="p|ต.หมื่นไวย">ต.หมื่นไวย</option><option value="p|ต.ในเมือง">ต.ในเมือง</option><option value="p|ต.ธงชัยเหนือ">ต.ธงชัยเหนือ</option><option value="p|ต.บ้านใหม่">ต.บ้านใหม่</option><option value="p|ต.บ้านเกาะ">ต.บ้านเกาะ</option><option value="p|ต.หัวทะเล">ต.หัวทะเล</option><option value="p|ต.หนองกระทุ่ม">ต.หนองกระทุ่ม</option></optgroup><optgroup label="≤30 กม. (ฟ้า)"><option value="b|ต.จอหอ">ต.จอหอ</option><option value="b|ต.พุดซา">ต.พุดซา</option><option value="b|ต.สีมุม">ต.สีมุม</option><option value="b|ต.มะเริง">ต.มะเริง</option><option value="b|ต.ขามทะเลสอ">ต.ขามทะเลสอ</option></optgroup><optgroup label="30++ กม. (แดง)"><option value="r|ต.ด่านเกวียน">ต.ด่านเกวียน</option><option value="r|ต.พะเนา">ต.พะเนา</option><option value="r|ต.เมืองปัก">ต.เมืองปัก</option><option value="r|ต.บึงอ้อ">ต.บึงอ้อ</option><option value="r|ต.บ้านโพธิ์">ต.บ้านโพธิ์</option><option value="r|ต.ท่าอ่าง">ต.ท่าอ่าง</option><option value="r|ต.โคกสูง">ต.โคกสูง</option><option value="r|ต.หนองไข่น้ำ">ต.หนองไข่น้ำ</option><option value="r|ต.สะแกราช">ต.สะแกราช</option></optgroup><option value="?|ไม่แน่ใจ">ไม่แน่ใจ / ไม่อยู่ในรายการ</option></select></label>
                     <div class="zbox" id="zbox" role="status" hidden></div>
-                    <p class="pinmsg"><a href="service_area.html">ดูพื้นที่บริการและค่าเดินทางทั้งหมด</a></p>
+                    <p class="pinmsg zlink"><a href="service_area.html">ดูพื้นที่บริการและค่าเดินทางทั้งหมด</a></p>
                 </div>
                 <label>ชื่อ<input id="f_name" autocomplete="name" placeholder="เช่น คุณแอน"></label>
                 <label>เบอร์โทร<input id="f_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="ไม่บังคับ"></label>
@@ -480,7 +484,16 @@
         var _rz = renderZone;
         renderZone = function () {
             _rz();
-            if (state.pre && state.zone) $('zbox').insertAdjacentHTML('afterbegin', '<b style="display:block;margin-bottom:.3rem">✅ ' + state.pre + '</b>');
+            var mode = state.zone && state.pin ? 'pin' : state.zone && state.pre ? 'area' : '';
+            $('zbox').parentNode.classList.toggle('pre', !!mode);
+            $('loclbl').textContent = mode === 'pin' ? 'บ้านเลขที่ / จุดสังเกต (ไม่บังคับ)' : mode ? 'บ้านเลขที่ / จุดสังเกต' : 'หรือพิมพ์ที่อยู่คร่าว ๆ';
+            if (!mode) return;
+            $('zbox').insertAdjacentHTML('afterbegin', '<div class="zhead"><b>✅ ' + (mode === 'pin' ? 'ปักหมุดแล้ว</b><a href="' + state.pin + '" target="_blank" rel="noopener">ดูแผนที่</a>' : state.pre + '</b>') +
+                '<button type="button" id="rezone">' + (mode === 'pin' ? 'ปักใหม่' : 'เปลี่ยน') + '</button></div>');
+            $('rezone').onclick = function () {
+                if (mode === 'pin') { this.textContent = 'กำลังหา…'; $('pin').click(); }
+                else { state.pre = ''; update(); }
+            };
         };
         function zoneLine() {
             var z = state.zone; if (!z) return '';
@@ -562,12 +575,12 @@
                 if (typeof L.lat === 'number' && typeof L.lon === 'number') {
                     state.pin = 'https://maps.google.com/?q=' + L.lat.toFixed(6) + ',' + L.lon.toFixed(6);
                     state.zkm = km(L.lat, L.lon); state.zone = state.zkm <= 20 ? 'p' : state.zkm <= 30 ? 'b' : 'r'; state.zname = '';
-                    $('pin').textContent = '📍 ปักหมุดใหม่ (ถ้าไม่ใช่ที่นี่)'; state.pre = 'ปักหมุดให้แล้ว ไม่ต้องกดซ้ำ';
+                    
                 } else if (L.tambon || L.place) {
                     if (L.place) $('f_loc').value = String(L.place).slice(0, 80);
                     var want = L.place ? 'p|หมู่บ้านรอบ มทส.' : L.zone + '|' + L.tambon;
                     var op = [].filter.call($('f_zone').options, function (o) { return o.value === want; })[0];
-                    if (op) { $('f_zone').value = want; state.zone = want.split('|')[0]; state.zname = want.split('|')[1]; state.zkm = null;  state.pre = 'ใส่พื้นที่ที่เลือกไว้ให้แล้ว ไม่ต้องเลือกซ้ำ'; }
+                    if (op) { $('f_zone').value = want; state.zone = want.split('|')[0]; state.zname = want.split('|')[1]; state.zkm = null;  state.pre = String(L.place || L.tambon).replace(/[<>&"]/g, '').slice(0, 60); }
                 }
             }
         } catch (e) {}
