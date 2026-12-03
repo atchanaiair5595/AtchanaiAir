@@ -10,6 +10,7 @@ const data = await res.json();
 const ts = data.properties.timeseries;
 const now = ts[0];
 const next12 = ts.slice(0, 13).map(t => t.data.instant.details.air_temperature);
+const next24 = ts.slice(0, 25).map(t => t.data.instant.details.air_temperature);
 const rain6h = ts.slice(0, 6).reduce((s, t) => s + (t.data.next_1_hours?.details?.precipitation_amount || 0), 0);
 const out = {
   updated: new Date().toISOString(),
@@ -20,6 +21,8 @@ const out = {
   rain6h: Math.round(rain6h * 10) / 10,
   tmax12: Math.max(...next12),
   tmin12: Math.min(...next12),
+  tmax24: Math.max(...next24),
+  tmin24: Math.min(...next24),
   source: 'MET Norway (CC BY 4.0)'
 };
 writeFileSync('weather.json', JSON.stringify(out) + '\n');
