@@ -32,3 +32,9 @@
 @media (max-width:640px){.dc-ac{top:8px;left:2%;width:58px}.dc-sun{width:52px}.dc-snow:nth-of-type(n+6){display:none}}
 @media (prefers-reduced-motion:reduce){.dc-layer *,.dc-birds,.dc-birds *,.dc-man,.dc-man *{animation:none!important}.dc-snow,.dc-birds{display:none}}
 @media print{.dc-layer,.dc-birds,.dc-man{display:none}}
+.dc-mini-wrap{display:inline-flex;vertical-align:middle;margin-left:.4rem}
+.dc-mini{width:1.05em;height:1.05em}
+.dc-mini.spin{animation:dcSpin 8s linear infinite}.dc-mini.tw{animation:dcTwinkle 2.4s ease-in-out infinite}
+.dc-mini.bob{animation:dcBob 3s ease-in-out infinite}.dc-mini.wind{animation:dcBob 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.dc-mini{animation:none!important}}
+@media print{.dc-mini-wrap{display:none}}

@@ -2,8 +2,7 @@
    วาดด้วยโค้ด ไม่มีไฟล์รูป ไม่บังเนื้อหา และหยุดขยับถ้าเครื่องตั้งค่าลดภาพเคลื่อนไหว */
 (function () {
   'use strict';
-  var on = /[?&]deco=1/.test(location.search) || window.DECO_ON;
-  if (!on || window.__dc) return; window.__dc = 1;
+  if (/[?&]deco=0/.test(location.search) || window.__dc) return; window.__dc = 1;
   function svg(cls, vb, body, style) { return '<svg class="' + cls + '" viewBox="' + vb + '"' + (style ? ' style="' + style + '"' : '') + '>' + body + '</svg>'; }
   var rays = [0, 45, 90, 135, 180, 225, 270, 315].map(function (a) { return '<path d="M50 3l7 15H43z" transform="rotate(' + a + ' 50 50)"/>'; }).join('');
   var SUN = svg('dc-sun dc-stk', '0 0 100 100', '<g class="rays" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.5">' + rays + '</g>' +
@@ -36,6 +35,19 @@
       h += TW('top:12%;right:20%') + TW('top:55%;left:5%;animation-delay:.8s') + TW('top:34%;right:5%;width:11px;animation-delay:1.6s') + TW('top:8%;left:22%;width:10px;animation-delay:2.1s');
       L.innerHTML = h; host.insertBefore(L, host.firstChild);
     }
+
+    // สติกเกอร์เล็ก ๆ ท้ายหัวข้อ (สลับลาย: เกล็ดหิมะหมุน / ประกายดาว / พระอาทิตย์จิ๋ว / ลมแอร์)
+    var MINI = [
+      '<svg class="dc-mini spin" viewBox="0 0 20 20"><g stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"><path d="M10 1v18M2.2 5.5l15.6 9M2.2 14.5l15.6-9"/></g></svg>',
+      '<svg class="dc-mini tw" viewBox="0 0 20 20"><path d="M10 0l2.6 7.4L20 10l-7.4 2.6L10 20l-2.6-7.4L0 10l7.4-2.6z" fill="#fbbf24"/></svg>',
+      '<svg class="dc-mini bob" viewBox="0 0 20 20"><circle cx="10" cy="10" r="5.5" fill="#fde047" stroke="#f59e0b" stroke-width="1.5"/><g stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round"><path d="M10 1v2.5M10 16.5V19M1 10h2.5M16.5 10H19M3.6 3.6l1.8 1.8M14.6 14.6l1.8 1.8M3.6 16.4l1.8-1.8M14.6 5.4l1.8-1.8"/></g></svg>',
+      '<svg class="dc-mini wind" viewBox="0 0 24 20"><g fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"><path d="M2 6h12a3 3 0 1 0-3-3"/><path d="M2 11h17a3 3 0 1 1-3 3"/><path d="M2 16h8"/></g></svg>'
+    ];
+    [].forEach.call(document.querySelectorAll('main h2, .wrap h2, section h2'), function (h, i) {
+      if (h.querySelector('.dc-mini') || h.closest('.dc-layer, form, #quoter, .q-wrap')) return;
+      var s = document.createElement('span'); s.className = 'dc-mini-wrap dc-stk'; s.setAttribute('aria-hidden', 'true');
+      s.innerHTML = MINI[i % MINI.length]; h.appendChild(s);
+    });
     var f = document.querySelector('footer');
     if (f && !f.querySelector('.dc-man')) {
       f.classList.add('dc-foot');
@@ -43,6 +55,6 @@
       d.innerHTML = BIRDS + MAN; f.insertBefore(d, f.firstChild);
     }
   }
-  if (!document.querySelector('link[href*="deco.css"]')) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/deco.css?v=1'; document.head.appendChild(l); }
+  if (!document.querySelector('link[href*="deco.css"]')) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/deco.css?v=2'; document.head.appendChild(l); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', decorate); else decorate();
 })();
