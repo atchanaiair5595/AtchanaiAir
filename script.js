@@ -2,43 +2,47 @@
 // 🐳 1. ระบบดึงข้อมูลข่าวสาร (Fetch News) มาแสดงหน้าสารบัญ
 // ========================================================
 async function loadNewsContent() {
+    // แสดงบทความล่าสุด 6 เรื่องเป็นตาราง (ข่าวใหม่สุดอยู่ช่องแรก เรื่องเก่าเลื่อนลงไปอยู่ในหน้าคลังบทความ)
     const zone = document.getElementById('seo-content-zone');
-    
-    // ถ้าไม่มีกล่องให้ดึงข่าว ให้กระโดดไปจัดหน้าเลย
-    if (!zone) {
-        return; 
+    if (!zone) return;
+    const SHOW = 6;
+    const clean = (t) => (t || '').replace(/\s+/g, ' ').trim();
+    async function grab(url) {
+        const r = await fetch(url, { cache: 'no-cache' });
+        if (!r.ok) return [];
+        const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
+        return [...doc.querySelectorAll('article.news-item')].map((a) => {
+            const link = a.querySelector('a[href*="news/"]');
+            const img = a.querySelector('img');
+            const date = [...a.querySelectorAll('p')].find((p) => p.textContent.includes('📅'));
+            return {
+                href: link ? link.getAttribute('href') : '',
+                img: img ? img.getAttribute('src') : '',
+                title: clean((a.querySelector('h2, h3') || {}).textContent),
+                date: date ? clean(date.textContent.replace('📅', '').replace('อัปเดตเมื่อ:', '')) : ''
+            };
+        }).filter((x) => x.href && x.title);
     }
-
     try {
-        // no-cache = เช็คกับเซิร์ฟเวอร์ทุกครั้งว่ามีข่าวใหม่ไหม ถ้าไม่มีก็ใช้ของเดิมในเครื่อง (ข่าวใหม่ยังขึ้นทันทีเหมือนเดิม)
-        const response = await fetch('at_news.html', { cache: 'no-cache' });
-        
-        if (response.ok) {
-            const html = await response.text();
-            
-            // 🐳 เครื่องมือจำลองการอ่าน HTML ของปลาวาฬ
-            const parser = new DOMParser();
-            const doc = parser.parseFromString(html, 'text/html');
-            
-            // 🐳 หากล่องข่าวทั้งหมดในไฟล์ at_news.html
-            const allArticles = doc.querySelectorAll('article.news-item');
-            
-            // 🐳 สั่งลบข่าวที่เกิน 5 อันดับแรกออก (ไม่ให้ไปแสดงบนหน้า index.html)
-            allArticles.forEach((article, index) => {
-                if (index >= 5) {
-                    article.remove(); 
-                }
-            });
-
-            // แปะเนื้อหาที่คัดกรองเหลือแค่ 5 ข่าวลงเว็บหลัก
-            zone.innerHTML = doc.body.innerHTML; 
-        }
+        let items = await grab('atnews_library.html');
+        if (!items.length) items = await grab('at_news.html');
+        if (!items.length) return;
+        const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        zone.innerHTML =
+            '<section class="nz-wrap" aria-labelledby="nz-h">' +
+            '<div class="nz-head"><h2 id="nz-h">📚 คลังความรู้เรื่องแอร์</h2><a href="atnews_library.html">ดูทั้งหมด →</a></div>' +
+            '<div class="nz-grid">' + items.slice(0, SHOW).map((x, i) =>
+                '<a class="nz-card" href="' + esc(x.href) + '">' +
+                (x.img ? '<span class="nz-img"><img src="' + esc(x.img) + '" alt="" loading="lazy" decoding="async"></span>' : '') +
+                '<span class="nz-body">' + (i === 0 ? '<span class="nz-new">ล่าสุด</span>' : '') +
+                '<span class="nz-title">' + esc(x.title) + '</span>' +
+                (x.date ? '<span class="nz-date">' + esc(x.date) + '</span>' : '') + '</span></a>'
+            ).join('') + '</div></section>';
     } catch (error) {
-        console.error("ปลาวาฬโหลดหน้าสารบัญข่าวไม่สำเร็จครับพี่คิม: ", error);
+        console.error('โหลดคลังความรู้ไม่สำเร็จ', error);
     }
 }
 
-// เมื่อเว็บโหลดเสร็จ ให้ดึงข่าวมาแสดง (ระบบใบเสนอราคาย้ายไปอยู่ไฟล์ quote.js แล้ว)
 document.addEventListener('DOMContentLoaded', loadNewsContent);
 
 // ========================================================
