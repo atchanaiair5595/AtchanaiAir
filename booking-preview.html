@@ -66,8 +66,9 @@
         .rp:not([open]) { display: none; }
         .rp .rpx { float: right; font: inherit; font-size: 1.2rem; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1.5px solid #cbd5e1; background: #fff; cursor: pointer; margin: -.3rem -.3rem .3rem .5rem; }
         .rp .rpf { position: sticky; bottom: 0; background: #fff7ed; padding: .8rem 0 1rem; margin-top: .8rem; border-top: 1px solid #fed7aa; }
-        .rp .rpok { font: inherit; font-weight: 800; width: 100%; padding: .8rem; border: 0; border-radius: .9rem; background: #f97316; color: #fff; cursor: pointer; font-size: 1rem; }
+        .rp .rpok { font: inherit; font-weight: 800; width: 100%; padding: 1.05rem .8rem; border: 0; border-radius: 1rem; background: #f97316; color: #fff; cursor: pointer; font-size: 1.25rem; box-shadow: 0 4px 0 #c2410c; }
         .rp .rperr { color: #b91c1c; font-weight: 700; font-size: .85rem; margin: 0 0 .5rem; }
+        .card { scroll-margin-top: 5rem; }
         .rpsum { display: block; width: 100%; text-align: left; font: inherit; font-size: .88rem; margin-top: .7rem; padding: .7rem .8rem; border: 1.5px dashed #f97316; border-radius: .9rem; background: #fff7ed; color: #334155; cursor: pointer; white-space: pre-line; }
         .rpsum b { color: #9a3412; }
         .rp h3 { font-size: .95rem; font-weight: 800; color: #9a3412; margin: 0; }
@@ -212,7 +213,7 @@
                     <label class="lbl2">ประกันจากบริษัท<select id="rp_war"><option value="">— เลือก —</option><option>ยังมีประกัน</option><option>หมดประกันแล้ว</option><option value="ไม่แน่ใจประกัน">ไม่แน่ใจ</option></select></label>
                 </div>
                 <label class="ck"><input type="checkbox" id="rp_surge"> ก่อนแอร์เสีย ที่บ้านเคยมีไฟตก ไฟกระชาก หรือไฟดับ</label>
-                <div class="rpf"><p class="rperr" id="rp_err" style="color:#64748b;font-weight:600" >ไม่ทราบข้อไหน ข้ามได้เลย ช่างจะเช็กให้ที่หน้างาน</p><button type="button" class="rpok" id="rp_ok">✅ ตกลง ใช้ข้อมูลนี้</button></div>
+                <div class="rpf"><p class="rperr" id="rp_err" style="color:#64748b;font-weight:600" >ไม่ทราบข้อไหน ข้ามได้เลย ช่างจะเช็กให้ที่หน้างาน</p><button type="button" class="rpok" id="rp_ok">👍 OK บันทึกอาการ</button></div>
             </dialog>
             <button type="button" class="rpsum" id="rp_sum" aria-label="บอกหรือแก้ไขอาการแอร์" hidden></button>
             <div class="step"><span style="font-weight:700;font-size:.9rem;color:#334155">จำนวนเครื่อง</span>
@@ -317,7 +318,7 @@
         $('svc').addEventListener('click', function (e) { if (e.target.closest('[data-k="repair"]')) openRp(); });
         $('rp_sum').onclick = openRp;
         $('rp_x').onclick = closeRp;
-        $('rp_ok').onclick = closeRp;
+        $('rp_ok').onclick = function () { closeRp(); var c = $('f_name').closest('.card'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
         $('rp').addEventListener('click', function (e) { if (e.target === this) closeRp(); });
         $('minus').onclick = function () { state.units = Math.max(1, state.units - 1); update(); };
         $('plus').onclick = function () { state.units = Math.min(50, state.units + 1); update(); };
