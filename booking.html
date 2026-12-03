@@ -476,6 +476,11 @@
 
             [].forEach.call(box.querySelectorAll('input[name="zw"]'), function (i) { i.onchange = function () { state.wait = i.value === '1'; update(); }; });
         }
+        var _rz = renderZone;
+        renderZone = function () {
+            _rz();
+            if (state.pre && state.zone) $('zbox').insertAdjacentHTML('afterbegin', '<b style="display:block;margin-bottom:.3rem">✅ ' + state.pre + '</b>');
+        };
         function zoneLine() {
             var z = state.zone; if (!z) return '';
             var where = (state.zname ? state.zname + ' · ' : '') + (state.zkm ? '~' + state.zkm + ' กม. · ' : '');
@@ -485,7 +490,7 @@
             return '🚗 ' + ZN[z] + ' · ' + where + (state.wait && z === 'b' ? 'ขอรอคิวพ่วง (ไม่มีค่าเดินทาง)' : 'รับทราบค่าเดินทาง ' + FEE[z] + ' บาท');
         }
         $('f_zone').addEventListener('change', function () {
-            var v = this.value.split('|');
+            var v = this.value.split('|'); state.pre = '';
             if (!this.value) { if (!state.zkm) { state.zone = null; state.zname = ''; } }
             else { state.zone = v[0]; state.zname = v[1] === 'ไม่แน่ใจ' ? '' : v[1]; state.zkm = null; }
             update();
@@ -497,7 +502,7 @@
             btn.textContent = '⏳ กำลังหาตำแหน่ง...';
             navigator.geolocation.getCurrentPosition(function (p) {
                 var ll = p.coords.latitude.toFixed(6) + ',' + p.coords.longitude.toFixed(6);
-                state.pin = 'https://maps.google.com/?q=' + ll;
+                state.pin = 'https://maps.google.com/?q=' + ll; state.pre = '';
                 state.zkm = km(p.coords.latitude, p.coords.longitude); state.zone = state.zkm <= 20 ? 'p' : state.zkm <= 30 ? 'b' : 'r'; state.zname = '';
                 btn.textContent = '✅ ปักหมุดแล้ว (กดอีกครั้งเพื่อปักใหม่)'; btn.classList.add('ok');
                 msg.innerHTML = 'ตรวจตำแหน่งได้ที่ <a href="' + state.pin + '" target="_blank" rel="noopener">ดูบนแผนที่</a> · ถ้าตอนนี้ไม่ได้อยู่หน้างาน ให้พิมพ์ที่อยู่แทน';
@@ -556,15 +561,12 @@
                 if (typeof L.lat === 'number' && typeof L.lon === 'number') {
                     state.pin = 'https://maps.google.com/?q=' + L.lat.toFixed(6) + ',' + L.lon.toFixed(6);
                     state.zkm = km(L.lat, L.lon); state.zone = state.zkm <= 20 ? 'p' : state.zkm <= 30 ? 'b' : 'r'; state.zname = '';
-                    $('pin').textContent = '✅ ปักหมุดแล้ว (กดอีกครั้งเพื่อปักใหม่)'; $('pin').classList.add('ok');
-                    $('pinmsg').hidden = false;
-                    $('pin').textContent = '✅ ปักหมุดตำแหน่งที่เช็กไว้ให้แล้ว ไม่ต้องกดซ้ำ';
-                    $('pinmsg').innerHTML = '<a href="' + state.pin + '" target="_blank" rel="noopener">ดูบนแผนที่</a> · ถ้าไม่ใช่หน้างาน กดปุ่มเพื่อปักใหม่ หรือพิมพ์ที่อยู่แทนได้';
+                    $('pin').textContent = '📍 ปักหมุดใหม่ (ถ้าไม่ใช่ที่นี่)'; state.pre = 'ปักหมุดให้แล้ว ไม่ต้องกดซ้ำ';
                 } else if (L.tambon || L.place) {
                     if (L.place) $('f_loc').value = String(L.place).slice(0, 80);
                     var want = L.place ? 'p|หมู่บ้านรอบ มทส.' : L.zone + '|' + L.tambon;
                     var op = [].filter.call($('f_zone').options, function (o) { return o.value === want; })[0];
-                    if (op) { $('f_zone').value = want; state.zone = want.split('|')[0]; state.zname = want.split('|')[1]; state.zkm = null;  $('pinmsg').hidden = false; $('pinmsg').textContent = '✅ ใส่พื้นที่ที่เลือกไว้ให้แล้ว ไม่ต้องเลือกซ้ำ'; }
+                    if (op) { $('f_zone').value = want; state.zone = want.split('|')[0]; state.zname = want.split('|')[1]; state.zkm = null;  state.pre = 'ใส่พื้นที่ที่เลือกไว้ให้แล้ว ไม่ต้องเลือกซ้ำ'; }
                 }
             }
         } catch (e) {}
