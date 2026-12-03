@@ -1,5 +1,5 @@
 // ดึงพยากรณ์อากาศโคราช (ร้านอัชนัยแอร์ สาขา มทส.) จาก MET Norway แล้วเขียนเป็น weather.json
-// ใช้งานโดย GitHub Actions ทุก 3 ชั่วโมง · ข้อมูล CC BY 4.0 MET Norway
+// ใช้งานโดย GitHub Actions ทุก 2 ชั่วโมง · ข้อมูล CC BY 4.0 MET Norway
 import { writeFileSync } from 'node:fs';
 
 const LAT = 14.858, LON = 102.029;

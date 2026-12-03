@@ -1,5 +1,5 @@
 /* วิดเจ็ตอากาศโคราช + มาสคอตช่างไนให้คำแนะนำใช้แอร์ (อัชนัยแอร์)
-   อ่านไฟล์ weather.json ในเว็บเอง (ระบบ GitHub ดึงจาก MET Norway ทุก 3 ชั่วโมง)
+   อ่านไฟล์ weather.json ในเว็บเอง (ระบบ GitHub ดึงจาก MET Norway ทุก 2 ชั่วโมง ถ้าไฟล์เก่าเกิน 2 ชม.ครึ่ง ดึงสดจาก Open-Meteo แทน)
    ถ้าโหลดไม่ได้หรือข้อมูลเก่าเกิน 12 ชั่วโมง วิดเจ็ตจะซ่อนตัว ไม่กระทบหน้าเว็บ */
 (function () {
   'use strict';
@@ -93,7 +93,7 @@
           '</div>' +
         '</div>' +
       '</div>' +
-      (w.temp == null ? '' : '<p class="wx-src">ข้อมูลอากาศ: MET Norway (CC BY 4.0) · อัปเดตทุก 3 ชม.</p>');
+      (w.temp == null ? '' : '<p class="wx-src">ข้อมูลอากาศ: ' + (w.source || 'MET Norway (CC BY 4.0)') + (w.at ? ' · ' + w.at + ' น.' : '') + '</p>');
     box.hidden = false;
     document.getElementById('wxNext').onclick = function () {
       i = (i + 1) % set.tips.length;
@@ -112,11 +112,30 @@
 
   // ถ้าไม่มีข้อมูลอากาศ: กล่องที่ใส่ data-fallback จะแสดงเคล็ดลับทั่วไปแทน ไม่ปล่อยว่าง
   function fallback() { if (box.hasAttribute('data-fallback')) render({ temp: null }, 'nice'); }
+  function hm(d) { return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  // ดึงสดจาก Open-Meteo (ฟรี ไม่ต้องใช้คีย์) ใช้เมื่อไฟล์ของเว็บเก่าเกินไป
+  function live() {
+    return fetch('https://api.open-meteo.com/v1/forecast?latitude=14.858&longitude=102.029&current=temperature_2m,relative_humidity_2m,weather_code&hourly=temperature_2m,precipitation&forecast_hours=12&timezone=Asia%2FBangkok')
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) {
+        var c = d.current, h = d.hourly, wc = c.weather_code;
+        if (typeof c.temperature_2m !== 'number') throw 0;
+        return {
+          temp: c.temperature_2m, rh: c.relative_humidity_2m,
+          symbol: wc >= 95 ? 'thunder' : (wc >= 51 && wc <= 67) || (wc >= 80 && wc <= 82) ? 'rain' : '',
+          rain6h: h.precipitation.slice(0, 6).reduce(function (a, b) { return a + (b || 0); }, 0),
+          tmax12: Math.max.apply(null, h.temperature_2m), tmin12: Math.min.apply(null, h.temperature_2m),
+          source: 'Open-Meteo (CC BY 4.0)', at: hm(new Date())
+        };
+      });
+  }
   fetch('/weather.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .catch(function () { return {}; })
     .then(function (w) {
-      if (typeof w.temp !== 'number' || Date.now() - Date.parse(w.updated) > 12 * 36e5) return fallback();
-      render(w);
-    })
-    .catch(fallback);
+      var ok = typeof w.temp === 'number', age = ok ? Date.now() - Date.parse(w.updated) : Infinity;
+      if (ok) w.at = hm(new Date(w.updated));
+      if (age <= 2.5 * 36e5) return render(w);
+      live().then(render, function () { if (age <= 6 * 36e5) render(w); else fallback(); });
+    });
 })();
