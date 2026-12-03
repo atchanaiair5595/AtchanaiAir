@@ -1,6 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="110 40 540 296" role="img" aria-label="รถกระบะ Suzuki Carry ของร้านอัชนัยแอร์ ช่างไนกำลังขับไปหาลูกค้า">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 20 640 316" role="img" aria-label="รถกระบะ Suzuki Carry ของร้านอัชนัยแอร์ ช่างไนกำลังขับไปหาลูกค้า">
 <style>
-.mv1{animation:mvcl 14s linear infinite}@keyframes mvcl{to{transform:translateX(-800px)}}.mv2{animation:mv 18s linear infinite}.mv3{animation:mv 7s linear infinite}.mv4{animation:mv 1.6s linear infinite}.mvr{animation:mvr .9s linear infinite}.mvr2{animation:mvr2 .6s linear infinite}
+.mv1{animation:mvcl 14s linear infinite}@keyframes mvcl{to{transform:translateX(-800px)}}.mv2{animation:mv 18s linear infinite}.mv3{animation:mv 7s linear infinite}.mv4{animation:mv 1.6s linear infinite}.mvs{animation:mvs 21s linear infinite}@keyframes mvs{to{transform:translateX(-1400px)}}
+.brd{animation:brd 16s linear infinite}@keyframes brd{from{transform:translateX(-60px)}to{transform:translateX(820px)}}
+.flap{transform-box:fill-box;transform-origin:center;animation:flap .45s ease-in-out infinite alternate}@keyframes flap{to{transform:scaleY(.4)}}
+.tail{transform-box:fill-box;transform-origin:100% 100%;animation:wag .3s ease-in-out infinite alternate}@keyframes wag{to{transform:rotate(-25deg)}}
+.stink{animation:stk 1.6s ease-in-out infinite}@keyframes stk{0%{transform:translateY(4px);opacity:0}50%{opacity:1}100%{transform:translateY(-8px);opacity:0}}
+.fly{animation:flyz .5s linear infinite alternate}@keyframes flyz{to{transform:translate(4px,-5px)}}
+.mvr{animation:mvr .9s linear infinite}.mvr2{animation:mvr2 .6s linear infinite}
 @keyframes mvr{to{transform:translateX(-60px)}}@keyframes mvr2{to{transform:translateX(-40px)}}
 @keyframes mv{to{transform:translateX(-800px)}}
 .wheel{transform-box:fill-box;transform-origin:center;animation:spin .55s linear infinite}
@@ -24,9 +30,38 @@
 <g id="tr"><rect x="-4" y="0" width="8" height="26" fill="#92400e"/><circle cx="0" cy="-8" r="18" fill="#4ade80" stroke="#15803d" stroke-width="2"/><circle cx="-6" cy="-12" r="4" fill="#bbf7d0"/></g>
 <g id="pole"><rect x="-3" y="0" width="6" height="120" fill="#94a3b8"/><rect x="-18" y="8" width="36" height="5" rx="2" fill="#64748b"/></g>
 <g id="hill"><path d="M0 120Q100 30 200 100T400 90T600 110T800 120z" fill="#86efac"/></g>
+<g id="scene">
+ <use href="#tr" x="70" y="266"/><use href="#tr" x="330" y="262"/><use href="#tr" x="930" y="266"/><use href="#tr" x="1300" y="262"/>
+ <!-- เมืองโคราช -->
+ <g stroke="#475569" stroke-width="2"><rect x="440" y="212" width="46" height="80" fill="#e2e8f0"/><rect x="490" y="190" width="54" height="102" fill="#cbd5e1"/><rect x="548" y="226" width="44" height="66" fill="#e2e8f0"/></g>
+ <g fill="#7dd3fc"><rect x="448" y="222" width="10" height="10"/><rect x="466" y="222" width="10" height="10"/><rect x="448" y="242" width="10" height="10"/><rect x="466" y="242" width="10" height="10"/><rect x="500" y="200" width="12" height="12"/><rect x="522" y="200" width="12" height="12"/><rect x="500" y="222" width="12" height="12"/><rect x="522" y="222" width="12" height="12"/><rect x="500" y="244" width="12" height="12"/><rect x="522" y="244" width="12" height="12"/><rect x="556" y="236" width="10" height="10"/><rect x="574" y="236" width="10" height="10"/></g>
+ <rect x="488" y="172" width="58" height="16" rx="4" fill="#f97316"/><text x="517" y="184" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="11" fill="#fff">KORAT</text>
+ <!-- อนุสาวรีย์ย่าโม + ประตูชุมพล -->
+ <g>
+  <path d="M700 292v-56h14v-10h72v10h14v56h-22v-34a14 14 0 0 0-28 0v34z" fill="#fdba74" stroke="#9a3412" stroke-width="2"/>
+  <path d="M704 226l46-22 46 22z" fill="#c2410c" stroke="#7c2d12" stroke-width="2"/><path d="M750 204v-10" stroke="#7c2d12" stroke-width="2"/>
+  <rect x="822" y="250" width="40" height="42" rx="3" fill="#f8fafc" stroke="#64748b" stroke-width="2"/><rect x="816" y="244" width="52" height="8" rx="2" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+  <g fill="#78350f"><circle cx="842" cy="204" r="7"/><path d="M832 244v-22q0-10 10-10t10 10v22z"/><path d="M852 222l8 6-3 4-7-5z"/><path d="M832 224l-6 10 3 2 6-8z"/></g>
+  <path d="M835 214q7 14 14 0" stroke="#fbbf24" stroke-width="2" fill="none"/>
+  <text x="842" y="276" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="12" fill="#9a3412">ย่าโม</text>
+ </g>
+ <!-- น้องหมากับกองอึ -->
+ <g>
+  <ellipse cx="1090" cy="276" rx="16" ry="12" fill="#fcd34d" stroke="#92400e" stroke-width="2"/><circle cx="1108" cy="262" r="10" fill="#fcd34d" stroke="#92400e" stroke-width="2"/>
+  <path d="M1102 254l-4-8 8 3zM1114 254l5-7 1 9z" fill="#92400e"/><circle cx="1111" cy="261" r="1.6" fill="#1e293b"/><path d="M1116 266h4" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+  <path class="tail" d="M1075 272q-10-8-6-18" stroke="#92400e" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M1082 286v6M1098 286v6" stroke="#92400e" stroke-width="4" stroke-linecap="round"/>
+  <g><path d="M1146 292q-3-8 5-9q-2-7 6-8q-1-7 5-8q5 2 4 8q8 1 6 8q8 1 5 9z" fill="#92400e" stroke="#451a03" stroke-width="1.8"/>
+   <circle cx="1158" cy="282" r="1.4" fill="#fff"/><circle cx="1166" cy="282" r="1.4" fill="#fff"/>
+   <g class="stink" stroke="#84cc16" stroke-width="2" fill="none" stroke-linecap="round"><path d="M1150 262q-4-6 0-12"/><path d="M1162 258q-4-6 0-12"/><path d="M1174 262q-4-6 0-12"/></g>
+   <g class="fly" fill="#1e293b"><circle cx="1182" cy="252" r="2"/><circle cx="1142" cy="248" r="2"/></g></g>
+ </g>
+</g>
 </defs>
 <g class="mv1" opacity=".95"><use href="#cl" x="130" y="70"/><use href="#cl" x="420" y="58" transform=""/><use href="#cl" x="700" y="80"/><use href="#cl" x="930" y="70"/><use href="#cl" x="1220" y="58"/><use href="#cl" x="1500" y="80"/></g>
-<rect x="0" y="292" width="1000" height="44" fill="#64748b"/><rect x="0" y="292" width="1000" height="5" fill="#94a3b8"/><rect x="0" y="331" width="1000" height="5" fill="#94a3b8"/>
+<g class="mvs"><use href="#scene"/><use href="#scene" x="1400"/></g>
+<g class="brd" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round"><path class="flap" d="M0 70q7-9 14 0q7-9 14 0"/><path class="flap" d="M34 58q5-7 10 0q5-7 10 0"/></g>
+<rect x="0" y="292" width="1500" height="44" fill="#64748b"/><rect x="0" y="292" width="1500" height="5" fill="#94a3b8"/><rect x="0" y="331" width="1500" height="5" fill="#94a3b8"/>
 <g class="mvr" fill="#fff"><rect x="0" y="312" width="34" height="5" rx="2.5"/><rect x="60" y="312" width="34" height="5" rx="2.5"/><rect x="120" y="312" width="34" height="5" rx="2.5"/><rect x="180" y="312" width="34" height="5" rx="2.5"/><rect x="240" y="312" width="34" height="5" rx="2.5"/><rect x="300" y="312" width="34" height="5" rx="2.5"/><rect x="360" y="312" width="34" height="5" rx="2.5"/><rect x="420" y="312" width="34" height="5" rx="2.5"/><rect x="480" y="312" width="34" height="5" rx="2.5"/><rect x="540" y="312" width="34" height="5" rx="2.5"/><rect x="600" y="312" width="34" height="5" rx="2.5"/><rect x="660" y="312" width="34" height="5" rx="2.5"/><rect x="720" y="312" width="34" height="5" rx="2.5"/><rect x="780" y="312" width="34" height="5" rx="2.5"/><rect x="840" y="312" width="34" height="5" rx="2.5"/><rect x="900" y="312" width="34" height="5" rx="2.5"/><rect x="960" y="312" width="34" height="5" rx="2.5"/><rect x="1020" y="312" width="34" height="5" rx="2.5"/><rect x="1080" y="312" width="34" height="5" rx="2.5"/><rect x="1140" y="312" width="34" height="5" rx="2.5"/><rect x="1200" y="312" width="34" height="5" rx="2.5"/><rect x="1260" y="312" width="34" height="5" rx="2.5"/><rect x="1320" y="312" width="34" height="5" rx="2.5"/><rect x="1380" y="312" width="34" height="5" rx="2.5"/><rect x="1440" y="312" width="34" height="5" rx="2.5"/><rect x="1500" y="312" width="34" height="5" rx="2.5"/><rect x="1560" y="312" width="34" height="5" rx="2.5"/><rect x="1620" y="312" width="34" height="5" rx="2.5"/><rect x="1680" y="312" width="34" height="5" rx="2.5"/></g>
 <g class="mvr2" fill="#cbd5e1"><rect x="0" y="297" width="14" height="3"/><rect x="40" y="297" width="14" height="3"/><rect x="80" y="297" width="14" height="3"/><rect x="120" y="297" width="14" height="3"/><rect x="160" y="297" width="14" height="3"/><rect x="200" y="297" width="14" height="3"/><rect x="240" y="297" width="14" height="3"/><rect x="280" y="297" width="14" height="3"/><rect x="320" y="297" width="14" height="3"/><rect x="360" y="297" width="14" height="3"/><rect x="400" y="297" width="14" height="3"/><rect x="440" y="297" width="14" height="3"/><rect x="480" y="297" width="14" height="3"/><rect x="520" y="297" width="14" height="3"/><rect x="560" y="297" width="14" height="3"/><rect x="600" y="297" width="14" height="3"/><rect x="640" y="297" width="14" height="3"/><rect x="680" y="297" width="14" height="3"/><rect x="720" y="297" width="14" height="3"/><rect x="760" y="297" width="14" height="3"/><rect x="800" y="297" width="14" height="3"/><rect x="840" y="297" width="14" height="3"/><rect x="880" y="297" width="14" height="3"/><rect x="920" y="297" width="14" height="3"/><rect x="960" y="297" width="14" height="3"/><rect x="1000" y="297" width="14" height="3"/><rect x="1040" y="297" width="14" height="3"/><rect x="1080" y="297" width="14" height="3"/><rect x="1120" y="297" width="14" height="3"/><rect x="1160" y="297" width="14" height="3"/><rect x="1200" y="297" width="14" height="3"/><rect x="1240" y="297" width="14" height="3"/><rect x="1280" y="297" width="14" height="3"/><rect x="1320" y="297" width="14" height="3"/><rect x="1360" y="297" width="14" height="3"/><rect x="1400" y="297" width="14" height="3"/><rect x="1440" y="297" width="14" height="3"/><rect x="1480" y="297" width="14" height="3"/><rect x="1520" y="297" width="14" height="3"/><rect x="1560" y="297" width="14" height="3"/><rect x="1600" y="297" width="14" height="3"/><rect x="1640" y="297" width="14" height="3"/><rect x="1680" y="297" width="14" height="3"/></g>
 <ellipse cx="400" cy="300" rx="215" ry="6" fill="#1e293b" opacity=".3"/>
