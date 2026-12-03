@@ -246,7 +246,7 @@
         }
         var dlg = document.getElementById('zdlg');
         function closeDlg() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
-        document.getElementById('zdOk').addEventListener('click', function () { location.href = 'booking.html'; });
+        document.getElementById('zdOk').addEventListener('click', function () { location.href = 'booking.html?t=' + Date.now(); // เลี่ยงหน้าจองฉบับเก่าที่มือถือจำไว้ });
         document.getElementById('zdNo').addEventListener('click', closeDlg);
         dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDlg(); });
         // แสดงผลในหน้า และเด้งถามจองคิวเฉพาะตอนลูกค้ากดเช็กเอง (ask)
