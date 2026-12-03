@@ -69,13 +69,15 @@
         .rp .rpok { font: inherit; font-weight: 800; width: 100%; padding: 1.05rem .8rem; border: 0; border-radius: 1rem; background: #f97316; color: #fff; cursor: pointer; font-size: 1.25rem; box-shadow: 0 4px 0 #c2410c; }
         .rp .rperr { color: #b91c1c; font-weight: 700; font-size: .85rem; margin: 0 0 .5rem; }
         .card { scroll-margin-top: 5rem; }
+        .rp .okmsg { margin: .7rem 0 0; padding: .55rem .7rem; border-radius: .7rem; background: #dcfce7; color: #166534; font-weight: 800; font-size: .88rem; }
+        .rp .warnmsg { margin: .6rem 0 0; padding: .55rem .7rem; border-radius: .7rem; background: #fee2e2; color: #b91c1c; font-weight: 700; font-size: .85rem; line-height: 1.6; }
         .rp .note { font-size: .82rem; color: #64748b; margin: .3rem 0 0; }
         .rp textarea { font: inherit; width: 100%; min-height: 4.5rem; margin-top: .3rem; padding: .6rem .7rem; border: 1.5px solid #cbd5e1; border-radius: .7rem; background: #fff; }
         .rb { display: grid; gap: .5rem; margin-top: .4rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); }
-        .rb label { position: relative; display: flex; flex-direction: column; gap: .35rem; padding: .6rem .7rem; border: 1.5px solid #cbd5e1; border-radius: .9rem; background: #fff; cursor: pointer; font-weight: 700; font-size: .9rem; color: #334155; }
+        .rb label { position: relative; display: flex; flex-direction: column; gap: .35rem; padding: .6rem 2.1rem .6rem .7rem; border: 1.5px solid #cbd5e1; border-radius: .9rem; background: #fff; cursor: pointer; font-weight: 700; font-size: .9rem; color: #334155; }
         .rb label:has(input:checked) { border-color: #0369a1; background: #e0f2fe; box-shadow: 0 0 0 2px #0369a1; }
         .rb input { position: absolute; top: .55rem; right: .55rem; width: 1.15rem; height: 1.15rem; accent-color: #0369a1; }
-        .rb img { width: 100%; height: auto; border-radius: .6rem; background: #f1f5f9; }
+        .rb img { width: calc(100% + 1.4rem); max-width: none; height: auto; border-radius: .6rem; background: #f1f5f9; }
         .rb small { font-weight: 500; color: #64748b; font-size: .78rem; }
         .rpsum { display: block; width: 100%; text-align: left; font: inherit; font-size: .88rem; margin-top: .7rem; padding: .7rem .8rem; border: 1.5px dashed #f97316; border-radius: .9rem; background: #fff7ed; color: #334155; cursor: pointer; white-space: pre-line; }
         .rpsum b { color: #9a3412; }
@@ -229,7 +231,21 @@
                 <span class="lbl2" id="mv_l0">งานที่ต้องการ</span>
                 <div class="rb" role="radiogroup" aria-labelledby="mv_l0">
                     <label><input type="radio" name="mv_job" value="ย้ายแอร์" checked>🚚 ย้ายแอร์<small>ถอดจากจุดเดิม ไปติดจุดใหม่</small></label>
-                    <label><input type="radio" name="mv_job" value="ติดตั้งแอร์ (มีเครื่องแล้ว)">📦 ติดตั้งแอร์<small>มีเครื่องแล้ว ให้ช่างไปติด</small></label>
+                    <label><input type="radio" name="mv_job" value="ติดตั้งแอร์ใหม่แกะกล่อง">📦 ติดตั้งแอร์ใหม่<small>แกะกล่อง ยังไม่เคยติด</small></label>
+                    <label><input type="radio" name="mv_job" value="ติดตั้งแอร์ที่ถอดมาแล้ว">🔁 ติดตั้งแอร์ที่ถอดมาแล้ว<small>เคยใช้ ถอดมาเก็บไว้</small></label>
+                </div>
+                <div id="mv_used" hidden>
+                    <span class="lbl2">แอร์ที่ถอดมา เก็บอะไรมาด้วยบ้าง</span>
+                    <label class="ck"><input type="checkbox" id="mv_lock"> ช่างผู้ชำนาญถอดให้ และล็อกน้ำยาไว้</label>
+                    <label class="ck"><input type="checkbox" id="mv_pipe"> เก็บท่อทองแดงและอุปกรณ์มาด้วย</label>
+                    <span class="lbl2" id="mv_l4">น้ำยาแอร์ (ดูได้ที่ป้ายข้างคอยล์ร้อน)</span>
+                    <div class="rb" role="radiogroup" aria-labelledby="mv_l4">
+                        <label><input type="radio" name="mv_gas" value="R410A">R410A<small>รุ่นเก่า</small></label>
+                        <label><input type="radio" name="mv_gas" value="R32">R32<small>รุ่นใหม่</small></label>
+                        <label><input type="radio" name="mv_gas" value="น้ำยาไม่แน่ใจ">ไม่แน่ใจ</label>
+                    </div>
+                    <p class="okmsg" id="mv_okmsg" hidden>✅ อุปกรณ์ที่เก็บมาด้วย ไม่มีค่าใช้จ่ายเพิ่มเติม</p>
+                    <p class="warnmsg">⚠️ ถ้าไม่ได้เก็บอุปกรณ์มา น้ำยาไม่ได้ล็อกไว้ หรือของเดิมไม่พอ อาจมีค่าใช้จ่ายเพิ่ม (คิดตามจริง)<br>• เติมน้ำยา R410A (รุ่นเก่า) 800 บาท<br>• เติมน้ำยา R32 หรือรุ่นใหม่กว่า ประมาณ 1,200 บาท<br>• ท่อทองแดง เมตรละ 400 บาท</p>
                 </div>
                 <span class="lbl2" id="mv_l1">แอร์ของคุณเป็นแบบไหน</span>
                 <div class="rb" role="radiogroup" aria-labelledby="mv_l1">
@@ -378,7 +394,9 @@
             var job = radio('mv_job'), mv = job === 'ย้ายแอร์', to = radio('mv_to'), fl = radio('mv_floor');
             var toTxt = to === 'ที่อื่น' ? 'ที่อื่น' + (val('mv_toaddr') ? ' ' + val('mv_toaddr') : '') : to;
             var dest = [toTxt, fl].filter(Boolean).join(' · ');
+            var used = job === 'ติดตั้งแอร์ที่ถอดมาแล้ว';
             return ['🛠️ ' + [job, radio('mv_ac')].filter(Boolean).join(' · '),
+                used && '🔩 เครื่องที่ถอดมา: ' + [$('mv_lock').checked ? 'ล็อกน้ำยาแล้ว' : 'ไม่ได้ล็อกน้ำยา/ไม่แน่ใจ', $('mv_pipe').checked ? 'มีท่อทองแดง+อุปกรณ์' : 'ไม่มีท่อทองแดง/ไม่แน่ใจ', radio('mv_gas')].filter(Boolean).join(' · '),
                 mv && val('mv_from') && '📤 ถอดจาก: ' + val('mv_from'),
                 dest && '📥 ติดที่: ' + dest,
                 mv && $('mv_far').checked && '📏 จุดใหม่เดินท่อไกลกว่าเดิม'];
@@ -397,6 +415,8 @@
             var mv = radio('mv_job') === 'ย้ายแอร์';
             $('mv_fromwrap').hidden = !mv; $('mv_farwrap').hidden = !mv;
             $('mv_toaddrwrap').hidden = radio('mv_to') !== 'ที่อื่น';
+            $('mv_used').hidden = radio('mv_job') !== 'ติดตั้งแอร์ที่ถอดมาแล้ว';
+            $('mv_okmsg').hidden = !($('mv_lock').checked || $('mv_pipe').checked);
         }
         ['mv', 'hm'].forEach(function (id) { $(id).addEventListener('input', function () { syncMove(); update(); }); $(id).addEventListener('change', function () { syncMove(); update(); }); });
         syncMove();
