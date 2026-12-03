@@ -48,6 +48,25 @@
         .q { font-weight: 800; color: #0f172a; font-size: 1rem; display: flex; align-items: center; gap: .45rem; }
         .q i { font-style: normal; background: #0369a1; color: #fff; width: 1.5rem; height: 1.5rem; border-radius: 50%; display: inline-grid; place-items: center; font-size: .8rem; flex: none; }
         .hint { font-size: .78rem; color: #64748b; margin-top: .15rem; }
+        .pick { display: flex; flex-wrap: wrap; gap: .1rem 1rem; margin-top: .5rem; }
+        .pick label, .svl label { display: flex; align-items: center; gap: .45rem; font-size: .93rem; min-height: 2.4rem; cursor: pointer; }
+        .pick input[type="radio"], .svl input[type="checkbox"] { width: 1.2rem; height: 1.2rem; padding: 0; flex: none; accent-color: #0369a1; }
+        .pick input[type="time"] { width: auto; padding: .3rem .5rem; font-size: .95rem; }
+        .svl { margin-top: .4rem; }
+        .pick i, .svl i { font-style: normal; }
+        .pick label { gap: .3rem; }
+        .svl > div { display: flex; align-items: center; gap: .5rem; border-bottom: 1px solid #f1f5f9; }
+        .svl label { flex: 1; min-width: 0; }
+        .svl small { margin-left: auto; font-weight: 400; font-size: .76rem; color: #64748b; text-align: right; }
+        .svl > div { flex-wrap: wrap; row-gap: .2rem; padding-bottom: .15rem; }
+        .svl > div > label { flex: 1 1 11rem; }
+        .svl .sdet { margin-left: auto; }
+        .svl input:checked ~ small { display: none; }
+        .qty { display: inline-flex; align-items: center; gap: .25rem; margin-left: auto; }
+        .qty button { font: inherit; font-size: 1.05rem; font-weight: 800; width: 2rem; height: 2rem; border-radius: .6rem; border: 1.5px solid #cbd5e1; background: #fff; color: #0369a1; cursor: pointer; }
+        .qty output { min-width: 1.4rem; text-align: center; font-weight: 800; }
+        .qty small { font-size: .75rem; color: #64748b; }
+        .sdet { font: inherit; font-size: .78rem; font-weight: 700; color: #9a3412; background: #fff7ed; border: 1.5px dashed #f97316; border-radius: 999px; padding: .25rem .6rem; min-height: 2rem; cursor: pointer; white-space: nowrap; }
         .days { display: flex; gap: .5rem; overflow-x: auto; padding: .7rem .1rem .4rem; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
         .chip { font: inherit; cursor: pointer; border: 1.5px solid #cbd5e1; background: #fff; border-radius: .9rem; color: #334155; }
         .chip[aria-pressed="true"] { border-color: #0369a1; background: #0369a1; color: #fff; }
@@ -79,8 +98,6 @@
         .rb input { position: absolute; top: .55rem; right: .55rem; width: 1.15rem; height: 1.15rem; accent-color: #0369a1; }
         .rb img { width: calc(100% + 1.4rem); max-width: none; height: auto; border-radius: .6rem; background: #f1f5f9; }
         .rb small { font-weight: 500; color: #64748b; font-size: .78rem; }
-        .rpsum { display: block; width: 100%; text-align: left; font: inherit; font-size: .88rem; margin-top: .7rem; padding: .7rem .8rem; border: 1.5px dashed #f97316; border-radius: .9rem; background: #fff7ed; color: #334155; cursor: pointer; white-space: pre-line; }
-        .rpsum b { color: #9a3412; }
         .rp h3 { font-size: .95rem; font-weight: 800; color: #9a3412; margin: 0; }
         .rp .lbl2 { display: block; font-weight: 700; font-size: .85rem; color: #334155; margin-top: .8rem; }
         .rp .chip { padding: .55rem .7rem; font-size: .88rem; font-weight: 700; text-align: left; }
@@ -100,12 +117,17 @@
         .info { margin-top: 1rem; font-size: .84rem; color: #475569; display: grid; gap: .35rem; }
         .locbox { display: grid; gap: .45rem; }
         .locbox .lbl { font-weight: 700; font-size: .88rem; color: #334155; }
+        .locbox.pre > .lbl, .locbox.pre > #pin, .locbox.pre > #pinmsg, .locbox.pre > .zsel, .locbox.pre > .zlink { display: none; }
+        .locbox.pre > #zbox { order: -1; }
+        .zhead { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; margin-bottom: .35rem; }
+        .zhead button { margin-left: auto; border: 1.5px solid #cbd5e1; background: #fff; color: #1e3a8a; font: inherit; font-size: .8rem; font-weight: 700; border-radius: 999px; padding: .3rem .8rem; min-height: 2rem; cursor: pointer; }
         .pin { font: inherit; font-weight: 800; font-size: .95rem; padding: .7rem; border-radius: .8rem; border: 1.5px dashed #0369a1; background: #f0f9ff; color: #0369a1; cursor: pointer; }
         .pin.ok { border-style: solid; background: #eff6ff; border-color: #1e3a8a; color: #1e3a8a; }
         .pinmsg { font-size: .8rem; color: #475569; }
         .pinmsg a { color: #2563eb; font-weight: 700; }
         .foot { text-align: center; font-size: .75rem; color: #94a3b8; padding: 1.5rem 1rem 2.5rem; border-top: 1px solid #e2e8f0; background: #fff; }
         .foot a { color: #2563eb; font-weight: 700; text-decoration: none; }
+        [hidden] { display: none !important; }
         .zbox { border-radius: .9rem; padding: .75rem .85rem; font-size: .88rem; color: #334155; border: 1.5px solid #e2e8f0; background: #f8fafc; display: grid; gap: .4rem; }
         .zbox.p { background: #fdf2f8; border-color: #f9a8d4; } .zbox.b { background: #eff6ff; border-color: #93c5fd; } .zbox.r { background: #fef2f2; border-color: #fca5a5; }
         .zbox b { color: #0f172a; } .zbox label { display: flex; gap: .45rem; align-items: flex-start; font-weight: 600; font-size: .86rem; }
@@ -175,31 +197,55 @@
     <p style="max-width:40rem;margin:.6rem auto 0;padding:0 1rem;text-align:center"><a href="service_family.html" style="display:inline-block;background:#fff7ed;border:1.5px solid #fdba74;color:#9a3412;font-weight:800;font-size:.9rem;border-radius:999px;padding:.5rem 1rem;text-decoration:none">👨‍👩‍👧 จองให้คุณพ่อคุณแม่ที่บ้าน (ลูกหลานจองและโอนแทน) →</a></p>
     <main class="wrap">
         <div class="card">
-            <h2 class="q"><i>1</i> วันที่สะดวก</h2>
+            <h2 class="q"><i>1</i> สถานที่</h2>
+            <div class="row">
+                <div class="locbox">
+                    <span class="lbl">ปักหมุด หรือเลือกตำบล</span>
+                    <button type="button" class="pin" id="pin">📍 ปักหมุดตำแหน่งที่อยู่ตอนนี้</button>
+                    <p class="pinmsg" id="pinmsg" hidden></p>
+                    <label class="zsel">ตำบล<select id="f_zone"><option value="">— เลือกตำบล (ช่วยคำนวณค่าเดินทาง) —</option><option value="p|หมู่บ้านรอบ มทส.">หมู่บ้านรอบ มทส. / ใกล้ร้าน</option><optgroup label="≤20 กม. (ชมพู)"><option value="p|ต.สุรนารี">ต.สุรนารี</option><option value="p|ต.ไชยมงคล">ต.ไชยมงคล</option><option value="p|ต.โคกกรวด">ต.โคกกรวด</option><option value="p|ต.หนองบัวศาลา">ต.หนองบัวศาลา</option><option value="p|ต.โพธิ์กลาง">ต.โพธิ์กลาง</option><option value="p|ต.หมื่นไวย">ต.หมื่นไวย</option><option value="p|ต.ในเมือง">ต.ในเมือง</option><option value="p|ต.ธงชัยเหนือ">ต.ธงชัยเหนือ</option><option value="p|ต.บ้านใหม่">ต.บ้านใหม่</option><option value="p|ต.บ้านเกาะ">ต.บ้านเกาะ</option><option value="p|ต.หัวทะเล">ต.หัวทะเล</option><option value="p|ต.หนองกระทุ่ม">ต.หนองกระทุ่ม</option></optgroup><optgroup label="≤30 กม. (ฟ้า)"><option value="b|ต.จอหอ">ต.จอหอ</option><option value="b|ต.พุดซา">ต.พุดซา</option><option value="b|ต.สีมุม">ต.สีมุม</option><option value="b|ต.มะเริง">ต.มะเริง</option><option value="b|ต.ขามทะเลสอ">ต.ขามทะเลสอ</option></optgroup><optgroup label="30++ กม. (แดง)"><option value="r|ต.ด่านเกวียน">ต.ด่านเกวียน</option><option value="r|ต.พะเนา">ต.พะเนา</option><option value="r|ต.เมืองปัก">ต.เมืองปัก</option><option value="r|ต.บึงอ้อ">ต.บึงอ้อ</option><option value="r|ต.บ้านโพธิ์">ต.บ้านโพธิ์</option><option value="r|ต.ท่าอ่าง">ต.ท่าอ่าง</option><option value="r|ต.โคกสูง">ต.โคกสูง</option><option value="r|ต.หนองไข่น้ำ">ต.หนองไข่น้ำ</option><option value="r|ต.สะแกราช">ต.สะแกราช</option></optgroup><option value="?|ไม่แน่ใจ">ไม่แน่ใจ / ไม่อยู่ในรายการ</option></select></label>
+                    <div class="zbox" id="zbox" role="status" hidden></div>
+                    <p class="pinmsg zlink"><a href="service_area.html">ดูพื้นที่บริการและค่าเดินทางทั้งหมด</a></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 class="q"><i>2</i> วันที่สะดวก</h2>
             <p class="hint">เลื่อนซ้าย-ขวาเพื่อดูวันอื่น</p>
             <div class="days" id="days" role="group" aria-label="เลือกวัน"></div>
         </div>
 
         <div class="card">
-            <h2 class="q"><i>2</i> ช่วงเวลา</h2>
-            <div class="grid" id="slots" role="group" aria-label="เลือกช่วงเวลา">
-                <button type="button" class="chip opt" aria-pressed="false" data-v="ช่วงเช้า (8:00–12:00)">🌤️ ช่วงเช้า<small>8:00–12:00</small></button>
-                <button type="button" class="chip opt" aria-pressed="false" data-v="ช่วงบ่าย (13:00–17:00)">☀️ ช่วงบ่าย<small>13:00–17:00</small></button>
-                <button type="button" class="chip opt" aria-pressed="false" data-v="เวลาไหนก็ได้ ให้ร้านจัดให้">👌 เวลาไหนก็ได้<small>ให้ร้านจัดคิวให้</small></button>
+            <h2 class="q"><i>3</i> ข้อมูลติดต่อ</h2>
+            <div class="row">
+                <label>ชื่อ<input id="f_name" autocomplete="name" placeholder="เช่น คุณแอน"></label>
+                <label>เบอร์โทร<input id="f_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="ไม่บังคับ"></label>
+                <label><span id="loclbl">บ้านเลขที่ / จุดสังเกต</span><input id="f_loc" placeholder="เช่น หอ... ประตู 4 มทส. / หมู่บ้าน..."></label>
             </div>
         </div>
 
         <div class="card">
-            <h2 class="q"><i>3</i> ต้องการบริการ</h2>
-            <div class="grid" id="svc" role="group" aria-label="เลือกบริการ">
-                <button type="button" class="chip opt" aria-pressed="false" data-k="wall" data-v="ล้างแอร์ผนัง">🧼 ล้างแอร์ผนัง<small>เริ่ม 500 บาท</small></button>
-                <button type="button" class="chip opt" aria-pressed="false" data-k="ceiling" data-v="ล้างแอร์แขวนใต้ฝ้า">🧼 ล้างแอร์แขวนใต้ฝ้า<small>800 บาท</small></button>
-                <button type="button" class="chip opt" aria-pressed="false" data-k="cassette" data-v="ล้างแอร์สี่ทิศทาง / ตู้ตั้ง Package">🧼 ล้างแอร์สี่ทิศทาง / ตู้ตั้ง Package<small>1,500 บาท · 3 ชุดขึ้นไป 1,200</small></button>
-                <button type="button" class="chip opt" aria-pressed="false" data-k="repair" data-v="ซ่อมแอร์ / ตรวจเช็กอาการ">🔧 ซ่อมแอร์ / เช็กอาการ<small>ไม่เย็น น้ำหยด เสียงดัง</small></button>
-                <button type="button" class="chip opt" aria-pressed="false" data-k="remove" data-v="ถอดแอร์">📦 ถอดแอร์<small>ผนัง 600 · แขวน 800 บาท</small></button>
-                <button type="button" class="chip opt" aria-pressed="false" data-k="install" data-v="ติดตั้ง / ย้ายแอร์">🛠️ ติดตั้ง / ย้ายแอร์<small>เริ่ม 2,500 บาท</small></button>
-                <button type="button" class="chip opt" aria-pressed="false" data-k="sell" data-v="ขายแอร์เก่า (รับซื้อถึงบ้าน)">♻️ ขายแอร์เก่า<small>รับซื้อถึงบ้าน</small></button>
-                <button type="button" class="chip opt" aria-pressed="false" data-k="other" data-v="งานช่างอื่น ๆ (ประปา ไฟฟ้า ประตู)">🏠 งานช่างอื่น ๆ<small>ประปา ไฟฟ้า ประตู</small></button>
+            <h2 class="q"><i>4</i> ช่วงเวลา</h2>
+            <div class="pick" id="slots" role="radiogroup" aria-label="เลือกช่วงเวลา">
+                <label><input type="radio" name="slot" value="ช่วงเช้า (8:00–12:00)"><i aria-hidden="true">🌤️</i>เช้า 8–12 น.</label>
+                <label><input type="radio" name="slot" value="ช่วงบ่าย (13:00–17:00)"><i aria-hidden="true">☀️</i>บ่าย 13–17 น.</label>
+                <label><input type="radio" name="slot" value="เวลาไหนก็ได้ ให้ร้านจัดให้"><i aria-hidden="true">👌</i>เวลาไหนก็ได้</label>
+                <label><input type="radio" name="slot" value="t" id="slot_t"><i aria-hidden="true">⏰</i>ระบุเวลาเอง<input type="time" id="f_time" min="08:00" max="17:00" step="900" aria-label="เวลาที่ต้องการ ระหว่าง 8:00 ถึง 17:00"></label>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 class="q"><i>5</i> ต้องการบริการ <small style="font-weight:400;color:#64748b">(เลือกได้มากกว่า 1)</small></h2>
+            <div class="svl" id="svc" role="group" aria-label="เลือกบริการ เลือกได้มากกว่า 1 อย่าง">
+                <div><label><input type="checkbox" data-k="wall" value="ล้างแอร์ผนัง"><span><i aria-hidden="true">🧼</i> ล้างแอร์ผนัง</span><small>เริ่ม 500 บาท</small></label><span class="qty" hidden><button type="button" class="qm" aria-label="ลดจำนวน">−</button><output>1</output><button type="button" class="qp" aria-label="เพิ่มจำนวน">+</button><small>เครื่อง</small></span></div>
+                <div><label><input type="checkbox" data-k="ceiling" value="ล้างแอร์แขวนใต้ฝ้า"><span><i aria-hidden="true">🧼</i> ล้างแอร์แขวนใต้ฝ้า</span><small>800 บาท</small></label><span class="qty" hidden><button type="button" class="qm" aria-label="ลดจำนวน">−</button><output>1</output><button type="button" class="qp" aria-label="เพิ่มจำนวน">+</button><small>เครื่อง</small></span></div>
+                <div><label><input type="checkbox" data-k="cassette" value="ล้างแอร์สี่ทิศทาง / ตู้ตั้ง Package"><span><i aria-hidden="true">🧼</i> ล้างแอร์สี่ทิศทาง / ตู้ตั้ง Package</span><small>1,500 บาท · 3 ชุดขึ้นไป 1,200</small></label><span class="qty" hidden><button type="button" class="qm" aria-label="ลดจำนวน">−</button><output>1</output><button type="button" class="qp" aria-label="เพิ่มจำนวน">+</button><small>เครื่อง</small></span></div>
+                <div><label><input type="checkbox" data-k="repair" value="ซ่อมแอร์ / ตรวจเช็กอาการ" data-d="rp"><span><i aria-hidden="true">🔧</i> ซ่อมแอร์ / เช็กอาการ</span><small>ไม่เย็น น้ำหยด เสียงดัง</small></label><span class="qty" hidden><button type="button" class="qm" aria-label="ลดจำนวน">−</button><output>1</output><button type="button" class="qp" aria-label="เพิ่มจำนวน">+</button><small>เครื่อง</small></span><button type="button" class="sdet" data-d="rp" hidden>✏️ รายละเอียด</button></div>
+                <div><label><input type="checkbox" data-k="remove" value="ถอดแอร์"><span><i aria-hidden="true">📦</i> ถอดแอร์</span><small>ผนัง 600 · แขวน 800 บาท</small></label><span class="qty" hidden><button type="button" class="qm" aria-label="ลดจำนวน">−</button><output>1</output><button type="button" class="qp" aria-label="เพิ่มจำนวน">+</button><small>เครื่อง</small></span></div>
+                <div><label><input type="checkbox" data-k="install" value="ติดตั้ง / ย้ายแอร์" data-d="mv"><span><i aria-hidden="true">🛠️</i> ติดตั้ง / ย้ายแอร์</span><small>เริ่ม 2,500 บาท</small></label><span class="qty" hidden><button type="button" class="qm" aria-label="ลดจำนวน">−</button><output>1</output><button type="button" class="qp" aria-label="เพิ่มจำนวน">+</button><small>เครื่อง</small></span><button type="button" class="sdet" data-d="mv" hidden>✏️ รายละเอียด</button></div>
+                <div><label><input type="checkbox" data-k="sell" value="ขายแอร์เก่า (รับซื้อถึงบ้าน)"><span><i aria-hidden="true">♻️</i> ขายแอร์เก่า</span><small>รับซื้อถึงบ้าน</small></label><span class="qty" hidden><button type="button" class="qm" aria-label="ลดจำนวน">−</button><output>1</output><button type="button" class="qp" aria-label="เพิ่มจำนวน">+</button><small>เครื่อง</small></span></div>
+                <div><label><input type="checkbox" data-k="other" value="งานช่างอื่น ๆ (ประปา ไฟฟ้า ประตู)" data-d="hm"><span><i aria-hidden="true">🏠</i> งานช่างอื่น ๆ</span><small>ประปา ไฟฟ้า ประตู</small></label><button type="button" class="sdet" data-d="hm" hidden>✏️ รายละเอียด</button></div>
             </div>
             <dialog class="rp" id="rp" aria-labelledby="rp_h">
                 <button type="button" class="rpx" aria-label="ปิด">✕</button>
@@ -273,7 +319,7 @@
                     <p class="note">• ติดตั้งระยะปกติ (ออกหลังชนหลัง) เพิ่ม 1,000 บาท<br>• ระยะยาวกว่านั้น คิดตามจริง 2 เส้นแรก 1,000 บาท เส้นต่อไปเส้นละ 300 บาท</p>
                 </div>
                 <label class="ck" id="mv_farwrap"><input type="checkbox" id="mv_far"> จุดใหม่ต้องเดินท่อไกลกว่าจุดเดิม</label>
-                <p class="note">📍 ที่อยู่หรือหมุดในขั้นที่ 4 ให้ใส่จุดที่ช่างต้องไปถึงก่อน (จุดที่ถอดแอร์)</p>
+                <p class="note">📍 หมุดในขั้นที่ 1 ให้ใส่จุดที่ช่างต้องไปถึงก่อน (จุดที่ถอดแอร์)</p>
                 <div class="rpf"><p class="rperr" style="color:#64748b;font-weight:600">ไม่ทราบข้อไหน ข้ามได้เลย</p><button type="button" class="rpok">👍 OK บันทึก</button></div>
             </dialog>
             <dialog class="rp" id="hm" aria-labelledby="hm_h">
@@ -293,31 +339,10 @@
                 <label class="lbl2">อยากให้ช่างทำอะไร (พิมพ์เพิ่มได้)<textarea id="hm_txt" placeholder="เช่น ก๊อกในห้องน้ำชั้น 2 น้ำซึม / ติดราวผ้าม่าน 2 จุด"></textarea></label>
                 <div class="rpf"><p class="rperr" style="color:#64748b;font-weight:600">ส่งรูปจุดที่ต้องการให้ทำในแชท LINE ได้ ช่างจะประเมินให้</p><button type="button" class="rpok">👍 OK บันทึก</button></div>
             </dialog>
-            <button type="button" class="rpsum" id="rp_sum" aria-label="บอกหรือแก้ไขอาการแอร์" hidden></button>
-            <div class="step"><span style="font-weight:700;font-size:.9rem;color:#334155">จำนวนเครื่อง</span>
-                <button type="button" id="minus" aria-label="ลดจำนวน">−</button><output id="units">1</output><button type="button" id="plus" aria-label="เพิ่มจำนวน">+</button>
-            </div>
+            <label style="margin-top:.7rem">บริการอื่น ๆ หรือสิ่งที่อยากแจ้งช่างเพิ่มเติม<textarea id="f_note" placeholder="ไม่บังคับ เช่น งานอื่นที่ไม่มีในรายการ ชั้นที่ ที่จอดรถ" style="min-height:3.2rem"></textarea></label>
         </div>
 
-        <div class="card">
-            <h2 class="q"><i>4</i> ข้อมูลติดต่อ</h2>
-            <div class="row">
-                <label>ชื่อ<input id="f_name" autocomplete="name" placeholder="เช่น คุณแอน"></label>
-                <label>เบอร์โทร<input id="f_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="ไม่บังคับ"></label>
-                <div class="locbox">
-                    <span class="lbl">สถานที่ (เลือกอย่างใดอย่างหนึ่ง หรือทั้งสองอย่าง)</span>
-                    <button type="button" class="pin" id="pin">📍 ปักหมุดตำแหน่งที่อยู่ตอนนี้</button>
-                    <p class="pinmsg" id="pinmsg" hidden></p>
-                    <label>หรือพิมพ์ที่อยู่คร่าว ๆ<input id="f_loc" placeholder="เช่น หอ... ประตู 4 มทส. / หมู่บ้าน..."></label>
-                    <label>ตำบล<select id="f_zone"><option value="">— เลือกตำบล (ช่วยคำนวณค่าเดินทาง) —</option><option value="p|หมู่บ้านรอบ มทส.">หมู่บ้านรอบ มทส. / ใกล้ร้าน</option><optgroup label="≤20 กม. (ชมพู)"><option value="p|ต.สุรนารี">ต.สุรนารี</option><option value="p|ต.ไชยมงคล">ต.ไชยมงคล</option><option value="p|ต.โคกกรวด">ต.โคกกรวด</option><option value="p|ต.หนองบัวศาลา">ต.หนองบัวศาลา</option><option value="p|ต.โพธิ์กลาง">ต.โพธิ์กลาง</option><option value="p|ต.หมื่นไวย">ต.หมื่นไวย</option><option value="p|ต.ในเมือง">ต.ในเมือง</option><option value="p|ต.ธงชัยเหนือ">ต.ธงชัยเหนือ</option><option value="p|ต.บ้านใหม่">ต.บ้านใหม่</option><option value="p|ต.บ้านเกาะ">ต.บ้านเกาะ</option><option value="p|ต.หัวทะเล">ต.หัวทะเล</option><option value="p|ต.หนองกระทุ่ม">ต.หนองกระทุ่ม</option></optgroup><optgroup label="≤30 กม. (ฟ้า)"><option value="b|ต.จอหอ">ต.จอหอ</option><option value="b|ต.พุดซา">ต.พุดซา</option><option value="b|ต.สีมุม">ต.สีมุม</option><option value="b|ต.มะเริง">ต.มะเริง</option><option value="b|ต.ขามทะเลสอ">ต.ขามทะเลสอ</option></optgroup><optgroup label="30++ กม. (แดง)"><option value="r|ต.ด่านเกวียน">ต.ด่านเกวียน</option><option value="r|ต.พะเนา">ต.พะเนา</option><option value="r|ต.เมืองปัก">ต.เมืองปัก</option><option value="r|ต.บึงอ้อ">ต.บึงอ้อ</option><option value="r|ต.บ้านโพธิ์">ต.บ้านโพธิ์</option><option value="r|ต.ท่าอ่าง">ต.ท่าอ่าง</option><option value="r|ต.โคกสูง">ต.โคกสูง</option><option value="r|ต.หนองไข่น้ำ">ต.หนองไข่น้ำ</option><option value="r|ต.สะแกราช">ต.สะแกราช</option></optgroup><option value="?|ไม่แน่ใจ">ไม่แน่ใจ / ไม่อยู่ในรายการ</option></select></label>
-                    <div class="zbox" id="zbox" role="status" hidden></div>
-                    <p class="pinmsg"><a href="service_area.html">ดูพื้นที่บริการและค่าเดินทางทั้งหมด</a></p>
-                </div>
-                <label>รายละเอียดเพิ่มเติม<textarea id="f_note" placeholder="ไม่บังคับ เช่น อาการแอร์ ชั้นที่ ที่จอดรถ"></textarea></label>
-            </div>
-        </div>
-
-        <p class="q" style="margin-top:1rem"><i>5</i> ตรวจข้อความก่อนส่ง</p>
+        <p class="q" style="margin-top:1rem"><i>6</i> ตรวจข้อความก่อนส่ง</p>
         <div class="sum" id="sum"></div>
         <a class="send" id="send" href="https://lin.ee/Vvo5Bdw" target="_blank" rel="noopener" aria-disabled="true">💬 ส่งขอคิวทาง LINE</a>
         <p class="err" id="err" hidden></p>
@@ -371,7 +396,32 @@
                 state[key] = btn.dataset.v; update();
             });
         }
-        single('days', 'day'); single('slots', 'slot'); single('svc', 'svc');
+        single('days', 'day');
+        function pickSlot() {
+            var r = $('slots').querySelector('input[name="slot"]:checked'), t = $('f_time').value;
+            state.slot = !r ? '' : r.value !== 't' ? r.value : t ? 'ประมาณ ' + t + ' น.' : '';
+            update();
+        }
+        $('slots').addEventListener('change', pickSlot);
+        $('f_time').addEventListener('input', function () { $('slot_t').checked = true; pickSlot(); });
+        function pickSvc() {
+            var on = $('svc').querySelectorAll('input:checked');
+            state.items = [].map.call(on, function (i) {
+                var q = i.closest('div').querySelector('.qty output');
+                return { v: i.value, n: q ? +q.textContent : 0, clean: /ล้างแอร์/.test(i.value) };
+            });
+            state.svc = state.items.map(function (x) { return x.v; }).join(', ');
+            state.units = state.items.reduce(function (a, x) { return a + (x.clean ? x.n : 0); }, 0);
+            [].forEach.call($('svc').querySelectorAll('.qty'), function (q) { q.hidden = !q.closest('div').querySelector('input').checked; });
+            [].forEach.call($('svc').querySelectorAll('.sdet'), function (b) { b.hidden = !$('svc').querySelector('input[data-d="' + b.dataset.d + '"]').checked; });
+            update();
+        }
+        $('svc').addEventListener('change', function (e) { pickSvc(); if (e.target.checked && e.target.dataset.d) openDlg(e.target.dataset.d); });
+        $('svc').addEventListener('click', function (e) {
+            var b = e.target.closest('.sdet'); if (b) openDlg(b.dataset.d);
+            var q = e.target.closest('.qm,.qp');
+            if (q) { var o = q.parentNode.querySelector('output'); o.textContent = Math.max(1, Math.min(50, +o.textContent + (q.classList.contains('qp') ? 1 : -1))); pickSvc(); }
+        });
         // รายละเอียดงานซ่อม
         function isRepair() { return /ซ่อมแอร์/.test(state.svc || ''); }
         function syms() {
@@ -429,18 +479,13 @@
         ['mv', 'hm'].forEach(function (id) { $(id).addEventListener('input', function () { syncMove(); update(); }); $(id).addEventListener('change', function () { syncMove(); update(); }); });
         syncMove();
         // หน้าต่างเด้ง
-        function curDlg() { return isRepair() ? $('rp') : isMove() ? $('mv') : isOther() ? $('hm') : null; }
-        function openDlg() { var d = curDlg(); if (!d || d.open) return; if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
+        function openDlg(id) { var d = $(id); if (!d || d.open) return; if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
         function closeDlg(d) { if (d.close) d.close(); else d.removeAttribute('open'); }
-        $('svc').addEventListener('click', function (e) { if (e.target.closest('[data-k="repair"],[data-k="install"],[data-k="other"]')) openDlg(); });
-        $('rp_sum').onclick = openDlg;
         [].forEach.call(document.querySelectorAll('dialog.rp'), function (d) {
             d.querySelector('.rpx').onclick = function () { closeDlg(d); };
-            d.querySelector('.rpok').onclick = function () { closeDlg(d); var c = $('f_name').closest('.card'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+            d.querySelector('.rpok').onclick = function () { closeDlg(d); };
             d.addEventListener('click', function (e) { if (e.target === d) closeDlg(d); });
         });
-        $('minus').onclick = function () { state.units = Math.max(1, state.units - 1); update(); };
-        $('plus').onclick = function () { state.units = Math.min(50, state.units + 1); update(); };
         ['f_name', 'f_phone', 'f_loc', 'f_note'].forEach(function (id) { $(id).addEventListener('input', update); });
 
         // ===== โซนค่าเดินทาง (ชมพู/ฟ้า/แดง) =====
@@ -454,20 +499,45 @@
         function isClean() { return /ล้างแอร์/.test(state.svc || ''); }
         function freeByUnits() { return state.zone === 'b' && isClean() && state.units >= 3; }
         var FEE = { b: 200, r: 500 }, ZN = { p: 'โซนชมพู', b: 'โซนฟ้า', r: 'โซนแดง' };
-        function renderZone() {
+        function showP() { return !state.svc || isClean(); }
+        function zoneBody() {
             var z = state.zone, box = $('zbox');
             if (!z) { box.hidden = true; return; }
             box.hidden = false; box.className = 'zbox ' + (z === '?' ? '' : z);
             if (z === '?') { box.innerHTML = 'ร้านจะเช็กระยะทางและแจ้งค่าเดินทาง (ถ้ามี) ให้ทราบก่อนยืนยันคิวค่ะ'; return; }
             var dist = state.zkm ? ' (ประมาณ ' + state.zkm + ' กม.)' : '';
-            if (z === 'p') { box.innerHTML = '<span class="zc p">≤20</span><b>อยู่ในพื้นที่ใกล้ร้าน ไม่มีค่าเดินทาง</b>' + dist + (isClean() ? '<span>ล้าง 3 ชุดขึ้นไปได้โปรลดราคา (ผนัง 400 แขวน 700 สี่ทิศทาง/ตู้ตั้ง 1,200 บาท)</span>' : ''); return; }
+            if (z === 'p') { box.innerHTML = '<span class="zc p">≤20</span><b>อยู่ในพื้นที่ใกล้ร้าน ไม่มีค่าเดินทาง</b>' + dist + (showP() ? '<span>ล้างแอร์ ผนัง 500 · แขวน 800 · สี่ทิศทาง/ตู้ตั้ง 1,500 บาท</span><span>ล้าง 3 ชุดขึ้นไปได้โปรลดราคา ผนัง 400 · แขวน 700 · สี่ทิศทาง/ตู้ตั้ง 1,200 บาท</span>' : ''); return; }
             if (freeByUnits()) { box.innerHTML = (z === 'b' ? '<span class="zc b">≤30</span>' : '<span class="zc r">30++</span>') + '<b>' + ZN[z] + dist + ': ล้าง 3 ชุดขึ้นไป ฟรีค่าเดินทาง</b><span>คิดราคาปกติ (ผนัง 500 แขวน 800 สี่ทิศทาง/ตู้ตั้ง 1,500 บาท) ไม่ร่วมโปรโมชั่นส่วนลด</span>'; return; }
             box.innerHTML = (z === 'b' ? '<span class="zc b">≤30</span>' : '<span class="zc r">30++</span>') + '<b>' + ZN[z] + dist + ': ค่าเดินทาง ' + FEE[z] + ' บาท</b>' +
-                (isClean() ? '<span>' + (z === 'b' ? 'ล้าง 3 ชุดขึ้นไปฟรีค่าเดินทาง (ราคาปกติ ผนัง 500 แขวน 800 สี่ทิศทาง/ตู้ตั้ง 1,500 บาท)' : 'ล้างแอร์ราคาปกติ (ผนัง 500 แขวน 800 สี่ทิศทาง/ตู้ตั้ง 1,500 บาท) ไม่ร่วมโปรโมชั่นส่วนลด') + '</span>' : '') +
+                (showP() ? '<span>' + (z === 'b' ? 'ล้างแอร์ราคาปกติ ผนัง 500 · แขวน 800 · สี่ทิศทาง/ตู้ตั้ง 1,500 บาท</span><span>ล้าง 3 ชุดขึ้นไป ฟรีค่าเดินทาง · น้อยกว่า 3 ชุด ค่าเดินทาง 200 บาท' : 'ล้างแอร์ราคาปกติ ผนัง 500 · แขวน 800 · สี่ทิศทาง/ตู้ตั้ง 1,500 บาท</span><span>ไม่ร่วมโปรโมชั่นส่วนลด และมีค่าเดินทาง 500 บาททุกกรณี') + '</span>' : '') +
 (z === 'b' ? '<label><input type="radio" name="zw" value="0"' + (state.wait ? '' : ' checked') + '> จ่ายค่าเดินทาง ได้คิวตามวันที่เลือก</label>' +
                 '<label><input type="radio" name="zw" value="1"' + (state.wait ? ' checked' : '') + '> รอคิวพ่วงไปพร้อมบ้านอื่นในทิศเดียวกัน ไม่มีค่าเดินทาง (ร้านแจ้งวันให้ ระบุวันแน่นอนไม่ได้)</label>' : '');
 
             [].forEach.call(box.querySelectorAll('input[name="zw"]'), function (i) { i.onchange = function () { state.wait = i.value === '1'; update(); }; });
+        }
+        // ปักหมุดหรือเลือกพื้นที่แล้ว ยุบเหลือกล่องเดียว มีปุ่มเล็กไว้เปลี่ยน
+        function renderZone() {
+            zoneBody();
+            var mode = state.zone && state.pin ? 'pin' : state.zone && state.pre ? 'area' : '';
+            $('zbox').parentNode.classList.toggle('pre', !!mode);
+            $('loclbl').textContent = mode === 'pin' ? 'บ้านเลขที่ / จุดสังเกต (ไม่บังคับ)' : 'บ้านเลขที่ / จุดสังเกต';
+            if (!mode) return;
+            $('zbox').insertAdjacentHTML('afterbegin', '<div class="zhead"><b>✅ ' + (mode === 'pin' ? 'ปักหมุดแล้ว</b><a href="' + state.pin + '" target="_blank" rel="noopener">ดูแผนที่</a>' : state.pre + '</b>') +
+                '<button type="button" id="rezone">เปลี่ยน</button></div>');
+            $('rezone').onclick = function () {
+                state.pin = ''; state.pre = ''; state.zone = null; state.zkm = null; state.zname = ''; $('f_zone').value = '';
+                saveLoc(null); update();
+            };
+        }
+        // จำพื้นที่ไว้เฉพาะระหว่างเปิดเว็บรอบนี้ (ปิดเบราว์เซอร์หรือเกิน 2 ชม. ต้องเช็กใหม่) ใช้ร่วมกับหน้าพื้นที่บริการ
+        function saveLoc(o) { try { if (o) { o.t = Date.now(); sessionStorage.setItem('aa_loc', JSON.stringify(o)); } else sessionStorage.removeItem('aa_loc'); } catch (e) {} }
+        function setPin(lat, lon) {
+            state.pin = 'https://maps.google.com/?q=' + lat.toFixed(6) + ',' + lon.toFixed(6);
+            state.zkm = km(lat, lon); state.zone = state.zkm <= 20 ? 'p' : state.zkm <= 30 ? 'b' : 'r'; state.zname = ''; state.pre = '';
+        }
+        function setArea(value, place) {
+            var v = value.split('|');
+            state.zone = v[0]; state.zname = v[1] === 'ไม่แน่ใจ' ? '' : v[1]; state.zkm = null; state.pre = place || v[1];
         }
         function zoneLine() {
             var z = state.zone; if (!z) return '';
@@ -478,9 +548,8 @@
             return '🚗 ' + ZN[z] + ' · ' + where + (state.wait && z === 'b' ? 'ขอรอคิวพ่วง (ไม่มีค่าเดินทาง)' : 'รับทราบค่าเดินทาง ' + FEE[z] + ' บาท');
         }
         $('f_zone').addEventListener('change', function () {
-            var v = this.value.split('|');
-            if (!this.value) { if (!state.zkm) { state.zone = null; state.zname = ''; } }
-            else { state.zone = v[0]; state.zname = v[1] === 'ไม่แน่ใจ' ? '' : v[1]; state.zkm = null; }
+            if (this.value) { setArea(this.value); saveLoc({ tambon: this.value }); }
+            else { state.pre = ''; if (!state.pin) { state.zone = null; state.zname = ''; } }
             update();
         });
         $('pin').addEventListener('click', function () {
@@ -489,11 +558,8 @@
             if (!navigator.geolocation) { msg.textContent = 'เครื่องนี้ปักหมุดอัตโนมัติไม่ได้ กรุณาพิมพ์ที่อยู่ หรือส่งโลเคชันในแชท LINE แทน'; return; }
             btn.textContent = '⏳ กำลังหาตำแหน่ง...';
             navigator.geolocation.getCurrentPosition(function (p) {
-                var ll = p.coords.latitude.toFixed(6) + ',' + p.coords.longitude.toFixed(6);
-                state.pin = 'https://maps.google.com/?q=' + ll;
-                state.zkm = km(p.coords.latitude, p.coords.longitude); state.zone = state.zkm <= 20 ? 'p' : state.zkm <= 30 ? 'b' : 'r'; state.zname = '';
-                btn.textContent = '✅ ปักหมุดแล้ว (กดอีกครั้งเพื่อปักใหม่)'; btn.classList.add('ok');
-                msg.innerHTML = 'ตรวจตำแหน่งได้ที่ <a href="' + state.pin + '" target="_blank" rel="noopener">ดูบนแผนที่</a> · ถ้าตอนนี้ไม่ได้อยู่หน้างาน ให้พิมพ์ที่อยู่แทน';
+                setPin(p.coords.latitude, p.coords.longitude); saveLoc({ lat: p.coords.latitude, lon: p.coords.longitude });
+                btn.textContent = '📍 ปักหมุดตำแหน่งที่อยู่ตอนนี้'; msg.hidden = true;
                 update();
             }, function () {
                 btn.textContent = '📍 ปักหมุดตำแหน่งที่อยู่ตอนนี้';
@@ -505,7 +571,7 @@
             return [
                 'สวัสดีค่ะ/ครับ ขอคิวจากหน้าเว็บ 🙏',
                 '📅 ' + (state.day || '-') + ' · ' + (state.slot || '-'),
-                '🔧 ' + (state.svc || '-') + ' จำนวน ' + state.units + ' เครื่อง',
+                '🔧 ' + ((state.items || []).map(function (x) { return x.n ? x.v + ' จำนวน ' + x.n + ' เครื่อง' : x.v; }).join(', ') || '-'),
                 extraLines().join('\n'),
                 '👤 ' + (val('f_name') || '-') + (val('f_phone') ? ' · โทร ' + val('f_phone') : ''),
                 '📍 ' + (val('f_loc') || (state.pin ? 'ตามหมุด' : '-')),
@@ -521,12 +587,6 @@
             return m;
         }
         function update() {
-            $('units').textContent = state.units;
-            var rl = extraLines(), d = curDlg(), lab = isRepair() ? 'อาการแอร์' : isMove() ? 'รายละเอียดการติดตั้ง/ย้าย' : 'งานที่ต้องการ';
-            $('rp_sum').hidden = !d;
-            $('rp_sum').textContent = rl.length ? rl.join('\n') + '\n' : '';
-            var eb = document.createElement('b'); eb.textContent = rl.length ? '✏️ แก้ไข' + lab : '👉 กดเพื่อบอก' + lab + ' (ไม่บังคับ)'; $('rp_sum').appendChild(eb);
-            $('rp_sum').setAttribute('aria-label', 'บอกหรือแก้ไข' + lab);
             renderZone();
             $('sum').textContent = message();
             var ok = missing().length === 0;
@@ -540,15 +600,27 @@
             copy();
             this.href = 'https://line.me/R/oaMessage/@195qaimc/?' + encodeURIComponent(message());
             $('after').hidden = false;
-            if (window.gtag) gtag('event', 'booking_line', { service: state.svc, units: state.units });
+            if (window.gtag) gtag('event', 'booking_line', { service: state.svc, units: (state.items || []).reduce(function (a, x) { return a + x.n; }, 0) });
         });
+        // ใช้พื้นที่ที่ลูกค้าเคยเช็กหรือปักไว้ ไม่ต้องทำซ้ำ
+        try {
+            localStorage.removeItem('aa_loc');
+            var L = JSON.parse(sessionStorage.getItem('aa_loc') || 'null');
+            if (L && !(Date.now() - L.t < 72e5)) L = null; // เกิน 2 ชม. ให้เช็กใหม่
+            if (L && typeof L.lat === 'number' && typeof L.lon === 'number') setPin(L.lat, L.lon);
+            else if (L && L.tambon && [].some.call($('f_zone').options, function (o) { return o.value === L.tambon; })) {
+                $('f_zone').value = L.tambon;
+                var pl = L.place ? String(L.place).replace(/[<>&"]/g, '').slice(0, 60) : '';
+                if (pl) $('f_loc').value = pl;
+                setArea(L.tambon, pl);
+            }
+        } catch (e) {}
         $('copy').onclick = function () { copy(); this.textContent = '✅ คัดลอกแล้ว'; };
         // เลือกบริการ/จำนวนไว้ให้ล่วงหน้าจากลิงก์ เช่น booking.html?svc=wall&units=3
         try {
             var qs = new URLSearchParams(location.search), k = qs.get('svc'), u = parseInt(qs.get('units'), 10);
             var pb = k && $('svc').querySelector('[data-k="' + k + '"]');
-            if (pb) { pb.setAttribute('aria-pressed', 'true'); state.svc = pb.dataset.v; }
-            if (u > 0 && u <= 50) state.units = u;
+            if (pb) { pb.checked = true; if (u > 0 && u <= 50) { var po = pb.closest('div').querySelector('.qty output'); if (po) po.textContent = u; } pickSvc(); }
         } catch (e) {}
         update();
     })();

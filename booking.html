@@ -401,7 +401,7 @@
         $('f_time').addEventListener('input', function () { $('slot_t').checked = true; pickSlot(); });
         function pickSvc() {
             var on = $('svc').querySelectorAll('input:checked');
-            state.svc = [].map.call(on, function (i) { return i.value; }).join(' + ');
+            state.svc = [].map.call(on, function (i) { return i.value; }).join(', ');
             [].forEach.call($('svc').querySelectorAll('.sdet'), function (b) { b.hidden = !$('svc').querySelector('input[data-d="' + b.dataset.d + '"]').checked; });
             update();
         }
