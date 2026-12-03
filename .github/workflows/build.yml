@@ -1,0 +1,31 @@
+name: สร้างไฟล์เว็บให้เบา (รูป WebP + หน้าตาสำเร็จรูป)
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', '*.js', 'tailwind.config.js', 'tools/localize_images.py', 'tools/tw-input.css', '.github/workflows/build.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: site-build
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q pillow
+      - name: ย้ายรูปจาก ibb มาเก็บในเว็บเป็น WebP
+        run: python3 tools/localize_images.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: สร้าง tw.css
+        run: npx --yes tailwindcss@3.4.17 -c tailwind.config.js -i tools/tw-input.css -o tw.css --minify
+      - name: บันทึกถ้ามีการเปลี่ยนแปลง
+        run: |
+          git config user.name "site-build-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "สร้างไฟล์เว็บอัตโนมัติ (รูป WebP + tw.css)" && git pull --rebase && git push)
