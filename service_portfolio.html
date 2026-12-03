@@ -248,18 +248,18 @@
 
     <!-- 🌌 หน้าต่างแสดงผล Lightbox Pop-up ฉบับแก้บั๊ก -->
     <div id="customLightbox" class="fixed inset-0 bg-black/95 z-50 flex flex-col items-center justify-center hidden opacity-0 transition-opacity duration-200 p-4 select-none" onclick="closeLightbox()">
-        <button type="button" onclick="closeLightbox()" class="absolute top-4 right-4 text-white hover:text-orange-500 text-3xl transition p-2 focus:outline-none cursor-pointer z-[60]">
+        <button type="button" onclick="closeLightbox()" aria-label="ปิดภาพขยาย" class="absolute top-4 right-4 text-white hover:text-orange-500 text-3xl transition p-2 focus:outline-none cursor-pointer z-[60]">
             <i class="fa-solid fa-xmark" aria-hidden="true"></i>
         </button>
 
         <div class="relative max-w-4xl w-full flex items-center justify-center" onclick="event.stopPropagation()">
-            <button type="button" onclick="prevImage()" class="absolute left-2 md:-left-16 text-white hover:text-sky-400 text-4xl transition p-4 focus:outline-none cursor-pointer z-[60]">
+            <button type="button" onclick="prevImage()" aria-label="ภาพก่อนหน้า" class="absolute left-2 md:-left-16 text-white hover:text-sky-400 text-4xl transition p-4 focus:outline-none cursor-pointer z-[60]">
                 <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
             </button>
 
             <img id="lightboxImg" src="" alt="ภาพผลงานขยายใหญ่ อัชนัยแอร์ โคราช" class="max-w-full max-h-[75vh] md:max-h-[82vh] object-contain rounded-xl shadow-2xl border-2 border-slate-700">
 
-            <button type="button" onclick="nextImage()" class="absolute right-2 md:-right-16 text-white hover:text-sky-400 text-4xl transition p-4 focus:outline-none cursor-pointer z-[60]">
+            <button type="button" onclick="nextImage()" aria-label="ภาพถัดไป" class="absolute right-2 md:-right-16 text-white hover:text-sky-400 text-4xl transition p-4 focus:outline-none cursor-pointer z-[60]">
                 <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
             </button>
         </div>

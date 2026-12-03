@@ -78,7 +78,7 @@
     box.innerHTML =
       '<div class="wx-card">' +
         '<div class="wx-ava">' +
-          '<img class="wx-mascot" src="/img/mascot-180.png" width="72" height="72" alt="ช่างไน มาสคอตอัชนัยแอร์" loading="lazy">' +
+          '<img class="wx-mascot" src="/img/mascot-180.webp" width="72" height="72" alt="ช่างไน มาสคอตอัชนัยแอร์" loading="lazy">' +
           '<span class="wx-bulb" aria-hidden="true">💡</span>' +
           '<span class="wx-spark wx-s1" aria-hidden="true">✦</span><span class="wx-spark wx-s2" aria-hidden="true">✦</span>' +
         '</div>' +

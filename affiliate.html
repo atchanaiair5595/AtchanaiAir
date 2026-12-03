@@ -214,7 +214,7 @@
             if (it.regular && it.regular > it.price) pic.append(el('span', 'b-sale', '🔖 ลด ' + baht(it.regular - it.price)));
             if (it.from === 'shop') {
                 pic.append(el('span', 'b-stock' + (it.stock === 'ready' ? ' ready' : ''), it.stock === 'ready' ? '📦 มีของพร้อมติดตั้ง' : '🚚 สั่งสินค้า ' + (it.lead || '3–7 วันทำการ')));
-                var lg = el('img', 'b-logo'); lg.src = '/img/mascot-96.png'; lg.alt = ''; lg.width = 34; lg.height = 34; pic.append(lg);
+                var lg = el('img', 'b-logo'); lg.src = '/img/mascot-96.webp'; lg.alt = ''; lg.width = 34; lg.height = 34; pic.append(lg);
             }
             var b = el('div', 'card__body');
             if (it.brand) b.append(el('p', 'card__brand', it.brand + (it.series ? ' · ' + it.series : '')));

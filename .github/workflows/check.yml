@@ -1,0 +1,11 @@
+name: ตรวจเว็บ (ผู้พิการทางสายตา + รูปเบา)
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'img/**']
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/check_site.py
