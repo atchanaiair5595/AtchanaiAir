@@ -95,7 +95,8 @@
     </script>
 
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     
     <link rel="preconnect" href="https://i.ibb.co">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -167,6 +168,7 @@
     <script src="menu.js" defer></script>
     <!-- ===== เมนูหลัก (จบ) ===== -->
     <span id="main" tabindex="-1"></span>
+    <main>
 
     <!-- ===== 1) เปิดหน้ามาเจอความรู้ก่อน: เกร็ดความรู้จากช่างไน ตามสภาพอากาศโคราช ===== -->
     <header id="home" class="no-print bg-gradient-to-b from-sky-100 via-blue-50 to-slate-50 px-4 pt-6 pb-8">
@@ -176,11 +178,11 @@
                 <h1 class="text-2xl md:text-3xl font-black text-slate-900 leading-snug">ร้านอัชนัยแอร์ <span class="text-blue-600">Atchanai Air</span></h1>
             </div>
             <div class="max-w-2xl mx-auto overflow-hidden rounded-2xl shadow-md border border-slate-200 bg-white">
-                <img src="https://i.ibb.co/Gv6hrx6X/image.webp" alt="โปสเตอร์ร้านอัชนัยแอร์ โคราช บริการงานแอร์ครบวงจร รับประกันงานล้าง 3 เดือน ล้างแอร์ ซ่อมแอร์ ย้ายติดตั้งแอร์ โทร 091-669-5595 LINE @195qaimc" fetchpriority="high" class="w-full h-auto block">
+                <img decoding="async" fetchpriority="high" src="https://i.ibb.co/Gv6hrx6X/image.webp" alt="โปสเตอร์ร้านอัชนัยแอร์ โคราช บริการงานแอร์ครบวงจร รับประกันงานล้าง 3 เดือน ล้างแอร์ ซ่อมแอร์ ย้ายติดตั้งแอร์ โทร 091-669-5595 LINE @195qaimc" fetchpriority="high" class="w-full h-auto block">
             </div>
             <div id="wxBox" class="wx-lg mt-5" data-fallback hidden></div>
             <div class="max-w-2xl mx-auto mt-5 overflow-hidden rounded-2xl shadow-md border border-slate-200 bg-white">
-                <img src="https://i.ibb.co/WNbjMqg0/Ad.webp" alt="ช่างไน ช่างแอร์ตัวจริงประจำร้านอัชนัยแอร์ กำลังล้างแอร์ผนัง พร้อมข้อความ ตามหาช่างแอร์อยู่ใช่ไหม" class="w-full h-auto block" loading="lazy">
+                <img decoding="async" src="https://i.ibb.co/WNbjMqg0/Ad.webp" alt="ช่างไน ช่างแอร์ตัวจริงประจำร้านอัชนัยแอร์ กำลังล้างแอร์ผนัง พร้อมข้อความ ตามหาช่างแอร์อยู่ใช่ไหม" class="w-full h-auto block" loading="lazy">
             </div>
 
             <!-- ทางลัด 4 ปุ่ม -->
@@ -199,7 +201,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
             <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
-                <a href="service_clean.html" class="block aspect-[16/9] overflow-hidden bg-white border-b border-slate-100"><img src="https://i.ibb.co/cKvBB6fY/0001.jpg" alt="ภาพบริการล้างแอร์ผนัง" class="w-full h-full object-contain" loading="lazy"></a>
+                <a href="service_clean.html" class="block aspect-[16/9] overflow-hidden bg-white border-b border-slate-100"><img decoding="async" src="https://i.ibb.co/cKvBB6fY/0001.jpg" alt="ภาพบริการล้างแอร์ผนัง" class="w-full h-full object-contain" loading="lazy"></a>
                 <div class="p-4 flex flex-col gap-2 flex-1">
                     <h3 class="font-black text-slate-900 leading-tight">🧼 ล้างแอร์ผนังตามบ้าน</h3>
                     <p class="text-blue-600 font-black">เริ่มต้น 500 บาท <span class="text-xs font-semibold text-slate-500">/ ชุด</span></p>
@@ -214,7 +216,7 @@
             </article>
 
             <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
-                <a href="service_install.html" class="block aspect-[16/9] overflow-hidden bg-white border-b border-slate-100"><img src="https://i.ibb.co/HLTD1x33/0002.jpg" alt="ภาพบริการติดตั้งและย้ายแอร์" class="w-full h-full object-contain" loading="lazy"></a>
+                <a href="service_install.html" class="block aspect-[16/9] overflow-hidden bg-white border-b border-slate-100"><img decoding="async" src="https://i.ibb.co/HLTD1x33/0002.jpg" alt="ภาพบริการติดตั้งและย้ายแอร์" class="w-full h-full object-contain" loading="lazy"></a>
                 <div class="p-4 flex flex-col gap-2 flex-1">
                     <h3 class="font-black text-slate-900 leading-tight">🛠️ ติดตั้ง / ย้ายแอร์</h3>
                     <p class="text-blue-600 font-black">เริ่มต้น 2,500 บาท <span class="text-xs font-semibold text-slate-500">/ เครื่อง</span></p>
@@ -228,7 +230,7 @@
             </article>
 
             <article class="bg-slate-900 text-slate-100 rounded-2xl border border-sky-500/30 shadow-sm overflow-hidden flex flex-col">
-                <a href="service_handyman.html" class="block aspect-[16/9] overflow-hidden bg-slate-800 relative"><img src="https://i.ibb.co/RG62KxHr/Thao-Wessuwan.jpg" alt="ผ้ายันต์ท้าวเวสสุวรรณ ประจำร้านอัชนัยแอร์" class="w-full h-full object-cover opacity-90" loading="lazy"><span class="absolute bottom-2 left-2 bg-sky-500 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded">📍 รอบ มทส. เท่านั้น</span></a>
+                <a href="service_handyman.html" class="block aspect-[16/9] overflow-hidden bg-slate-800 relative"><img decoding="async" src="https://i.ibb.co/RG62KxHr/Thao-Wessuwan.jpg" alt="ผ้ายันต์ท้าวเวสสุวรรณ ประจำร้านอัชนัยแอร์" class="w-full h-full object-cover opacity-90" loading="lazy"><span class="absolute bottom-2 left-2 bg-sky-500 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded">📍 รอบ มทส. เท่านั้น</span></a>
                 <div class="p-4 flex flex-col gap-2 flex-1">
                     <h3 class="font-black text-white leading-tight">🏠 สารพัดช่าง @ มทส.</h3>
                     <p class="text-xs text-slate-300">งานซ่อมแซมเล็ก ๆ สำหรับหอพัก คอนโด หมู่บ้านรอบ มทส. ราคามิตรภาพ ไม่ทิ้งงาน</p>
@@ -240,7 +242,7 @@
             </article>
 
             <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
-                <a href="service_portfolio.html" class="block aspect-[16/9] overflow-hidden bg-slate-100 relative"><img src="https://i.ibb.co/KpGDGksF/20210228-130522.jpg" alt="รวมผลงานร้านอัชนัยแอร์ โคราช" class="w-full h-full object-cover" loading="lazy"><span class="absolute top-2 left-2 bg-slate-900/80 text-yellow-400 text-[10px] font-black px-2 py-0.5 rounded-full">⭐ ผลงานเด่น</span></a>
+                <a href="service_portfolio.html" class="block aspect-[16/9] overflow-hidden bg-slate-100 relative"><img decoding="async" src="https://i.ibb.co/KpGDGksF/20210228-130522.jpg" alt="รวมผลงานร้านอัชนัยแอร์ โคราช" class="w-full h-full object-cover" loading="lazy"><span class="absolute top-2 left-2 bg-slate-900/80 text-yellow-400 text-[10px] font-black px-2 py-0.5 rounded-full">⭐ ผลงานเด่น</span></a>
                 <div class="p-4 flex flex-col gap-2 flex-1">
                     <h3 class="font-black text-slate-900 leading-tight">📂 ผลงานหน้างานและหน่วยงาน</h3>
                     <p class="text-xs text-slate-600">รวมภาพงานติดตั้ง ล้าง และซ่อมแอร์ทั้งบ้าน หอพัก และหน่วยงาน สำหรับผู้รับเหมาและลูกค้าที่อยากเห็นงานจริงก่อนตัดสินใจ</p>
@@ -263,7 +265,7 @@
     <section class="no-print max-w-4xl mx-auto px-4 pt-8">
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 md:p-6">
             <div class="text-sm text-slate-700 space-y-3">
-                <h2 class="text-lg font-black text-slate-900 leading-tight flex items-center gap-2"><img src="/img/mascot-96.webp" alt="" width="40" height="40" class="w-10 h-10 rounded-full border border-slate-200"> สวัสดีครับ ผมช่างไน ร้านอัชนัยแอร์</h2>
+                <h2 class="text-lg font-black text-slate-900 leading-tight flex items-center gap-2"><img loading="lazy" decoding="async" src="/img/mascot-96.webp" alt="" width="40" height="40" class="w-10 h-10 rounded-full border border-slate-200"> สวัสดีครับ ผมช่างไน ร้านอัชนัยแอร์</h2>
                 <p>ช่างแอร์ประจำบ้านที่ไว้วางใจได้ บริการรวดเร็ว ราคาประหยัด เป็นกันเอง และรับประกันงาน ด้วยประสบการณ์กว่า 20 ปี เคยให้บริการหน่วยงานชั้นนำมากมายในนครราชสีมา</p>
                 <div class="grid grid-cols-3 gap-2 text-center text-[11px] font-bold">
                     <div class="bg-blue-50 rounded-xl p-2"><span class="block text-lg">🏅</span>ประสบการณ์ 20+ ปี</div>
@@ -286,7 +288,7 @@
     <!-- 💳 แถบรับบัตรเครดิต (ภาพโปสเตอร์บัตรเครดิต) -->
     <section class="max-w-4xl mx-auto px-4 pt-8 no-print">
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 md:p-6 grid grid-cols-1 md:grid-cols-5 gap-5 items-center">
-            <img src="/img/credit-card-qr.webp" width="640" height="801" alt="โปสเตอร์ อัชนัยแอร์ โคราช ยินดีรับบัตรเครดิต ชำระง่าย สะดวก ปลอดภัย สแกน QR ผ่านแอปที่ผูกกับบัตร รองรับธนาคารกรุงไทย กรุงศรี และ SCB โทร 091-669-5595 หรือ 065-789-3239 LINE @195qaimc" class="md:col-span-2 w-full max-w-xs mx-auto h-auto rounded-xl" loading="lazy">
+            <img decoding="async" src="/img/credit-card-qr.webp" width="640" height="801" alt="โปสเตอร์ อัชนัยแอร์ โคราช ยินดีรับบัตรเครดิต ชำระง่าย สะดวก ปลอดภัย สแกน QR ผ่านแอปที่ผูกกับบัตร รองรับธนาคารกรุงไทย กรุงศรี และ SCB โทร 091-669-5595 หรือ 065-789-3239 LINE @195qaimc" class="md:col-span-2 w-full max-w-xs mx-auto h-auto rounded-xl" loading="lazy">
             <div class="md:col-span-3 space-y-2 text-slate-700">
                 <h2 class="font-black text-lg text-slate-900 leading-tight">💳 รับชำระด้วยบัตรเครดิต สแกน QR ได้เลย</h2>
                 <p class="text-sm">บัตรเครดิตของ <strong>กรุงศรี กรุงไทย และ SCB</strong> สแกน QR ของร้านผ่านแอปบัตรเครดิต ร้านไม่บวกค่าธรรมเนียมเพิ่ม ใช้ได้ทั้งงานแอร์และงานสารพัดช่าง</p>
@@ -339,7 +341,7 @@
 
         <div class="q-card" id="qCard">
             <div class="q-head">
-                <img class="q-head__logo" src="https://i.ibb.co/g5RX9XB/LOGO2025.webp" alt="โลโก้ อัชนัยแอร์" width="160" height="64">
+                <img loading="lazy" decoding="async" class="q-head__logo" src="https://i.ibb.co/g5RX9XB/LOGO2025.webp" alt="โลโก้ อัชนัยแอร์" width="160" height="64">
                 <div class="q-head__info">
                     <div class="q-head__row">
                         <h2 class="q-head__name">อัชนัยแอร์ (สำนักงานใหญ่)</h2>
@@ -386,7 +388,7 @@
             <p class="q-disclaimer q-disclaimer--line">หากต้องการเรทราคาพิเศษ หรือต้องการยืนยันราคาจากทางร้าน สามารถทัก LINE ทางร้านได้เลยค่ะ (LINE: @195QAIMC)</p>
 
             <div class="q-foot">
-                <img class="q-foot__img" src="https://i.ibb.co/RG62KxHr/Thao-Wessuwan.jpg" alt="ผ้ายันต์ท้าวเวสสุวรรณ ร้านอัชนัยแอร์" width="64" height="96" loading="lazy">
+                <img decoding="async" class="q-foot__img" src="https://i.ibb.co/RG62KxHr/Thao-Wessuwan.jpg" alt="ผ้ายันต์ท้าวเวสสุวรรณ ร้านอัชนัยแอร์" width="64" height="96" loading="lazy">
                 <div>
                     <p class="q-foot__thanks">" ทางร้านหวังเป็นอย่างยิ่งว่าจะได้รับใช้ท่านในโอกาสนี้ 🙏 "</p>
                     <p><strong>รวดเร็ว ซื่อสัตย์ คุ้มค่า ได้มาตรฐาน | เรื่องแอร์...เรียกอัชนัยแอร์</strong></p>
@@ -404,7 +406,7 @@
                 <h3 class="font-black text-slate-900">🎬 คลิปแนะนำบริการล้างแอร์</h3>
                 <p class="text-xs text-slate-500">ล้างแอร์ 500 บาท รับประกันงาน 3 เดือน แอร์ตันก่อนกำหนดล้างใหม่ฟรี!</p>
                 <div class="rounded-xl overflow-hidden aspect-video bg-slate-900">
-                    <iframe src="https://www.youtube.com/embed/lYdykDJBfec" title="ล้างแอร์โคราช ราคาพิเศษ 500.- ประกันงาน 3 เดือน | ร้านอัชนัยแอร์" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" class="w-full h-full"></iframe>
+                    <button type="button" class="yt-lite w-full h-full relative block" aria-label="เล่นคลิป ล้างแอร์โคราช ราคาพิเศษ 500 บาท ประกันงาน 3 เดือน (โหลดวิดีโอจาก YouTube)" onclick="this.outerHTML='<iframe src=&quot;https://www.youtube.com/embed/lYdykDJBfec?autoplay=1&quot; title=&quot;ล้างแอร์โคราช ราคาพิเศษ 500.- ประกันงาน 3 เดือน | ร้านอัชนัยแอร์&quot; allow=&quot;autoplay; encrypted-media; picture-in-picture; web-share&quot; allowfullscreen class=&quot;w-full h-full border-0&quot;></iframe>'"><img src="https://i.ytimg.com/vi/lYdykDJBfec/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async" class="w-full h-full object-cover"><span aria-hidden="true" style="position:absolute;inset:0;margin:auto;width:68px;height:48px;background:#f97316;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;box-shadow:0 4px 14px rgba(0,0,0,.4)">▶</span></button>
                 </div>
             </div>
             <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 space-y-3">
@@ -440,10 +442,11 @@
         </a>
     </div>
 
+    </main>
     <footer class="bg-white border-t border-slate-200 py-12 px-4 text-center mt-auto shadow-inner no-print">
         <div class="max-w-xl mx-auto flex flex-col items-center gap-5">
             <div class="w-24 h-32 overflow-hidden rounded-xl border-2 border-red-600 shadow-xl bg-slate-50 transform hover:scale-105 transition duration-300">
-                <img src="https://i.ibb.co/RG62KxHr/Thao-Wessuwan.jpg" alt="ผ้ายันต์ท้าวเวสสุวรรณ ร้านอัชนัยแอร์" class="w-full h-full object-cover">
+                <img loading="lazy" decoding="async" src="https://i.ibb.co/RG62KxHr/Thao-Wessuwan.jpg" alt="ผ้ายันต์ท้าวเวสสุวรรณ ร้านอัชนัยแอร์" class="w-full h-full object-cover">
             </div>
 
             <p class="text-xs font-bold text-slate-700 italic mt-2 bg-slate-50 px-5 py-2.5 rounded-xl border border-slate-100 max-w-md leading-relaxed">

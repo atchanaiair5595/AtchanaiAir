@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /at_news.html
+Disallow: /wx-preview.html
 
 Sitemap: https://www.atchanaiair-korat.com/sitemap.xml
