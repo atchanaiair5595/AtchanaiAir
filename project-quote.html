@@ -151,16 +151,21 @@
     <main class="wrap">
       <form id="pf" novalidate>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="card" style="background:#fff7ed;border-color:#fed7aa">
+            <p class="q" style="color:#9a3412">📌 ทำไมต้องกรอกให้ครบ</p>
+            <p class="hint" style="color:#7c2d12;font-size:.84rem;margin-top:.35rem">งานติดตั้งแต่ละหน้างานใช้ท่อทองแดง สายไฟ และอุปกรณ์ไม่เท่ากัน ท่อทองแดงราคาสูง ถ้าไม่เห็นหน้างานจริง ร้านอาจเสนอราคาต่ำหรือสูงเกินไป แล้วต้องมาแก้ราคาที่หน้างาน ซึ่งไม่ดีกับทั้งลูกค้าและร้าน ข้อมูลและรูปที่ครบช่วยให้ <b>ราคาที่เสนอเป็นราคาจริง ไม่มีบวกเพิ่มภายหลัง</b> และนัดวันเข้างานได้ตรงกับเงื่อนไขของหน่วยงาน</p>
+            <p class="hint" style="color:#7c2d12;font-size:.8rem;margin-top:.35rem">ช่องที่มี <b class="req">*</b> ต้องกรอก · ยังไม่มีรูปหน้างาน สอบถามเบื้องต้นทาง <a href="https://lin.ee/Vvo5Bdw" target="_blank" rel="noopener">LINE</a> ได้ แต่ราคาจะเป็นราคาประมาณเท่านั้น</p>
+        </div>
         <div class="card">
             <p class="q"><i>1</i> ผู้ติดต่อ</p>
             <div class="row">
                 <label><span>ชื่อผู้ติดต่อ <b class="req">*</b></span><input name="name" required autocomplete="name"></label>
-                <label>หน่วยงาน / บริษัท<input name="org" autocomplete="organization"></label>
+                <label>หน่วยงาน / บริษัท (ถ้าเป็นบุคคลทั่วไป ใส่ "ส่วนตัว")<input name="org" autocomplete="organization"></label>
                 <div class="two">
                     <label><span>เบอร์โทร <b class="req">*</b></span><input name="phone" type="tel" inputmode="tel" required autocomplete="tel"></label>
-                    <label>LINE ID<input name="line"></label>
+                    <label>LINE ID<input name="line" placeholder="อีเมลหรือ LINE อย่างน้อย 1 ช่อง"></label>
                 </div>
-                <label>อีเมล (ร้านจะส่งใบเสนอราคากลับทางนี้)<input name="email" type="email" autocomplete="email"></label>
+                <label>อีเมล (ร้านส่งใบเสนอราคากลับทางนี้)<input name="email" type="email" autocomplete="email"></label>
             </div>
         </div>
 
@@ -168,7 +173,7 @@
             <p class="q"><i>2</i> รายละเอียดงาน</p>
             <div class="row">
                 <label><span>สถานที่หน้างาน <b class="req">*</b></span><input name="site" required placeholder="ชื่ออาคาร / ที่อยู่ / ลิงก์ Google Maps"></label>
-                <label>ประเภทงาน
+                <label><span>ประเภทงาน <b class="req">*</b></span>
                     <select name="jobType">
                         <option>ติดตั้งแอร์ใหม่ (ร้านจัดหาแอร์)</option>
                         <option>ติดตั้งแอร์ใหม่ (ลูกค้ามีแอร์แล้ว)</option>
@@ -179,10 +184,10 @@
                     </select>
                 </label>
                 <div class="two">
-                    <label>จำนวนเครื่อง<input name="units" inputmode="numeric" placeholder="เช่น 12"></label>
-                    <label>BTU / ขนาดขั้นต่ำที่กำหนด<input name="btuMin" placeholder="เช่น ไม่ต่ำกว่า 18,000"></label>
+                    <label><span>จำนวนเครื่อง <b class="req">*</b></span><input name="units" inputmode="numeric" placeholder="เช่น 12"></label>
+                    <label><span>BTU / ขนาดที่ต้องการ <b class="req">*</b></span><input name="btuMin" placeholder="เช่น 18,000 หรือ ไม่ทราบ ให้ร้านคำนวณ"></label>
                 </div>
-                <label>รายละเอียดสเปก / อุปกรณ์ที่ต้องใช้<textarea name="spec" rows="5" placeholder="เช่น ยี่ห้อ/รุ่นที่ต้องการ, Inverter, ขนาดและยี่ห้อท่อทองแดง, ฉนวน, ปั๊มน้ำทิ้ง, ขาตั้ง, ระยะเดินท่อ, เบรกเกอร์แยก ฯลฯ"></textarea></label>
+                <label><span>รายละเอียดหน้างาน / สเปก / อุปกรณ์ <b class="req">*</b></span><textarea name="spec" rows="5" placeholder="อย่างน้อย 2–3 บรรทัด เช่น ติดชั้นไหน, ระยะเดินท่อโดยประมาณ (เมตร), ตัวนอกวางพื้น/แขวนผนัง/บนหลังคา, ยี่ห้อ/รุ่นที่ต้องการ, Inverter, ขนาดและยี่ห้อท่อทองแดง, ฉนวน, ปั๊มน้ำทิ้ง, เบรกเกอร์แยก ฯลฯ"></textarea></label>
             </div>
         </div>
 
@@ -190,25 +195,25 @@
             <p class="q"><i>3</i> เงื่อนไขการเข้างาน</p>
             <div class="row">
                 <div class="two">
-                    <label>เข้างานได้ตั้งแต่<input name="timeFrom" type="time" value="08:00"></label>
-                    <label>ถึง<input name="timeTo" type="time" value="17:00"></label>
+                    <label><span>เข้างานได้ตั้งแต่ <b class="req">*</b></span><input name="timeFrom" type="time" value="08:00"></label>
+                    <label><span>ถึง <b class="req">*</b></span><input name="timeTo" type="time" value="17:00"></label>
                 </div>
                 <div class="two">
-                    <label>เริ่มงานได้ตั้งแต่วันที่<input name="startDate" type="date"></label>
-                    <label>ต้องแล้วเสร็จภายใน<input name="deadline" placeholder="เช่น 7 วัน / 30 ธ.ค."></label>
+                    <label><span>เริ่มงานได้ตั้งแต่วันที่ <b class="req">*</b></span><input name="startDate" type="date"></label>
+                    <label><span>ต้องแล้วเสร็จภายใน <b class="req">*</b></span><input name="deadline" placeholder="เช่น 7 วัน / 30 ธ.ค."></label>
                 </div>
-                <label>ใบกำกับภาษี
+                <label><span>ใบกำกับภาษี <b class="req">*</b></span>
                     <select name="taxInvoice" id="tax">
                         <option>ไม่ต้องการ</option>
                         <option>ต้องการใบกำกับภาษี</option>
                     </select>
                 </label>
-                <label id="taxBox" hidden>ข้อมูลออกใบกำกับภาษี<textarea name="taxInfo" rows="3" placeholder="ชื่อบริษัท / เลขประจำตัวผู้เสียภาษี / สาขา / ที่อยู่"></textarea></label>
+                <label id="taxBox" hidden><span>ข้อมูลออกใบกำกับภาษี <b class="req">*</b></span><textarea name="taxInfo" rows="3" placeholder="ชื่อบริษัท / เลขประจำตัวผู้เสียภาษี / สาขา / ที่อยู่"></textarea></label>
             </div>
         </div>
 
         <div class="card">
-            <p class="q"><i>4</i> แนบรูปหน้างาน + เอกสารสเปก</p>
+            <p class="q"><i>4</i> แนบรูปหน้างาน + เอกสารสเปก <b class="req">* อย่างน้อย 3 รูป</b></p>
             <p class="hint">รูปจุดติดตั้งตัวใน/ตัวนอก เส้นทางเดินท่อ ตู้ไฟ ป้ายรุ่นแอร์ รูปอุปกรณ์ตามสเปก หรือไฟล์ PDF ข้อกำหนด (สูงสุด 12 ไฟล์ รวมไม่เกิน 20 MB)</p>
             <label class="drop" style="margin-top:.6rem">📷 กดเพื่อเลือกรูป / ไฟล์<input type="file" id="files" accept="image/*,application/pdf" multiple></label>
             <div class="thumbs" id="thumbs"></div>
@@ -272,13 +277,26 @@
             var lines = ['ขอใบเสนอราคางานเหมา/งานสเปก', 'ผู้ติดต่อ: ' + o.name, 'หน่วยงาน: ' + (o.org || '-'), 'โทร: ' + o.phone, 'LINE: ' + (o.line || '-'),
                 'สถานที่: ' + o.site, 'ประเภทงาน: ' + o.jobType, 'จำนวนเครื่อง: ' + (o.units || '-'), 'BTU ขั้นต่ำ: ' + (o.btuMin || '-'), 'สเปก/อุปกรณ์: ' + (o.spec || '-'),
                 'เข้างานได้: ' + o.timeFrom + '–' + o.timeTo, 'เริ่มงานได้: ' + (o.startDate || '-'), 'แล้วเสร็จภายใน: ' + (o.deadline || '-'), 'ใบกำกับภาษี: ' + o.taxInvoice + (o.taxInfo ? ' (' + o.taxInfo + ')' : ''),
-                '', '(แนบรูปหน้างานและเอกสารสเปกในอีเมลนี้ด้วยค่ะ/ครับ)'];
+                '', '(⚠️ กรุณาแนบรูปหน้างานอย่างน้อย 3 รูป และเอกสารสเปก ในอีเมลนี้ด้วย มิฉะนั้นร้านจะเสนอราคาไม่ได้)'];
             location.href = 'mailto:atchanaiair@gmail.com?subject=' + encodeURIComponent('ขอใบเสนอราคางานเหมา: ' + (o.org || o.name)) + '&body=' + encodeURIComponent(lines.join('\n'));
         }
         form.onsubmit = function (e) {
             e.preventDefault();
-            var o = data(), miss = [];
-            if (!o.name) miss.push('ชื่อผู้ติดต่อ'); if (!o.phone) miss.push('เบอร์โทร'); if (!o.site) miss.push('สถานที่หน้างาน');
+            var o = data(), miss = [], imgs = list.filter(function (f) { return /^image/.test(f.type); }).length;
+            if (!o.name) miss.push('ชื่อผู้ติดต่อ');
+            if (!o.org) miss.push('หน่วยงาน (หรือใส่ "ส่วนตัว")');
+            if (!/^0\d{8,9}$/.test((o.phone || '').replace(/[^0-9]/g, ''))) miss.push('เบอร์โทรให้ถูกต้อง');
+            if (!o.email && !o.line) miss.push('อีเมลหรือ LINE ID อย่างน้อย 1 ช่อง');
+            if (o.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.email)) miss.push('อีเมลให้ถูกต้อง');
+            if (!o.site) miss.push('สถานที่หน้างาน');
+            if (!o.units) miss.push('จำนวนเครื่อง');
+            if (!o.btuMin) miss.push('BTU (หรือพิมพ์ "ไม่ทราบ")');
+            if ((o.spec || '').length < 30) miss.push('รายละเอียดหน้างาน/สเปก (อย่างน้อย 2–3 บรรทัด)');
+            if (!o.timeFrom || !o.timeTo) miss.push('ช่วงเวลาเข้างาน');
+            if (!o.startDate) miss.push('วันที่เริ่มงานได้');
+            if (!o.deadline) miss.push('กำหนดแล้วเสร็จ');
+            if (o.taxInvoice !== 'ไม่ต้องการ' && (o.taxInfo || '').length < 15) miss.push('ข้อมูลออกใบกำกับภาษี');
+            if (ENDPOINT && imgs < 3) miss.push('รูปหน้างานอย่างน้อย 3 รูป (ตอนนี้มี ' + imgs + ' รูป)');
             if (miss.length) { $('err').textContent = 'กรุณากรอก: ' + miss.join(', '); $('err').hidden = false; return; }
             var total = list.reduce(function (s, f) { return s + f.size; }, 0);
             if (total > MAXB) { $('err').textContent = 'ไฟล์รวมใหญ่เกิน 20 MB กรุณาลดจำนวนไฟล์'; $('err').hidden = false; return; }
