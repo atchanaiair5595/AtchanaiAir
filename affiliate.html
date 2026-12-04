@@ -185,14 +185,14 @@
         โทร 065-789-3239, 091-669-5595 · <a href="index.html">กลับหน้าแรก</a>
     </footer>
 
-    <script src="products.js?v=2"></script>
+    <script src="products.js?v=3"></script>
     <script>
     (function () {
         'use strict';
-        var demo = /[?&]demo=1/.test(location.search);
+        var demo = /[?&]demo=1/.test(location.search), preview = /[?&]preview=1/.test(location.search);
         var ICON = { aircon: '❄️', heater: '🚿', purifier: '🌿', water: '💧', acc: '🔧' };
         var today = new Date(); today.setHours(0, 0, 0, 0);
-        var all = ((demo ? window.SHOP_DEMO : window.SHOP_ITEMS) || []).filter(function (it) { return !it.until || new Date(it.until + 'T23:59:59') >= today; });
+        var all = ((demo ? window.SHOP_DEMO : preview ? window.SHOP_PREVIEW : window.SHOP_ITEMS) || []).filter(function (it) { return !it.until || new Date(it.until + 'T23:59:59') >= today; });
         var grid = document.getElementById('shopGrid');
         var st = { cat: 'featured', brand: 'all', type: 'all' };
         if (!all.length) document.getElementById('soon').hidden = false;
@@ -205,7 +205,8 @@
 
         function card(it) {
             var c = el('article', 'card'), pic = el('div', 'card__img');
-            if (it.img) { var im = el('img'); im.src = 'img/shop/' + it.img; im.alt = it.name + (it.model ? ' รุ่น ' + it.model : ''); im.loading = 'lazy'; im.width = 640; im.height = 480; pic.append(im); }
+            if (it.poster) { var pa = el('a'); pa.href = 'img/shop/' + it.poster; pa.target = '_blank'; pa.rel = 'noopener'; pa.setAttribute('aria-label', 'เปิดโบรชัวร์ ' + it.name + ' ภาพเต็ม'); pa.style.cssText = 'display:block;width:100%;height:100%'; var pi = el('img'); pi.src = 'img/shop/t/' + it.poster; pi.alt = 'โบรชัวร์ ' + (it.brand || '') + ' ' + (it.series || '') + ' จากร้านอัชนัยแอร์'; pi.loading = 'lazy'; pi.decoding = 'async'; pi.width = 360; pi.height = 480; pa.append(pi); pic.append(pa); }
+            else if (it.img) { var im = el('img'); im.src = 'img/shop/' + it.img; im.alt = it.name + (it.model ? ' รุ่น ' + it.model : ''); im.loading = 'lazy'; im.width = 640; im.height = 480; pic.append(im); }
             else { var ic = el('span', '', ICON[it.cat] || '🛒'); ic.setAttribute('aria-hidden', 'true'); pic.append(ic); }
             if (it.energy5) {
                 var e = el(it.labelUrl ? 'a' : 'span', 'b-energy', 'ประหยัดไฟเบอร์ 5');
@@ -216,7 +217,7 @@
             }
             if (it.regular && it.regular > it.price) pic.append(el('span', 'b-sale', '🔖 ลด ' + baht(it.regular - it.price)));
             if (it.from === 'shop') {
-                pic.append(el('span', 'b-stock' + (it.stock === 'ready' ? ' ready' : ''), it.stock === 'ready' ? '📦 มีของพร้อมติดตั้ง' : '🚚 สั่งสินค้า ' + (it.lead || '3–7 วันทำการ')));
+                pic.append(el('span', 'b-stock' + (it.stock === 'ready' ? ' ready' : ''), it.stock === 'ready' ? '📦 มีของพร้อมติดตั้ง' : it.stock === 'check' ? '📞 เช็กของก่อนสั่ง' : '🚚 สั่งสินค้า ' + (it.lead || '3–7 วันทำการ')));
                 var lg = el('img', 'b-logo'); lg.src = '/img/mascot-96.webp'; lg.alt = ''; lg.width = 34; lg.height = 34; pic.append(lg);
             }
             var b = el('div', 'card__body');
@@ -237,7 +238,7 @@
             if (it.price) {
                 var p = el('p', 'card__price', (it.from === 'tiktok' ? '≈ ' : '') + baht(it.price));
                 if (it.regular && it.regular > it.price) p.append(el('del', '', baht(it.regular)));
-                p.append(el('small', '', it.from === 'shop' ? (it.cat === 'aircon' || it.cat === 'heater' ? 'ราคาพร้อมติดตั้งมาตรฐาน' : 'ราคาจากร้าน') : 'ราคาโดยประมาณ ดูราคาจริงใน TikTok'));
+                p.append(el('small', '', it.priceNote ? it.priceNote : it.from === 'shop' ? (it.cat === 'aircon' || it.cat === 'heater' ? 'ราคาพร้อมติดตั้งมาตรฐาน' : 'ราคาจากร้าน') : 'ราคาโดยประมาณ ดูราคาจริงใน TikTok'));
                 if (it.regular && it.regular > it.price) p.append(el('small', '', 'ราคาขีดฆ่า = ' + (it.regularNote || 'ราคาตั้งของแบรนด์ + ค่าติดตั้งแยกปกติ')));
                 b.append(p);
             }
@@ -253,7 +254,9 @@
                 var more = el('details', 'more'); more.append(el('summary', '', 'ดูรายละเอียดและประกัน'));
                 if (it.specs && it.specs.length) more.append(list('จุดเด่น', it.specs));
                 if (it.warranty && it.warranty.length) more.append(list('ประกันผู้ผลิต', it.warranty));
-                var ws = list('ประกันจากร้าน', ['รับประกันงานติดตั้ง 3 เดือน', 'ท่อทองแดงรั่ว ซ่อมฟรี 1 ปี', 'ฟรีค่าเดินทางในอำเภอเมืองนครราชสีมา', 'ร้านช่วยประสานงานเคลมกับผู้ผลิตให้']); ws.className = 'w-shop'; more.append(ws);
+                var ws = list(it.cat === 'aircon' ? 'ประกันจากร้าน' : 'บริการจากร้าน', it.cat === 'aircon' ? ['รับประกันงานติดตั้ง 3 เดือน', 'ท่อทองแดงรั่ว ซ่อมฟรี 1 ปี', 'ฟรีค่าเดินทางในอำเภอเมืองนครราชสีมา', 'ร้านช่วยประสานงานเคลมกับผู้ผลิตให้'] : ['ฟรีค่าเดินทางในอำเภอเมืองนครราชสีมา', 'ร้านช่วยประสานงานเคลมกับผู้ผลิตให้']); ws.className = 'w-shop'; more.append(ws);
+                if (it.poster) { var bp = el('p'); bp.style.marginTop = '.35rem'; var ba2 = el('a', '', '🖼️ ดูโบรชัวร์ร้านภาพเต็ม'); ba2.href = 'img/shop/' + it.poster; ba2.target = '_blank'; ba2.rel = 'noopener'; bp.append(ba2); more.append(bp); }
+                (it.photos || []).forEach(function (ph) { var xp = el('p'); xp.style.marginTop = '.35rem'; var xa = el('a', '', ph[1]); xa.href = 'img/shop/' + ph[0]; xa.target = '_blank'; xa.rel = 'noopener'; xp.append(xa); more.append(xp); });
                 var links = [['brochure', '📄 ดาวน์โหลดโบรชัวร์ทางการ'], ['specUrl', '📑 ตารางสเปกจากผู้ผลิต'], ['official', '🌐 หน้ารุ่นนี้บนเว็บแบรนด์']];
                 links.forEach(function (L) { if (it[L[0]]) { var a = el('a', '', L[1]); a.href = it[L[0]]; a.target = '_blank'; a.rel = 'noopener'; var pp = el('p'); pp.style.marginTop = '.35rem'; pp.append(a); more.append(pp); } });
                 b.append(more);
