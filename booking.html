@@ -58,6 +58,14 @@
         .svl > div { display: flex; align-items: center; gap: .5rem; border-bottom: 1px solid #f1f5f9; }
         .svl label { flex: 1; min-width: 0; }
         .svl small { margin-left: auto; font-weight: 400; font-size: .76rem; color: #64748b; text-align: right; }
+        .svl > div { flex-wrap: wrap; row-gap: .2rem; padding-bottom: .15rem; }
+        .svl > div > label { flex: 1 1 11rem; }
+        .svl .sdet { margin-left: auto; }
+        .svl input:checked ~ small { display: none; }
+        .qty { display: inline-flex; align-items: center; gap: .25rem; margin-left: auto; }
+        .qty button { font: inherit; font-size: 1.05rem; font-weight: 800; width: 2rem; height: 2rem; border-radius: .6rem; border: 1.5px solid #cbd5e1; background: #fff; color: #0369a1; cursor: pointer; }
+        .qty output { min-width: 1.4rem; text-align: center; font-weight: 800; }
+        .qty small { font-size: .75rem; color: #64748b; }
         .sdet { font: inherit; font-size: .78rem; font-weight: 700; color: #9a3412; background: #fff7ed; border: 1.5px dashed #f97316; border-radius: 999px; padding: .25rem .6rem; min-height: 2rem; cursor: pointer; white-space: nowrap; }
         .days { display: flex; gap: .5rem; overflow-x: auto; padding: .7rem .1rem .4rem; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
         .chip { font: inherit; cursor: pointer; border: 1.5px solid #cbd5e1; background: #fff; border-radius: .9rem; color: #334155; }
@@ -230,13 +238,13 @@
         <div class="card">
             <h2 class="q"><i>5</i> ต้องการบริการ <small style="font-weight:400;color:#64748b">(เลือกได้มากกว่า 1)</small></h2>
             <div class="svl" id="svc" role="group" aria-label="เลือกบริการ เลือกได้มากกว่า 1 อย่าง">
-                <div><label><input type="checkbox" data-k="wall" value="ล้างแอร์ผนัง"><span><i aria-hidden="true">🧼</i> ล้างแอร์ผนัง</span><small>เริ่ม 500 บาท</small></label></div>
-                <div><label><input type="checkbox" data-k="ceiling" value="ล้างแอร์แขวนใต้ฝ้า"><span><i aria-hidden="true">🧼</i> ล้างแอร์แขวนใต้ฝ้า</span><small>800 บาท</small></label></div>
-                <div><label><input type="checkbox" data-k="cassette" value="ล้างแอร์สี่ทิศทาง / ตู้ตั้ง Package"><span><i aria-hidden="true">🧼</i> ล้างแอร์สี่ทิศทาง / ตู้ตั้ง Package</span><small>1,500 บาท · 3 ชุดขึ้นไป 1,200</small></label></div>
-                <div><label><input type="checkbox" data-k="repair" value="ซ่อมแอร์ / ตรวจเช็กอาการ" data-d="rp"><span><i aria-hidden="true">🔧</i> ซ่อมแอร์ / เช็กอาการ</span><small>ไม่เย็น น้ำหยด เสียงดัง</small></label><button type="button" class="sdet" data-d="rp" hidden>✏️ รายละเอียด</button></div>
-                <div><label><input type="checkbox" data-k="remove" value="ถอดแอร์"><span><i aria-hidden="true">📦</i> ถอดแอร์</span><small>ผนัง 600 · แขวน 800 บาท</small></label></div>
-                <div><label><input type="checkbox" data-k="install" value="ติดตั้ง / ย้ายแอร์" data-d="mv"><span><i aria-hidden="true">🛠️</i> ติดตั้ง / ย้ายแอร์</span><small>เริ่ม 2,500 บาท</small></label><button type="button" class="sdet" data-d="mv" hidden>✏️ รายละเอียด</button></div>
-                <div><label><input type="checkbox" data-k="sell" value="ขายแอร์เก่า (รับซื้อถึงบ้าน)"><span><i aria-hidden="true">♻️</i> ขายแอร์เก่า</span><small>รับซื้อถึงบ้าน</small></label></div>
+                <div><label><input type="checkbox" data-k="wall" value="ล้างแอร์ผนัง"><span><i aria-hidden="true">🧼</i> ล้างแอร์ผนัง</span><small>เริ่ม 500 บาท</small></label><span class="qty" hidden><button type="button" class="qm" aria-label="ลดจำนวน">−</button><output>1</output><button type="button" class="qp" aria-label="เพิ่มจำนวน">+</button><small>เครื่อง</small></span></div>
+                <div><label><input type="checkbox" data-k="ceiling" value="ล้างแอร์แขวนใต้ฝ้า"><span><i aria-hidden="true">🧼</i> ล้างแอร์แขวนใต้ฝ้า</span><small>800 บาท</small></label><span class="qty" hidden><button type="button" class="qm" aria-label="ลดจำนวน">−</button><output>1</output><button type="button" class="qp" aria-label="เพิ่มจำนวน">+</button><small>เครื่อง</small></span></div>
+                <div><label><input type="checkbox" data-k="cassette" value="ล้างแอร์สี่ทิศทาง / ตู้ตั้ง Package"><span><i aria-hidden="true">🧼</i> ล้างแอร์สี่ทิศทาง / ตู้ตั้ง Package</span><small>1,500 บาท · 3 ชุดขึ้นไป 1,200</small></label><span class="qty" hidden><button type="button" class="qm" aria-label="ลดจำนวน">−</button><output>1</output><button type="button" class="qp" aria-label="เพิ่มจำนวน">+</button><small>เครื่อง</small></span></div>
+                <div><label><input type="checkbox" data-k="repair" value="ซ่อมแอร์ / ตรวจเช็กอาการ" data-d="rp"><span><i aria-hidden="true">🔧</i> ซ่อมแอร์ / เช็กอาการ</span><small>ไม่เย็น น้ำหยด เสียงดัง</small></label><span class="qty" hidden><button type="button" class="qm" aria-label="ลดจำนวน">−</button><output>1</output><button type="button" class="qp" aria-label="เพิ่มจำนวน">+</button><small>เครื่อง</small></span><button type="button" class="sdet" data-d="rp" hidden>✏️ รายละเอียด</button></div>
+                <div><label><input type="checkbox" data-k="remove" value="ถอดแอร์"><span><i aria-hidden="true">📦</i> ถอดแอร์</span><small>ผนัง 600 · แขวน 800 บาท</small></label><span class="qty" hidden><button type="button" class="qm" aria-label="ลดจำนวน">−</button><output>1</output><button type="button" class="qp" aria-label="เพิ่มจำนวน">+</button><small>เครื่อง</small></span></div>
+                <div><label><input type="checkbox" data-k="install" value="ติดตั้ง / ย้ายแอร์" data-d="mv"><span><i aria-hidden="true">🛠️</i> ติดตั้ง / ย้ายแอร์</span><small>เริ่ม 2,500 บาท</small></label><span class="qty" hidden><button type="button" class="qm" aria-label="ลดจำนวน">−</button><output>1</output><button type="button" class="qp" aria-label="เพิ่มจำนวน">+</button><small>เครื่อง</small></span><button type="button" class="sdet" data-d="mv" hidden>✏️ รายละเอียด</button></div>
+                <div><label><input type="checkbox" data-k="sell" value="ขายแอร์เก่า (รับซื้อถึงบ้าน)"><span><i aria-hidden="true">♻️</i> ขายแอร์เก่า</span><small>รับซื้อถึงบ้าน</small></label><span class="qty" hidden><button type="button" class="qm" aria-label="ลดจำนวน">−</button><output>1</output><button type="button" class="qp" aria-label="เพิ่มจำนวน">+</button><small>เครื่อง</small></span></div>
                 <div><label><input type="checkbox" data-k="other" value="งานช่างอื่น ๆ (ประปา ไฟฟ้า ประตู)" data-d="hm"><span><i aria-hidden="true">🏠</i> งานช่างอื่น ๆ</span><small>ประปา ไฟฟ้า ประตู</small></label><button type="button" class="sdet" data-d="hm" hidden>✏️ รายละเอียด</button></div>
             </div>
             <dialog class="rp" id="rp" aria-labelledby="rp_h">
@@ -331,9 +339,6 @@
                 <label class="lbl2">อยากให้ช่างทำอะไร (พิมพ์เพิ่มได้)<textarea id="hm_txt" placeholder="เช่น ก๊อกในห้องน้ำชั้น 2 น้ำซึม / ติดราวผ้าม่าน 2 จุด"></textarea></label>
                 <div class="rpf"><p class="rperr" style="color:#64748b;font-weight:600">ส่งรูปจุดที่ต้องการให้ทำในแชท LINE ได้ ช่างจะประเมินให้</p><button type="button" class="rpok">👍 OK บันทึก</button></div>
             </dialog>
-            <div class="step"><span style="font-weight:700;font-size:.9rem;color:#334155">จำนวนเครื่อง</span>
-                <button type="button" id="minus" aria-label="ลดจำนวน">−</button><output id="units">1</output><button type="button" id="plus" aria-label="เพิ่มจำนวน">+</button>
-            </div>
             <label style="margin-top:.7rem">บริการอื่น ๆ หรือสิ่งที่อยากแจ้งช่างเพิ่มเติม<textarea id="f_note" placeholder="ไม่บังคับ เช่น งานอื่นที่ไม่มีในรายการ ชั้นที่ ที่จอดรถ" style="min-height:3.2rem"></textarea></label>
         </div>
 
@@ -401,12 +406,22 @@
         $('f_time').addEventListener('input', function () { $('slot_t').checked = true; pickSlot(); });
         function pickSvc() {
             var on = $('svc').querySelectorAll('input:checked');
-            state.svc = [].map.call(on, function (i) { return i.value; }).join(', ');
+            state.items = [].map.call(on, function (i) {
+                var q = i.closest('div').querySelector('.qty output');
+                return { v: i.value, n: q ? +q.textContent : 0, clean: /ล้างแอร์/.test(i.value) };
+            });
+            state.svc = state.items.map(function (x) { return x.v; }).join(', ');
+            state.units = state.items.reduce(function (a, x) { return a + (x.clean ? x.n : 0); }, 0);
+            [].forEach.call($('svc').querySelectorAll('.qty'), function (q) { q.hidden = !q.closest('div').querySelector('input').checked; });
             [].forEach.call($('svc').querySelectorAll('.sdet'), function (b) { b.hidden = !$('svc').querySelector('input[data-d="' + b.dataset.d + '"]').checked; });
             update();
         }
         $('svc').addEventListener('change', function (e) { pickSvc(); if (e.target.checked && e.target.dataset.d) openDlg(e.target.dataset.d); });
-        $('svc').addEventListener('click', function (e) { var b = e.target.closest('.sdet'); if (b) openDlg(b.dataset.d); });
+        $('svc').addEventListener('click', function (e) {
+            var b = e.target.closest('.sdet'); if (b) openDlg(b.dataset.d);
+            var q = e.target.closest('.qm,.qp');
+            if (q) { var o = q.parentNode.querySelector('output'); o.textContent = Math.max(1, Math.min(50, +o.textContent + (q.classList.contains('qp') ? 1 : -1))); pickSvc(); }
+        });
         // รายละเอียดงานซ่อม
         function isRepair() { return /ซ่อมแอร์/.test(state.svc || ''); }
         function syms() {
@@ -471,8 +486,6 @@
             d.querySelector('.rpok').onclick = function () { closeDlg(d); };
             d.addEventListener('click', function (e) { if (e.target === d) closeDlg(d); });
         });
-        $('minus').onclick = function () { state.units = Math.max(1, state.units - 1); update(); };
-        $('plus').onclick = function () { state.units = Math.min(50, state.units + 1); update(); };
         ['f_name', 'f_phone', 'f_loc', 'f_note'].forEach(function (id) { $(id).addEventListener('input', update); });
 
         // ===== โซนค่าเดินทาง (ชมพู/ฟ้า/แดง) =====
@@ -558,7 +571,7 @@
             return [
                 'สวัสดีค่ะ/ครับ ขอคิวจากหน้าเว็บ 🙏',
                 '📅 ' + (state.day || '-') + ' · ' + (state.slot || '-'),
-                '🔧 ' + (state.svc || '-') + ' จำนวน ' + state.units + ' เครื่อง',
+                '🔧 ' + ((state.items || []).map(function (x) { return x.n ? x.v + ' จำนวน ' + x.n + ' เครื่อง' : x.v; }).join(', ') || '-'),
                 extraLines().join('\n'),
                 '👤 ' + (val('f_name') || '-') + (val('f_phone') ? ' · โทร ' + val('f_phone') : ''),
                 '📍 ' + (val('f_loc') || (state.pin ? 'ตามหมุด' : '-')),
@@ -574,7 +587,6 @@
             return m;
         }
         function update() {
-            $('units').textContent = state.units;
             renderZone();
             $('sum').textContent = message();
             var ok = missing().length === 0;
@@ -588,7 +600,7 @@
             copy();
             this.href = 'https://line.me/R/oaMessage/@195qaimc/?' + encodeURIComponent(message());
             $('after').hidden = false;
-            if (window.gtag) gtag('event', 'booking_line', { service: state.svc, units: state.units });
+            if (window.gtag) gtag('event', 'booking_line', { service: state.svc, units: (state.items || []).reduce(function (a, x) { return a + x.n; }, 0) });
         });
         // ใช้พื้นที่ที่ลูกค้าเคยเช็กหรือปักไว้ ไม่ต้องทำซ้ำ
         try {
@@ -608,8 +620,7 @@
         try {
             var qs = new URLSearchParams(location.search), k = qs.get('svc'), u = parseInt(qs.get('units'), 10);
             var pb = k && $('svc').querySelector('[data-k="' + k + '"]');
-            if (pb) { pb.checked = true; state.svc = pb.value; }
-            if (u > 0 && u <= 50) state.units = u;
+            if (pb) { pb.checked = true; if (u > 0 && u <= 50) { var po = pb.closest('div').querySelector('.qty output'); if (po) po.textContent = u; } pickSvc(); }
         } catch (e) {}
         update();
     })();

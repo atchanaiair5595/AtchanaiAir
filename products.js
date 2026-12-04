@@ -20,12 +20,11 @@
 // brochure : ลิงก์โบรชัวร์ทางการ   specUrl : ลิงก์ตารางสเปก   official : ลิงก์หน้ารุ่นบนเว็บแบรนด์   labelUrl : ลิงก์ตรวจฉลากเบอร์ 5
 // link     : ลิงก์ TikTok Shop (เฉพาะ from: 'tiktok')
 // ============================================================
-window.SHOP_ITEMS = [
-];
+window.SHOP_ITEMS = [];  // ใช้ SHOP_PREVIEW ด้านล่าง (พี่คิมอนุมัติ 4 ธ.ค. 2569)
 
 // รอพี่คิมตรวจ: แสดงเฉพาะตอนเปิดหน้าด้วย ?preview=1 (ราคาจากโบรชัวร์ร้าน ธ.ค. 2569)
 // poster : ไฟล์โบรชัวร์ร้านใน img/shop/ (รูปย่ออยู่ img/shop/t/)  stock 'check' = เช็กของก่อนสั่ง  priceNote : ข้อความใต้ราคา
-window.SHOP_PREVIEW = [
+window.SHOP_PREVIEW = window.SHOP_LIVE = [
     {"cat": "aircon", "from": "shop", "brand": "Central Air", "series": "JSFE", "model": "2JSFE09", "name": "แอร์ Central Air JSFE 9,000 BTU", "btu": 9000, "inverter": false, "price": 10900, "poster": "central-jsfe.webp", "stock": "ready", "pay": "after", "specs": ["ระบบธรรมดา (Fixed Speed)", "น้ำยา R32", "ไฟ 220V"], "warranty": ["คอมเพรสเซอร์ 10 ปี", "อะไหล่ 3 ปี", "(ตามเงื่อนไขบริษัท)"], "btuActual": 9600},
     {"cat": "aircon", "from": "shop", "brand": "Central Air", "series": "JSFE", "model": "2JSFE13", "name": "แอร์ Central Air JSFE 12,000 BTU", "btu": 12000, "inverter": false, "price": 11700, "poster": "central-jsfe.webp", "stock": "ready", "pay": "after", "specs": ["ระบบธรรมดา (Fixed Speed)", "น้ำยา R32", "ไฟ 220V"], "warranty": ["คอมเพรสเซอร์ 10 ปี", "อะไหล่ 3 ปี", "(ตามเงื่อนไขบริษัท)"], "btuActual": 12300},
     {"cat": "aircon", "from": "shop", "brand": "Central Air", "series": "JSFE", "model": "2JSFE18", "name": "แอร์ Central Air JSFE 18,000 BTU", "btu": 18000, "inverter": false, "price": 17300, "poster": "central-jsfe.webp", "stock": "ready", "pay": "after", "specs": ["ระบบธรรมดา (Fixed Speed)", "น้ำยา R32", "ไฟ 220V"], "warranty": ["คอมเพรสเซอร์ 10 ปี", "อะไหล่ 3 ปี", "(ตามเงื่อนไขบริษัท)"], "btuActual": 18300},
@@ -61,3 +60,5 @@ window.SHOP_DEMO = [
     { cat: 'heater', from: 'shop', brand: '(ตัวอย่าง)', model: 'DEMO-H1', name: 'เครื่องทำน้ำอุ่น (ตัวอย่าง)', price: 4500, stock: 'ready', pay: 'after', featured: true, specs: ['ติดตั้งมาตรฐาน รวมเดินสายดิน'] },
     { cat: 'acc', from: 'tiktok', name: 'ที่อุดท่อน้ำทิ้งแอร์ กันงูกันแมลง (ตัวอย่าง)', specs: ['กันงูและแมลงเข้าท่อน้ำทิ้ง'], price: 99, featured: true, link: '#' }
 ];
+
+window.SHOP_ITEMS = window.SHOP_LIVE;
