@@ -185,7 +185,7 @@
         โทร 065-789-3239, 091-669-5595 · <a href="index.html">กลับหน้าแรก</a>
     </footer>
 
-    <script src="products.js?v=4"></script>
+    <script src="products.js?v=5"></script>
     <script>
     (function () {
         'use strict';
@@ -257,7 +257,7 @@
                 var ws = list(it.cat === 'aircon' ? 'ประกันจากร้าน' : 'บริการจากร้าน', it.cat === 'aircon' ? ['รับประกันงานติดตั้ง 3 เดือน', 'ท่อทองแดงรั่ว ซ่อมฟรี 1 ปี', 'ฟรีค่าเดินทางในอำเภอเมืองนครราชสีมา', 'ร้านช่วยประสานงานเคลมกับผู้ผลิตให้'] : ['ฟรีค่าเดินทางในอำเภอเมืองนครราชสีมา', 'ร้านช่วยประสานงานเคลมกับผู้ผลิตให้']); ws.className = 'w-shop'; more.append(ws);
                 if (it.poster) { var bp = el('p'); bp.style.marginTop = '.35rem'; var ba2 = el('a', '', '🖼️ ดูโบรชัวร์ร้านภาพเต็ม'); ba2.href = 'img/shop/' + it.poster; ba2.target = '_blank'; ba2.rel = 'noopener'; bp.append(ba2); more.append(bp); }
                 (it.photos || []).forEach(function (ph) { var xp = el('p'); xp.style.marginTop = '.35rem'; var xa = el('a', '', ph[1]); xa.href = 'img/shop/' + ph[0]; xa.target = '_blank'; xa.rel = 'noopener'; xp.append(xa); more.append(xp); });
-                var links = [['brochure', '📄 ดาวน์โหลดโบรชัวร์ทางการ'], ['specUrl', '📑 ตารางสเปกจากผู้ผลิต'], ['official', '🌐 หน้ารุ่นนี้บนเว็บแบรนด์']];
+                var links = [['brochure', '📄 ดาวน์โหลดโบรชัวร์ทางการ'], ['specUrl', '📑 ตารางสเปกจากผู้ผลิต'], ['official', '🌐 หน้ารุ่นนี้บนเว็บแบรนด์'], ['seriesUrl', '🌐 ดูรุ่นทั้งซีรีส์บนเว็บแบรนด์'], ['retail', '🏬 ดูสเปกรุ่นนี้ที่ HomePro']];
                 links.forEach(function (L) { if (it[L[0]]) { var a = el('a', '', L[1]); a.href = it[L[0]]; a.target = '_blank'; a.rel = 'noopener'; var pp = el('p'); pp.style.marginTop = '.35rem'; pp.append(a); more.append(pp); } });
                 b.append(more);
                 var ask = el('a', 'card__btn', '💬 สอบถาม / จองติดตั้งรุ่นนี้');
