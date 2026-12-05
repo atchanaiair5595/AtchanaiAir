@@ -92,11 +92,17 @@
     }).sort(function (a, b) { return a.date < b.date ? 1 : -1; })[0];
     if (!e) return;
     var srcs = e.img ? [e.img] : ['https://lh3.googleusercontent.com/d/' + e.imgId + '=w720', 'https://drive.google.com/thumbnail?id=' + e.imgId + '&sz=w720'];
-    var cap = String(e.text || 'ประกาศจากร้านอัชนัยแอร์').slice(0, 120), im = new Image(), n = 0;
-    im.alt = 'ประกาศร้านอัชนัยแอร์ โคราช: ' + cap; im.decoding = 'async'; im.referrerPolicy = 'no-referrer';
+    var K = { festival: ['🎉', 'เทศกาล · วันสำคัญ'], shop: ['📢', 'ประกาศจากร้าน'], promo: ['🎁', 'โปรโมชั่น'], event: ['🎪', 'กิจกรรม'], merit: ['🙏', 'งานบุญ · น้อมรำลึก'], congrats: ['🎊', 'ร่วมยินดี'] };
+    var k = K[e.kind] ? e.kind : 'shop', title = String(e.title || e.text || 'ประกาศจากร้านอัชนัยแอร์').slice(0, 60), sub = e.title ? String(e.text || '').slice(0, 120) : '';
+    var st = e.status === 'open' ? '<span class="sc-st sc-open">✅ ร้านเปิดทำการปกติ</span>' : e.status === 'closed' ? '<span class="sc-st sc-shut">🔴 ร้านหยุดทำการ</span>' : '';
+    var end = RE.test(e.to || '') ? e.to : e.date, days = end !== e.date ? dm(e.date) + ' – ' + dm(end) : (e.date === TODAY ? 'วันนี้ ' : '') + dm(e.date);
+    var im = new Image(), n = 0;
+    im.alt = 'ประกาศร้านอัชนัยแอร์ โคราช: ' + title + (sub ? ' ' + sub : ''); im.decoding = 'async'; im.referrerPolicy = 'no-referrer';
     im.onload = function () {
-      box.innerHTML = '<div class="sc-post"><p>📢 ' + esc(cap) + '</p><a href="booking.html" aria-label="จองคิวช่างแอร์"></a><a class="sc-pbtn" href="booking.html">📅 จองคิว</a></div>';
-      box.querySelector('a').appendChild(im); box.hidden = false;
+      box.innerHTML = '<div class="sc-post sc-k-' + k + '"><div class="sc-ph"><span class="sc-chip">' + K[k][0] + ' ' + K[k][1] + '</span><span class="sc-day">📅 ' + days + '</span></div>' +
+        '<h2>' + esc(title) + '</h2>' + st + (sub ? '<p>' + esc(sub) + '</p>' : '') +
+        '<a class="sc-pim" href="booking.html" aria-label="จองคิวช่างแอร์"></a>' + (e.status === 'closed' ? '<a class="sc-pbtn" href="booking.html">📅 จองคิวล่วงหน้า</a>' : '<a class="sc-pbtn" href="booking.html">📅 จองคิว</a>') + '</div>';
+      box.querySelector('.sc-pim').appendChild(im); box.hidden = false;
       var old = document.getElementById('shop-notice'); if (old) old.hidden = true;
     };
     im.onerror = function () { if (++n < srcs.length) im.src = srcs[n]; };
