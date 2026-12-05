@@ -53,3 +53,13 @@
 .sc-box .sc-fx span { display: inline-block; animation: sc-twk 1s ease-in-out infinite; }
 .sc-box .sc-fx span:nth-child(2n) { animation-delay: .5s; }
 @media (prefers-reduced-motion: reduce) { .sc-burst, .sc-burst::before, .sc-burst::after, .sc-burst span b, .sc-burst em, .sc-ban, .sc-ban .sc-sp, .sc-box.sc-special h2, .sc-box .sc-fx span { animation: none; } }
+
+/* ===== ข้อความสั้นแบบสตอรี่: กรอบคำพูดจากช่างไน หายเองตามเวลา ===== */
+.sc-note { position: relative; display: block; width: 104px; box-sizing: border-box; background: #fff; border: 2.5px solid #f97316; border-radius: 1rem; padding: .4rem .45rem .45rem; margin-bottom: .45rem; color: #9a3412; font-weight: 900; font-size: .8rem; line-height: 1.35; text-align: center; text-decoration: none; box-shadow: 0 4px 12px rgba(249,115,22,.3); animation: sc-in .5s cubic-bezier(.3,1.6,.6,1) both, sc-bob 2.4s ease-in-out .5s infinite; }
+.sc-note::after { content: ""; position: absolute; left: 50%; bottom: -10px; margin-left: -8px; border: 8px solid transparent; border-top-color: #f97316; border-bottom: 0; }
+.sc-note .sc-nt { display: block; word-break: break-word; }
+.sc-note .sc-bar { display: block; height: 4px; background: #fed7aa; border-radius: 4px; margin-top: .35rem; overflow: hidden; }
+.sc-note .sc-bar i { display: block; height: 100%; width: 100%; background: #f97316; border-radius: 4px; transition: width 1s linear; }
+@keyframes sc-in { from { transform: scale(.3) translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes sc-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .sc-note { animation: none; } }

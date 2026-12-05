@@ -11,7 +11,12 @@
   function when(e) { return e.to && e.to !== e.date ? dm(e.date) + ' – ' + dm(e.to) : dm(e.date); }
   var TODAY = new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10);
 
+  var note = null;
+  function ts(s) { var t = Date.parse(s || ''); return isNaN(t) ? 0 : t; }
   function pick(list) {
+    var nowT = Date.now();
+    note = (list || []).filter(function (e) { return e && e.type === 'note' && e.text && ts(e.until) > nowT && (!e.from || ts(e.from) <= nowT); })
+      .sort(function (a, b) { return ts(b.from) - ts(a.from); })[0] || null;
     live = (list || []).filter(function (e) {
       if (!e || (e.type !== 'special' && e.type !== 'closed') || !RE.test(e.date || '')) return false;
       var end = RE.test(e.to || '') ? e.to : e.date, from = RE.test(e.from || '') ? e.from : shift(e.date, -7);
@@ -52,18 +57,34 @@
       '<a href="booking.html">' + (sp ? '📅 จองคิวเลย!' : '📅 จองคิววันอื่น') + '</a><button type="button" data-x>ปิด</button></div>';
     ov.hidden = false;
   }
+  function bubble(e) {
+    var a = document.createElement('a'), end = ts(e.until), beg = ts(e.from) || Date.now(), span = Math.max(end - beg, 6e4);
+    a.href = 'booking.html'; a.className = 'sc-note';
+    a.setAttribute('aria-label', 'ข้อความจากช่างไน: ' + e.text + ' กดเพื่อจองคิว');
+    a.innerHTML = '<span class="sc-nt">' + esc(String(e.text).slice(0, 80)) + '</span><span class="sc-bar" aria-hidden="true"><i></i></span>';
+    var bar = a.querySelector('.sc-bar i');
+    function tick() {
+      var left = end - Date.now();
+      if (left <= 0) { if (a.parentNode) a.parentNode.removeChild(a); return; }
+      bar.style.width = Math.max(4, Math.min(100, left / span * 100)) + '%';
+      setTimeout(tick, Math.min(30000, left));
+    }
+    tick();
+    return a;
+  }
   function mount() {
     var ava = document.querySelector('#wxBox .wx-ava');
     if (!ava) return false;
-    if (ava.querySelector('.sc-tag') || !live.length) return true;
+    if (ava.querySelector('.sc-tag,.sc-burst,.sc-note') || (!live.length && !note)) return true;
     ava.classList.add('has-cal');
     for (var i = live.length - 1; i >= 0; i--) ava.insertBefore(tag(live[i], i), ava.firstChild);
+    if (note) { var pic = ava.querySelector('img'); ava.insertBefore(bubble(note), pic && pic.parentNode === ava ? pic : null); }
     var card = document.querySelector('#wxBox .wx-card');
     for (var j = live.length - 1; j >= 0; j--) if (live[j].type === 'special' && card) card.parentNode.insertBefore(banner(live[j], j), card);
     return true;
   }
   function start(list) {
-    pick(list); if (!live.length || mount()) return;
+    pick(list); if ((!live.length && !note) || mount()) return;
     var box = document.getElementById('wxBox'); if (!box || !window.MutationObserver) return;
     var mo = new MutationObserver(function () { if (mount()) mo.disconnect(); });
     mo.observe(box, { childList: true, subtree: true });
