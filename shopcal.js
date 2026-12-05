@@ -83,7 +83,27 @@
     for (var j = live.length - 1; j >= 0; j--) if (live[j].type === 'special' && card) card.parentNode.insertBefore(banner(live[j], j), card);
     return true;
   }
+  /* โปสเตอร์กิจกรรม: {type:'poster', imgId (ไฟล์ใน Google Drive) หรือ img (/img/...), text, date, to} วาดลงใน #shop-poster */
+  function poster(list) {
+    var box = document.getElementById('shop-poster'); if (!box) return;
+    var e = (list || []).filter(function (x) {
+      return x && x.type === 'poster' && RE.test(x.date || '') && TODAY >= x.date && TODAY <= (RE.test(x.to || '') ? x.to : x.date) &&
+        (/^[\w-]{20,80}$/.test(x.imgId || '') || /^\/img\/[\w\/.-]+$/.test(x.img || ''));
+    }).sort(function (a, b) { return a.date < b.date ? 1 : -1; })[0];
+    if (!e) return;
+    var srcs = e.img ? [e.img] : ['https://lh3.googleusercontent.com/d/' + e.imgId + '=w720', 'https://drive.google.com/thumbnail?id=' + e.imgId + '&sz=w720'];
+    var cap = String(e.text || 'ประกาศจากร้านอัชนัยแอร์').slice(0, 120), im = new Image(), n = 0;
+    im.alt = 'ประกาศร้านอัชนัยแอร์ โคราช: ' + cap; im.decoding = 'async'; im.referrerPolicy = 'no-referrer';
+    im.onload = function () {
+      box.innerHTML = '<div class="sc-post"><p>📢 ' + esc(cap) + '</p><a href="booking.html" aria-label="จองคิวช่างแอร์"></a><a class="sc-pbtn" href="booking.html">📅 จองคิว</a></div>';
+      box.querySelector('a').appendChild(im); box.hidden = false;
+      var old = document.getElementById('shop-notice'); if (old) old.hidden = true;
+    };
+    im.onerror = function () { if (++n < srcs.length) im.src = srcs[n]; };
+    im.src = srcs[0];
+  }
   function start(list) {
+    poster(list);
     pick(list); if ((!live.length && !note) || mount()) return;
     var box = document.getElementById('wxBox'); if (!box || !window.MutationObserver) return;
     var mo = new MutationObserver(function () { if (mount()) mo.disconnect(); });
