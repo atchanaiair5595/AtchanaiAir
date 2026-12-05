@@ -1,46 +1,61 @@
-/* ปฏิทินร้านใบเล็ก: วาดลงใน #shopCal โชว์เฉพาะ วันหยุด (closed) และ วันที่ช่างไปเส้นทางพิเศษ (route) */
+/* ป้ายประกาศร้านเหนือหัวช่างไน
+   ปกติไม่ขึ้นอะไรเลย จะขึ้นเฉพาะเมื่อมีรายการที่ใกล้ถึง:
+   type 'special' = วันพิเศษ (ป้ายเขียว)  /  type 'closed' = ร้านหยุด (ป้ายแดง)
+   ขึ้นล่วงหน้า 7 วัน (หรือตาม from) แล้วหายเองเมื่อพ้นวันนั้น */
 (function () {
-  var el = document.getElementById('shopCal'); if (!el) return;
-  var TYPES = { closed: '🔴 ร้านหยุด', route: '🚗 ช่างไปเส้นทางพิเศษ' };
-  var MON = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+  var MON = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  var RE = /^\d{4}-\d\d-\d\d$/, ov, live = [];
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function iso(y, m, d) { return y + '-' + ('0' + (m + 1)).slice(-2) + '-' + ('0' + d).slice(-2); }
-  var now = new Date(Date.now() + 7 * 36e5), TY = now.getUTCFullYear(), TM = now.getUTCMonth();
-  var TODAY = iso(TY, TM, now.getUTCDate()), byDay = {}, vy = TY, vm = TM, sel = '';
-  function load(list) {
-    (list || []).forEach(function (e) {
-      if (!e || !TYPES[e.type] || !/^\d{4}-\d\d-\d\d$/.test(e.date || '')) return;
-      var end = /^\d{4}-\d\d-\d\d$/.test(e.to || '') ? e.to : e.date, d = new Date(e.date + 'T00:00:00Z'), n = 0;
-      while (n++ < 62) { var k = d.toISOString().slice(0, 10); if (k > end) break; if (!byDay[k]) byDay[k] = e; d.setUTCDate(d.getUTCDate() + 1); }
-    });
-    if (byDay[TODAY]) sel = TODAY;
+  function shift(k, n) { var d = new Date(k + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+  function dm(k) { return (+k.slice(8)) + ' ' + MON[+k.slice(5, 7) - 1]; }
+  function when(e) { return e.to && e.to !== e.date ? dm(e.date) + ' – ' + dm(e.to) : dm(e.date); }
+  var TODAY = new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10);
+
+  function pick(list) {
+    live = (list || []).filter(function (e) {
+      if (!e || (e.type !== 'special' && e.type !== 'closed') || !RE.test(e.date || '')) return false;
+      var end = RE.test(e.to || '') ? e.to : e.date, from = RE.test(e.from || '') ? e.from : shift(e.date, -7);
+      return TODAY >= from && TODAY <= end;
+    }).sort(function (a, b) { return a.date < b.date ? -1 : 1; }).slice(0, 2);
   }
-  function draw() {
-    var first = new Date(Date.UTC(vy, vm, 1)).getUTCDay(), days = new Date(Date.UTC(vy, vm + 1, 0)).getUTCDate();
-    var h = '<div class="sc-top"><button type="button" data-a="p" aria-label="เดือนก่อน">‹</button><h2>📅 ' + MON[vm] + ' ' + (vy + 543) + '</h2><button type="button" data-a="n" aria-label="เดือนถัดไป">›</button></div><div class="sc-grid">';
-    ['อา','จ','อ','พ','พฤ','ศ','ส'].forEach(function (w) { h += '<em>' + w + '</em>'; });
-    for (var i = 0; i < first; i++) h += '<span></span>';
-    for (var d = 1; d <= days; d++) {
-      var k = iso(vy, vm, d), e = byDay[k];
-      h += '<button type="button" class="sc-d' + (e ? ' ev sc-t-' + e.type : '') + (k < TODAY && !e ? ' past' : '') + (k === TODAY ? ' today' : '') + (k === sel ? ' sel' : '') + '"' + (e ? ' data-k="' + k + '"' : ' tabindex="-1"') + ' aria-label="' + d + ' ' + MON[vm] + (e ? ' ' + TYPES[e.type] : '') + (k === TODAY ? ' วันนี้' : '') + '">' + d + '</button>';
+  function tag(e, i) {
+    var b = document.createElement('button'), sp = e.type === 'special';
+    b.type = 'button'; b.className = 'sc-tag sc-' + e.type;
+    b.setAttribute('aria-label', (sp ? 'วันพิเศษ ' + (e.zone ? 'โซน' + e.zone + ' ' : '') : 'ร้านหยุด ') + when(e) + ' กดเพื่ออ่านรายละเอียด');
+    b.innerHTML = sp
+      ? '<b>⭐ SPECIAL DAY</b><i>' + when(e) + '</i>' + (e.zone ? '<span>โซน' + esc(e.zone) + '</span>' : '') + '<small>กดดู ›</small>'
+      : '<b>🔴 ร้านหยุด</b><i>' + when(e) + '</i><small>กดดู ›</small>';
+    b.onclick = function () { open(i); };
+    return b;
+  }
+  function open(i) {
+    var e = live[i], sp = e.type === 'special';
+    if (!ov) {
+      ov = document.createElement('div'); ov.className = 'sc-ov';
+      ov.addEventListener('click', function (ev) { if (ev.target === ov || (ev.target.closest && ev.target.closest('[data-x]'))) ov.hidden = true; });
+      document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') ov.hidden = true; });
+      document.body.appendChild(ov);
     }
-    h += '</div>';
-    var s = byDay[sel];
-    if (s && sel.slice(0, 7) === iso(vy, vm, 1).slice(0, 7)) h += '<div class="sc-info sc-t-' + s.type + '"><b>' + (+sel.slice(8)) + ' ' + MON[vm] + ' · ' + TYPES[s.type] + '</b>' + esc(s.text) + '</div>';
-    h += '<div class="sc-leg"><span><i class="sc-t-closed"></i>ร้านหยุด</span><span><i class="sc-t-route"></i>ช่างไปเส้นทางพิเศษ</span></div>' +
-      '<p class="sc-ask">วันอื่นเปิดบริการตามปกติ <a href="booking.html">สอบถามคิวเพิ่มเติมได้ ›</a></p>';
-    el.innerHTML = h;
+    ov.innerHTML = '<div class="sc-box sc-' + e.type + '" role="dialog" aria-modal="true" aria-label="ประกาศจากร้านอัชนัยแอร์">' +
+      '<h2>' + (sp ? '⭐ SPECIAL DAY' + (e.zone ? '<br>โซน' + esc(e.zone) : '') : '🔴 แจ้งวันหยุดร้าน') + '</h2>' +
+      '<div class="sc-date">📅 ' + when(e) + '</div><p>' + esc(e.text) + '</p>' +
+      '<a href="booking.html">' + (sp ? '📅 จองคิววันพิเศษ' : '📅 จองคิววันอื่น') + '</a><button type="button" data-x>ปิด</button></div>';
+    ov.hidden = false;
   }
-  el.className = 'sc'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'ปฏิทินวันหยุดและรอบบริการพิเศษของร้านอัชนัยแอร์');
-  el.addEventListener('click', function (ev) {
-    var b = ev.target.closest ? ev.target.closest('button') : null; if (!b) return;
-    if (b.dataset.a === 'p') { vm--; if (vm < 0) { vm = 11; vy--; } }
-    else if (b.dataset.a === 'n') { vm++; if (vm > 11) { vm = 0; vy++; } }
-    else if (b.dataset.k) sel = b.dataset.k; else return;
-    draw();
-  });
-  function start(list) { load(list); draw(); el.hidden = false; }
+  function mount() {
+    var ava = document.querySelector('#wxBox .wx-ava');
+    if (!ava) return false;
+    if (ava.querySelector('.sc-tag') || !live.length) return true;
+    ava.classList.add('has-cal');
+    for (var i = live.length - 1; i >= 0; i--) ava.insertBefore(tag(live[i], i), ava.firstChild);
+    return true;
+  }
+  function start(list) {
+    pick(list); if (!live.length || mount()) return;
+    var box = document.getElementById('wxBox'); if (!box || !window.MutationObserver) return;
+    var mo = new MutationObserver(function () { if (mount()) mo.disconnect(); });
+    mo.observe(box, { childList: true, subtree: true });
+  }
   if (window.SHOP_CAL_DATA) start(window.SHOP_CAL_DATA);
-  else if (window.SHOP_CAL_URL) fetch(window.SHOP_CAL_URL).then(function (r) { return r.json(); }).then(start).catch(function () { start([]); });
-  else start([]);
+  else if (window.SHOP_CAL_URL) fetch(window.SHOP_CAL_URL).then(function (r) { return r.json(); }).then(start).catch(function () {});
 })();
