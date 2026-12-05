@@ -69,5 +69,14 @@
     mo.observe(box, { childList: true, subtree: true });
   }
   if (window.SHOP_CAL_DATA) start(window.SHOP_CAL_DATA);
-  else if (window.SHOP_CAL_URL) fetch(window.SHOP_CAL_URL).then(function (r) { return r.json(); }).then(start).catch(function () {});
+  else if (window.SHOP_CAL_URL) {
+    var CK = 'shopNotices', hit = null;
+    try { hit = JSON.parse(sessionStorage.getItem(CK) || 'null'); } catch (e) {}
+    if (hit && Date.now() - hit.t < 3e5) start(hit.d);
+    else fetch(window.SHOP_CAL_URL).then(function (r) { return r.json(); }).then(function (d) {
+      if (!Array.isArray(d)) return;
+      try { sessionStorage.setItem(CK, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {}
+      start(d);
+    }).catch(function () {});
+  }
 })();
