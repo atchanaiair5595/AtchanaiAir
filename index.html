@@ -201,6 +201,18 @@
         </div>
     </header>
 
+    <!-- ===== ประกาศร้าน: โชว์ถึงวันที่ใน data-until (เวลาไทย) แล้วซ่อนเอง รูปโหลดเฉพาะตอนที่โชว์ ===== -->
+    <section id="shop-notice" class="no-print max-w-4xl mx-auto px-4 pt-6" data-until="2026-12-05" hidden>
+        <div class="bg-white border-2 border-sky-300 rounded-3xl shadow-sm overflow-hidden" style="max-width:480px;margin:0 auto">
+            <p class="text-center font-black text-slate-900 text-base px-3 pt-3">📢 ประกาศจากร้าน: วันนี้ 5 ธ.ค. เปิดทำการปกติ คิวว่าง จองได้เลยครับ</p>
+            <a href="booking.html" class="block p-3" aria-label="จองคิวช่างแอร์วันนี้">
+                <img data-src="/img/notice-2026-12-05.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="720" height="788" decoding="async" alt="ประกาศร้านอัชนัยแอร์ โคราช วันพ่อแห่งชาติ 5 ธันวาคม วันนี้ร้านเปิดทำการปกติ จำหน่ายแอร์ ติดตั้ง ล้างแอร์ ซ่อมแอร์ ย้ายแอร์ โทร 091-669-5595" style="display:block;width:100%;height:auto;border-radius:1rem">
+            </a>
+            <p class="text-center pb-3"><a href="booking.html" class="inline-block bg-orange-500 text-white font-black px-5 py-2 rounded-xl">📅 จองคิววันนี้</a></p>
+        </div>
+    </section>
+    <script>(function(){var n=document.getElementById('shop-notice');if(!n)return;var d=new Date(Date.now()+7*36e5).toISOString().slice(0,10);if(d<=n.dataset.until){var i=n.querySelector('img[data-src]');if(i)i.src=i.dataset.src;n.hidden=false;}})();</script>
+
     <!-- ===== 2) บริการของเรา (การ์ด 2 คอลัมน์) ===== -->
     <section class="no-print max-w-4xl mx-auto px-4 pt-8">
         <h2 class="text-xl font-black text-slate-900 mb-3">🛠️ บริการของเรา</h2>
