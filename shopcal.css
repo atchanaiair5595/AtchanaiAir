@@ -1,0 +1,34 @@
+/* ปฏิทินร้าน: ใบเล็กเหนือหัวช่างไน + ปฏิทินทั้งเดือน */
+.wx-ava.has-cal { display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+.sc-mini { width: 84px; padding: 0; border: 2px solid #e2e8f0; border-radius: .8rem; background: #fff; overflow: hidden; cursor: pointer; font-family: inherit; box-shadow: 0 3px 10px rgba(15,23,42,.12); text-align: center; }
+.sc-mini b { display: block; background: #dc2626; color: #fff; font-size: .72rem; padding: .15rem 0; }
+.sc-mini i { display: block; font-style: normal; font-weight: 900; font-size: 1.9rem; line-height: 1.15; color: #0f172a; }
+.sc-mini span { display: block; font-size: .72rem; font-weight: 800; padding: .2rem .15rem .3rem; line-height: 1.25; }
+.sc-mini small { display: block; font-size: .68rem; color: #1d4ed8; font-weight: 700; padding-bottom: .3rem; }
+.sc-ov { position: fixed; inset: 0; background: rgba(15,23,42,.55); z-index: 9990; display: flex; align-items: center; justify-content: center; padding: .75rem; }
+.sc-ov[hidden] { display: none; }
+.sc-box { background: #fff; border-radius: 1.25rem; width: 100%; max-width: 400px; max-height: 94vh; overflow: auto; padding: .9rem; font-family: inherit; color: #1e293b; }
+.sc-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .5rem; }
+.sc-top h2 { font-size: 1.05rem; font-weight: 900; margin: 0; }
+.sc-top button { border: 1px solid #cbd5e1; background: #f8fafc; border-radius: .7rem; min-width: 44px; height: 44px; font-size: 1.1rem; font-weight: 800; cursor: pointer; }
+.sc-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.sc-grid em { font-style: normal; text-align: center; font-size: .75rem; font-weight: 800; color: #64748b; padding: .2rem 0; }
+.sc-d { border: 0; border-radius: .55rem; min-height: 46px; font: inherit; font-weight: 800; font-size: 1rem; background: #f8fafc; color: #0f172a; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
+.sc-d u { text-decoration: none; font-size: .8rem; }
+.sc-d.past { opacity: .4; }
+.sc-d.today { outline: 3px solid #0ea5e9; outline-offset: -3px; }
+.sc-d.sel { box-shadow: 0 0 0 3px #1e293b inset; }
+.sc-t-closed { background: #dc2626 !important; color: #fff !important; }
+.sc-t-route { background: #fbcfe8 !important; }
+.sc-t-free { background: #bbf7d0 !important; }
+.sc-t-full { background: #fde68a !important; }
+.sc-t-promo { background: #fed7aa !important; }
+.sc-t-rain { background: #cbd5e1 !important; }
+.sc-t-hours { background: #bae6fd !important; }
+.sc-t-note { background: #fff !important; box-shadow: 0 0 0 2px #94a3b8 inset; }
+.sc-info { margin-top: .7rem; border-radius: .9rem; padding: .7rem .8rem; font-size: .95rem; line-height: 1.55; }
+.sc-info b { display: block; font-size: 1rem; }
+.sc-info a { display: inline-block; margin-top: .5rem; background: #f97316; color: #fff; font-weight: 900; padding: .5rem 1rem; border-radius: .7rem; text-decoration: none; }
+.sc-leg { display: flex; flex-wrap: wrap; gap: .3rem .6rem; margin-top: .7rem; font-size: .75rem; color: #475569; }
+.sc-leg span { display: inline-flex; align-items: center; gap: .25rem; }
+.sc-leg i { width: .9rem; height: .9rem; border-radius: .25rem; display: inline-block; }
