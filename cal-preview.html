@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>ตัวอย่างป้ายประกาศร้าน (เฉพาะร้าน)</title>
 <link rel="stylesheet" href="weather.css?v=5">
-<link rel="stylesheet" href="shopcal.css?v=4">
+<link rel="stylesheet" href="shopcal.css?v=5">
 <style>
 body{margin:0;background:#f1f5f9;font-family:Sarabun,sans-serif;color:#1e293b}
 .top{background:#fff;padding:1rem;border-bottom:1px solid #e2e8f0;font-size:.95rem;line-height:1.6}
@@ -18,12 +18,13 @@ main{max-width:720px;margin:0 auto;padding:1rem}
 <div class="top"><b>ตัวอย่างป้ายประกาศเหนือหัวช่างไน (ข้อมูลสมมุติ)</b>ปกติจะไม่มีป้ายอะไรเลย ป้ายขึ้นเฉพาะเมื่อพี่แจ้งวันพิเศษหรือวันหยุด กดที่ป้ายเพื่ออ่านรายละเอียด หน้านี้ลูกค้ายังไม่เห็น</div>
 <main><div id="wxBox" class="wx-lg" data-fallback hidden></div></main>
 <script>
+var _t=new Date(Date.now()+7*36e5), _d=function(n){var x=new Date(_t);x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10);};
 window.SHOP_CAL_DATA = [
- {date:'2026-12-08', type:'special', zone:'โนนสูง', text:'พิเศษสุด ๆ ฟรีค่าเดินทาง เฉพาะวันที่ 8 ธ.ค. นี้เท่านั้น ใครอยู่โนนสูงอยากล้างแอร์ กดจองคิวเข้ามาได้เลยครับ'},
- {date:'2026-12-09', type:'closed', text:'วันที่ 9 ธ.ค. นี้ร้านหยุดนะครับ ท่านใดอยากจองคิว นัดเป็นวันอื่นได้เลยครับ'}
+ {date:_d(0), type:'special', zone:'โนนสูง', perk:'ฟรีค่าเดินทาง', text:'พิเศษสุด ๆ! วันนี้ช่างไปโนนสูงพอดี ใครอยู่โนนสูงอยากล้างแอร์ กดจองคิวเข้ามาได้เลยครับ'},
+ {date:_d(4), type:'closed', text:'ร้านหยุด 1 วันนะครับ ท่านใดอยากจองคิว นัดเป็นวันอื่นได้เลยครับ'}
 ];
 </script>
 <script src="weather.js?v=9" defer></script>
-<script src="shopcal.js?v=3" defer></script>
+<script src="shopcal.js?v=4" defer></script>
 </body>
 </html>

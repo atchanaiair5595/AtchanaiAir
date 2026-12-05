@@ -18,13 +18,21 @@
       return TODAY >= from && TODAY <= end;
     }).sort(function (a, b) { return a.date < b.date ? -1 : 1; }).slice(0, 2);
   }
+  function only(e) { return e.date === TODAY && (!e.to || e.to === e.date) ? 'เฉพาะวันนี้เท่านั้น!' : 'เฉพาะ ' + when(e) + ' เท่านั้น!'; }
+  function perk(e) { return esc(e.perk || 'ฟรีค่าเดินทาง'); }
   function tag(e, i) {
     var b = document.createElement('button'), sp = e.type === 'special';
-    b.type = 'button'; b.className = 'sc-tag sc-' + e.type;
-    b.setAttribute('aria-label', (sp ? 'วันพิเศษ ' + (e.zone ? 'โซน' + e.zone + ' ' : '') : 'ร้านหยุด ') + when(e) + ' กดเพื่ออ่านรายละเอียด');
-    b.innerHTML = sp
-      ? '<b>⭐ SPECIAL DAY</b><i>' + when(e) + '</i>' + (e.zone ? '<span>โซน' + esc(e.zone) + '</span>' : '') + '<small>กดดู ›</small>'
-      : '<b>🔴 ร้านหยุด</b><i>' + when(e) + '</i><small>กดดู ›</small>';
+    b.type = 'button';
+    b.setAttribute('aria-label', (sp ? 'วันพิเศษ ' + (e.zone ? 'โซน' + e.zone + ' ' : '') + (e.perk || 'ฟรีค่าเดินทาง') + ' ' : 'ร้านหยุด ') + when(e) + ' กดเพื่ออ่านรายละเอียด');
+    if (sp) { b.className = 'sc-burst'; b.innerHTML = '<span><b>SPECIAL</b><i>DAY</i></span><em aria-hidden="true">✨</em><em aria-hidden="true">⭐</em><em aria-hidden="true">✨</em>'; }
+    else { b.className = 'sc-tag sc-closed'; b.innerHTML = '<b>🔴 ร้านหยุด</b><i>' + when(e) + '</i><small>กดดู ›</small>'; }
+    b.onclick = function () { open(i); };
+    return b;
+  }
+  function banner(e, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'sc-ban';
+    b.innerHTML = '<span class="sc-sp">⚡ SPECIAL</span><span class="sc-tx">' + (e.zone ? esc(e.zone) + ' ' : '') + '<u>' + perk(e) + '</u><small>' + only(e) + ' กดดูเลย ›</small></span>';
     b.onclick = function () { open(i); };
     return b;
   }
@@ -37,9 +45,11 @@
       document.body.appendChild(ov);
     }
     ov.innerHTML = '<div class="sc-box sc-' + e.type + '" role="dialog" aria-modal="true" aria-label="ประกาศจากร้านอัชนัยแอร์">' +
-      '<h2>' + (sp ? '⭐ SPECIAL DAY' + (e.zone ? '<br>โซน' + esc(e.zone) : '') : '🔴 แจ้งวันหยุดร้าน') + '</h2>' +
-      '<div class="sc-date">📅 ' + when(e) + '</div><p>' + esc(e.text) + '</p>' +
-      '<a href="booking.html">' + (sp ? '📅 จองคิววันพิเศษ' : '📅 จองคิววันอื่น') + '</a><button type="button" data-x>ปิด</button></div>';
+      (sp ? '<div class="sc-fx" aria-hidden="true"><span>🎉</span><span>⭐</span><span>🎊</span><span>⭐</span><span>🎉</span></div><h2>⚡ SPECIAL DAY ⚡</h2>' +
+            '<div class="sc-big">' + (e.zone ? 'โซน' + esc(e.zone) + '<br>' : '') + '<u>' + perk(e) + '</u></div><div class="sc-date">📅 ' + only(e) + '</div>'
+          : '<h2>🔴 แจ้งวันหยุดร้าน</h2><div class="sc-date">📅 ' + when(e) + '</div>') +
+      '<p>' + esc(e.text) + '</p>' +
+      '<a href="booking.html">' + (sp ? '📅 จองคิวเลย!' : '📅 จองคิววันอื่น') + '</a><button type="button" data-x>ปิด</button></div>';
     ov.hidden = false;
   }
   function mount() {
@@ -48,6 +58,8 @@
     if (ava.querySelector('.sc-tag') || !live.length) return true;
     ava.classList.add('has-cal');
     for (var i = live.length - 1; i >= 0; i--) ava.insertBefore(tag(live[i], i), ava.firstChild);
+    var card = document.querySelector('#wxBox .wx-card');
+    for (var j = live.length - 1; j >= 0; j--) if (live[j].type === 'special' && card) card.parentNode.insertBefore(banner(live[j], j), card);
     return true;
   }
   function start(list) {
