@@ -533,7 +533,7 @@
         // จำพื้นที่ไว้เฉพาะระหว่างเปิดเว็บรอบนี้ (ปิดเบราว์เซอร์หรือเกิน 2 ชม. ต้องเช็กใหม่) ใช้ร่วมกับหน้าพื้นที่บริการ
         function saveLoc(o) { try { if (o) { o.t = Date.now(); sessionStorage.setItem('aa_loc', JSON.stringify(o)); } else sessionStorage.removeItem('aa_loc'); } catch (e) {} }
         function setPin(lat, lon) {
-            state.pin = 'https://maps.google.com/?q=' + lat.toFixed(6) + ',' + lon.toFixed(6);
+            state.pin = 'https://www.google.com/maps/search/?api=1&query=' + lat.toFixed(6) + ',' + lon.toFixed(6);
             state.zkm = km(lat, lon); state.zone = state.zkm <= 20 ? 'p' : state.zkm <= 30 ? 'b' : 'r'; state.zname = ''; state.pre = '';
         }
         function setArea(value, place) {
