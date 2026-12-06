@@ -110,8 +110,7 @@
         .step output { font-size: 1.3rem; font-weight: 800; min-width: 2rem; text-align: center; }
         .sum { margin-top: 1rem; background: #f0f9ff; border: 1px dashed #7dd3fc; border-radius: 1rem; padding: .9rem 1rem; font-size: .9rem; white-space: pre-line; color: #0c4a6e; }
         .send { display: flex; width: 100%; justify-content: center; align-items: center; gap: .5rem; margin-top: 1rem; background: #06c755; color: #fff; font: inherit; font-weight: 800; font-size: 1.1rem; border: 0; border-radius: 1rem; padding: .95rem; text-decoration: none; cursor: pointer; box-shadow: 0 10px 22px -10px rgba(6,199,85,.8); }
-        .send[aria-disabled="true"] { background: #94a3b8; box-shadow: none; }
-        .err { color: #b91c1c; font-size: .85rem; font-weight: 700; margin-top: .6rem; text-align: center; }
+        .err { color: #9d174d; background: #fdf2f8; border: 1px solid #f9a8d4; border-radius: .8rem; padding: .55rem .8rem; font-size: .88rem; font-weight: 700; margin-top: .6rem; text-align: center; }
         .after { margin-top: .9rem; font-size: .85rem; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: .9rem; padding: .75rem .9rem; }
         .after button { font: inherit; font-weight: 700; color: #2563eb; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
         .info { margin-top: 1rem; font-size: .84rem; color: #475569; display: grid; gap: .35rem; }
@@ -352,8 +351,8 @@
 
         <p class="q" style="margin-top:1rem"><i>6</i> ตรวจข้อความก่อนส่ง</p>
         <div class="sum" id="sum"></div>
-        <a class="send" id="send" href="https://lin.ee/Vvo5Bdw" target="_blank" rel="noopener" aria-disabled="true">💬 ส่งขอคิวทาง LINE</a>
         <p class="err" id="err" hidden></p>
+        <a class="send" id="send" href="https://lin.ee/Vvo5Bdw" target="_blank" rel="noopener">💬 ส่งขอคิวทาง LINE</a>
         <div class="after" id="after" hidden>✅ ระบบคัดลอกข้อความไว้ให้แล้ว ถ้าเปิดแชทแล้วไม่มีข้อความขึ้น ให้กดค้างในช่องพิมพ์แล้วเลือก <b>วาง</b> จากนั้นกดส่ง · <button type="button" id="copy">คัดลอกอีกครั้ง</button></div>
 
         <div class="info">
@@ -580,11 +579,11 @@
         function message() {
             return [
                 'สวัสดีค่ะ/ครับ ขอคิวจากหน้าเว็บ 🙏',
-                '📅 ' + (state.day || '-') + ' · ' + (state.slot || '-'),
-                '🔧 ' + ((state.items || []).map(function (x) { return x.n ? x.v + ' จำนวน ' + x.n + ' เครื่อง' : x.v; }).join(', ') || '-'),
+                '📅 ' + (state.day || 'ยังไม่ระบุวัน') + ' · ' + (state.slot || 'เวลาไหนก็ได้'),
+                '🔧 ' + ((state.items || []).map(function (x) { return x.n ? x.v + ' จำนวน ' + x.n + ' เครื่อง' : x.v; }).join(', ') || 'ยังไม่ระบุ ขอคุยกับร้านก่อน'),
                 extraLines().join('\n'),
-                '👤 ' + (val('f_name') || '-') + (val('f_phone') ? ' · โทร ' + val('f_phone') : ''),
-                '📍 ' + (val('f_loc') || (state.pin ? 'ตามหมุด' : '-')),
+                '👤 ' + (val('f_name') || 'ไม่ระบุชื่อ') + (val('f_phone') ? ' · โทร ' + val('f_phone') : ''),
+                '📍 ' + (val('f_loc') || (state.pin ? 'ตามหมุด' : 'ยังไม่ระบุ')),
                 state.pin && '🗺️ หมุด: ' + state.pin,
                 zoneLine(),
                 val('f_note') && '📝 ' + val('f_note')
@@ -599,14 +598,12 @@
         function update() {
             renderZone();
             $('sum').textContent = message();
-            var ok = missing().length === 0;
-            $('send').setAttribute('aria-disabled', ok ? 'false' : 'true');
-            if (ok) $('err').hidden = true;
+            var m = missing();
+            $('err').textContent = '💗 กรอก ' + m.join(' / ') + ' เพิ่มอีกนิด ช่วยให้นัดหมายสะดวกรวดเร็วขึ้นค่ะ (ไม่กรอกก็กดส่งได้เลย)';
+            $('err').hidden = !m.length;
         }
         function copy() { try { navigator.clipboard.writeText(message()); } catch (e) {} }
         $('send').addEventListener('click', function (e) {
-            var m = missing();
-            if (m.length) { e.preventDefault(); $('err').textContent = 'ยังขาด: ' + m.join(', '); $('err').hidden = false; return; }
             copy();
             this.href = 'https://line.me/R/oaMessage/@195qaimc/?' + encodeURIComponent(message());
             $('after').hidden = false;
