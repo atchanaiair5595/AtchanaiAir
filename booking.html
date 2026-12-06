@@ -123,6 +123,12 @@
         .zhead button { margin-left: auto; border: 1.5px solid #cbd5e1; background: #fff; color: #1e3a8a; font: inherit; font-size: .8rem; font-weight: 700; border-radius: 999px; padding: .3rem .8rem; min-height: 2rem; cursor: pointer; }
         .pin { font: inherit; font-weight: 800; font-size: .95rem; padding: .7rem; border-radius: .8rem; border: 1.5px dashed #0369a1; background: #f0f9ff; color: #0369a1; cursor: pointer; }
         .pin.ok { border-style: solid; background: #eff6ff; border-color: #1e3a8a; color: #1e3a8a; }
+        .pinhint { margin: .2rem 0 .1rem; font-weight: 800; font-size: .95rem; text-align: center; color: #dc2626; animation: pinBlink 1s steps(1) infinite; }
+        .pin:not(.ok) { border: 2px solid #f97316; animation: pinFlash 1.4s ease-in-out infinite; }
+        @keyframes pinBlink { 0%, 100% { color: #dc2626; } 50% { color: #f97316; } }
+        @keyframes pinFlash { 0%, 100% { background: #fff7ed; color: #c2410c; box-shadow: 0 0 0 0 rgba(249,115,22,.55); } 50% { background: #f97316; color: #fff; box-shadow: 0 0 0 8px rgba(249,115,22,0); } }
+        .locbox:has(.pin.ok) .pinhint { display: none; }
+        @media (prefers-reduced-motion: reduce) { .pinhint, .pin:not(.ok) { animation: none; } }
         .pinmsg { font-size: .8rem; color: #475569; }
         .pinmsg a { color: #2563eb; font-weight: 700; }
         .foot { text-align: center; font-size: .75rem; color: #94a3b8; padding: 1.5rem 1rem 2.5rem; border-top: 1px solid #e2e8f0; background: #fff; }
@@ -201,6 +207,7 @@
             <div class="row">
                 <div class="locbox">
                     <span class="lbl">ปักหมุด หรือเลือกตำบล</span>
+                    <p class="pinhint">👇 ปักหมุดเพื่อแชร์โลเคชั่น กดปุ่มนี้ได้เลยค่ะ 👇</p>
                     <button type="button" class="pin" id="pin">📍 ปักหมุดตำแหน่งที่อยู่ตอนนี้</button>
                     <p class="pinmsg" id="pinmsg" hidden></p>
                     <label class="zsel">ตำบล<select id="f_zone"><option value="">— เลือกตำบล (ช่วยคำนวณค่าเดินทาง) —</option><option value="p|หมู่บ้านรอบ มทส.">หมู่บ้านรอบ มทส. / ใกล้ร้าน</option><optgroup label="≤20 กม. (ชมพู)"><option value="p|ต.สุรนารี">ต.สุรนารี</option><option value="p|ต.ไชยมงคล">ต.ไชยมงคล</option><option value="p|ต.โคกกรวด">ต.โคกกรวด</option><option value="p|ต.หนองบัวศาลา">ต.หนองบัวศาลา</option><option value="p|ต.โพธิ์กลาง">ต.โพธิ์กลาง</option><option value="p|ต.หมื่นไวย">ต.หมื่นไวย</option><option value="p|ต.ในเมือง">ต.ในเมือง</option><option value="p|ต.ธงชัยเหนือ">ต.ธงชัยเหนือ</option><option value="p|ต.บ้านใหม่">ต.บ้านใหม่</option><option value="p|ต.บ้านเกาะ">ต.บ้านเกาะ</option><option value="p|ต.หัวทะเล">ต.หัวทะเล</option><option value="p|ต.หนองกระทุ่ม">ต.หนองกระทุ่ม</option></optgroup><optgroup label="≤30 กม. (ฟ้า)"><option value="b|ต.จอหอ">ต.จอหอ</option><option value="b|ต.พุดซา">ต.พุดซา</option><option value="b|ต.สีมุม">ต.สีมุม</option><option value="b|ต.มะเริง">ต.มะเริง</option><option value="b|ต.ขามทะเลสอ">ต.ขามทะเลสอ</option></optgroup><optgroup label="30++ กม. (แดง)"><option value="r|ต.ด่านเกวียน">ต.ด่านเกวียน</option><option value="r|ต.พะเนา">ต.พะเนา</option><option value="r|ต.เมืองปัก">ต.เมืองปัก</option><option value="r|ต.บึงอ้อ">ต.บึงอ้อ</option><option value="r|ต.บ้านโพธิ์">ต.บ้านโพธิ์</option><option value="r|ต.ท่าอ่าง">ต.ท่าอ่าง</option><option value="r|ต.โคกสูง">ต.โคกสูง</option><option value="r|ต.หนองไข่น้ำ">ต.หนองไข่น้ำ</option><option value="r|ต.สะแกราช">ต.สะแกราช</option></optgroup><option value="?|ไม่แน่ใจ">ไม่แน่ใจ / ไม่อยู่ในรายการ</option></select></label>
