@@ -127,8 +127,9 @@
         .pin:not(.ok) { border: 2px solid #f97316; animation: pinFlash 1.4s ease-in-out infinite; }
         @keyframes pinBlink { 0%, 100% { color: #dc2626; } 50% { color: #f97316; } }
         @keyframes pinFlash { 0%, 100% { background: #fff7ed; color: #c2410c; box-shadow: 0 0 0 0 rgba(249,115,22,.55); } 50% { background: #f97316; color: #fff; box-shadow: 0 0 0 8px rgba(249,115,22,0); } }
-        .locbox:has(.pin.ok) .pinhint { display: none; }
-        @media (prefers-reduced-motion: reduce) { .pinhint, .pin:not(.ok) { animation: none; } }
+        .pinhint.done { color: #15803d; animation: pinNext 1.2s ease-in-out infinite; }
+        @keyframes pinNext { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+        @media (prefers-reduced-motion: reduce) { .pinhint, .pinhint.done, .pin:not(.ok) { animation: none; } }
         .pinmsg { font-size: .8rem; color: #475569; }
         .pinmsg a { color: #2563eb; font-weight: 700; }
         .foot { text-align: center; font-size: .75rem; color: #94a3b8; padding: 1.5rem 1rem 2.5rem; border-top: 1px solid #e2e8f0; background: #fff; }
@@ -528,6 +529,7 @@
             zoneBody();
             var mode = state.zone && state.pin ? 'pin' : state.zone && state.pre ? 'area' : '';
             $('zbox').parentNode.classList.toggle('pre', !!mode);
+            var ph = document.querySelector('.pinhint'); if (ph) { ph.textContent = mode ? '👇 เลือกวันที่สะดวกด้านล่างได้เลยค่ะ 👇' : '👇 ปักหมุดเพื่อแชร์โลเคชั่น กดปุ่มนี้ได้เลยค่ะ 👇'; ph.classList.toggle('done', !!mode); }
             $('loclbl').textContent = mode === 'pin' ? 'บ้านเลขที่ / จุดสังเกต (ไม่บังคับ)' : 'บ้านเลขที่ / จุดสังเกต';
             if (!mode) return;
             $('zbox').insertAdjacentHTML('afterbegin', '<div class="zhead"><b>✅ ' + (mode === 'pin' ? 'ปักหมุดแล้ว</b><a href="' + state.pin + '" target="_blank" rel="noopener">ดูแผนที่</a>' : state.pre + '</b>') +
