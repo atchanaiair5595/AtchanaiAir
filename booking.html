@@ -46,7 +46,7 @@
         .wrap { max-width: 40rem; margin: 0 auto; padding: 0 1rem 2rem; }
         .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 1.1rem; padding: 1rem; margin-top: 1rem; }
         .q { font-weight: 800; color: #0f172a; font-size: 1rem; display: flex; align-items: center; gap: .45rem; }
-        .q i { font-style: normal; background: #0369a1; color: #fff; width: 1.5rem; height: 1.5rem; border-radius: 50%; display: inline-grid; place-items: center; font-size: .8rem; flex: none; }
+        .q i { font-style: normal; background: #e0f2fe; color: #0369a1; width: 1.7rem; height: 1.7rem; border-radius: 50%; display: inline-grid; place-items: center; font-size: .8rem; flex: none; }
         .hint { font-size: .78rem; color: #64748b; margin-top: .15rem; }
         .pick { display: flex; flex-wrap: wrap; gap: .1rem 1rem; margin-top: .5rem; }
         .pick label, .svl label { display: flex; align-items: center; gap: .45rem; font-size: .93rem; min-height: 2.4rem; cursor: pointer; }
@@ -136,6 +136,20 @@
         .orline { display: flex; align-items: center; gap: .7rem; margin: .5rem 0 .2rem; color: #1e3a8a; font-weight: 900; font-size: 1.25rem; }
         .orline::before, .orline::after { content: ""; flex: 1; border-top: 2px dashed #94a3b8; }
         .locbox.pre > .orline { display: none; }
+        .stephead { margin-top: 1rem; background: linear-gradient(135deg,#fdf2f8,#fff7ed); border: 1.5px solid #f9a8d4; border-radius: 1.1rem; padding: .9rem .8rem .8rem; text-align: center; box-shadow: 0 6px 18px rgba(236,72,153,.10); }
+        .sh-t { margin: 0; color: #9d174d; font-weight: 800; font-size: 1rem; line-height: 1.55; }
+        .sh-t u { text-decoration-thickness: 2px; text-underline-offset: 3px; white-space: nowrap; }
+        .bounce { display: inline-block; animation: bounceY 1s ease-in-out infinite; }
+        @keyframes bounceY { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(5px); } }
+        .steps { list-style: none; margin: .7rem 0 0; padding: 0; display: flex; align-items: center; justify-content: center; gap: .15rem; flex-wrap: nowrap; }
+        .steps li { display: flex; align-items: center; gap: .25rem; font-size: .78rem; font-weight: 700; color: #334155; background: #fff; border-radius: 999px; padding: .2rem .5rem .2rem .25rem; white-space: nowrap; box-shadow: 0 1px 3px rgba(15,23,42,.08); }
+        .steps li + li { margin-left: .9rem; position: relative; }
+        .steps li + li::before { content: "›"; position: absolute; left: -.75rem; color: #f97316; font-weight: 900; }
+        .steps b { background: #f97316; color: #fff; width: 1.35rem; height: 1.35rem; border-radius: 50%; display: inline-grid; place-items: center; font-size: .75rem; }
+        .st { background: linear-gradient(135deg,#0369a1,#1e3a8a); color: #fff; font-size: .72rem; font-weight: 900; letter-spacing: .06em; border-radius: 999px; padding: .2rem .6rem; flex: none; }
+        .stepbar { margin: 1.4rem 0 -.3rem; font-size: 1.05rem; }
+        .q i:not(:empty) { font-size: .85rem; }
+        @media (prefers-reduced-motion: reduce) { .bounce { animation: none; } }
         .zhint { display: block; font-size: .88rem; font-weight: 700; color: #0369a1; margin-bottom: .25rem; text-align: center; }
         .pinmsg { font-size: .8rem; color: #475569; }
         .pinmsg a { color: #2563eb; font-weight: 700; }
@@ -209,12 +223,19 @@
         <p>เลือกวันและช่วงเวลาที่คุณสะดวก แล้วกดส่งทาง LINE ร้านจะตอบยืนยันคิวให้ภายในวันเดียวกัน</p>
     </div>
     <main class="wrap">
+        <div class="stephead">
+            <p class="sh-t"><span class="bounce" aria-hidden="true">⏬</span> เพิ่มนัดหมาย ใส่รายละเอียด<u>เพื่อความสะดวกรวดเร็ว</u>ค่ะ</p>
+            <ol class="steps" aria-label="จองคิวง่าย ๆ 3 ขั้นตอน">
+                <li><b>1</b>ปักหมุด</li>
+                <li><b>2</b>ใส่รายละเอียด</li>
+                <li><b>3</b>กดส่ง</li>
+            </ol>
+        </div>
         <div class="card">
-            <h2 class="q"><i>1</i> สถานที่</h2>
+            <h2 class="q"><span class="st">STEP 1</span> สถานที่</h2>
             <div class="row">
                 <div class="locbox">
-                    <p class="err" id="err1" style="margin:.2rem 0 .3rem">💗 กรอกอีกนิด ช่วยให้นัดหมาย<span style="white-space:nowrap"><u>สะดวกรวดเร็ว</u>ขึ้นค่ะ</span></p>
-                    <button type="button" class="pin" id="pin">📍 กดปุ่มนี้เพื่อแชร์โลเคชั่นทันที</button>
+                                        <button type="button" class="pin" id="pin">📍 กดปุ่มนี้เพื่อแชร์โลเคชั่นทันที</button>
                     <p class="pinmsg" id="pinmsg" hidden></p>
                     <div class="orline" aria-hidden="true"><span>หรือ</span></div>
                     <label class="zsel"><span class="zhint">ไม่ได้อยู่บ้าน ปักหมุดยาก? เลือกตำบลแทน&nbsp;👇</span><select id="f_zone"><option value="">— เลือกตำบล (ช่วยคำนวณค่าเดินทาง) —</option><option value="p|หมู่บ้านรอบ มทส.">หมู่บ้านรอบ มทส. / ใกล้ร้าน</option><optgroup label="≤20 กม. (ชมพู)"><option value="p|ต.สุรนารี">ต.สุรนารี</option><option value="p|ต.ไชยมงคล">ต.ไชยมงคล</option><option value="p|ต.โคกกรวด">ต.โคกกรวด</option><option value="p|ต.หนองบัวศาลา">ต.หนองบัวศาลา</option><option value="p|ต.โพธิ์กลาง">ต.โพธิ์กลาง</option><option value="p|ต.หมื่นไวย">ต.หมื่นไวย</option><option value="p|ต.ในเมือง">ต.ในเมือง</option><option value="p|ต.ธงชัยเหนือ">ต.ธงชัยเหนือ</option><option value="p|ต.บ้านใหม่">ต.บ้านใหม่</option><option value="p|ต.บ้านเกาะ">ต.บ้านเกาะ</option><option value="p|ต.หัวทะเล">ต.หัวทะเล</option><option value="p|ต.หนองกระทุ่ม">ต.หนองกระทุ่ม</option></optgroup><optgroup label="≤30 กม. (ฟ้า)"><option value="b|ต.จอหอ">ต.จอหอ</option><option value="b|ต.พุดซา">ต.พุดซา</option><option value="b|ต.สีมุม">ต.สีมุม</option><option value="b|ต.มะเริง">ต.มะเริง</option><option value="b|ต.ขามทะเลสอ">ต.ขามทะเลสอ</option></optgroup><optgroup label="30++ กม. (แดง)"><option value="r|ต.ด่านเกวียน">ต.ด่านเกวียน</option><option value="r|ต.พะเนา">ต.พะเนา</option><option value="r|ต.เมืองปัก">ต.เมืองปัก</option><option value="r|ต.บึงอ้อ">ต.บึงอ้อ</option><option value="r|ต.บ้านโพธิ์">ต.บ้านโพธิ์</option><option value="r|ต.ท่าอ่าง">ต.ท่าอ่าง</option><option value="r|ต.โคกสูง">ต.โคกสูง</option><option value="r|ต.หนองไข่น้ำ">ต.หนองไข่น้ำ</option><option value="r|ต.สะแกราช">ต.สะแกราช</option></optgroup><option value="?|ไม่แน่ใจ">ไม่แน่ใจ / ไม่อยู่ในรายการ</option></select></label>
@@ -225,14 +246,15 @@
             </div>
         </div>
 
+        <h2 class="q stepbar"><span class="st">STEP 2</span> ใส่รายละเอียดนัดหมาย</h2>
         <div class="card">
-            <h2 class="q"><i>2</i> วันที่สะดวก</h2>
+            <h2 class="q"><i>📅</i> วันที่สะดวก</h2>
             <p class="hint">เลื่อนซ้าย-ขวาเพื่อดูวันอื่น</p>
             <div class="days" id="days" role="group" aria-label="เลือกวัน"></div>
         </div>
 
         <div class="card">
-            <h2 class="q"><i>3</i> ข้อมูลติดต่อ</h2>
+            <h2 class="q"><i>👤</i> ข้อมูลติดต่อ</h2>
             <div class="row">
                 <label>ชื่อ<input id="f_name" autocomplete="name" placeholder="เช่น คุณแอน"></label>
                 <label>เบอร์โทร<input id="f_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="ไม่บังคับ"></label>
@@ -241,7 +263,7 @@
         </div>
 
         <div class="card">
-            <h2 class="q"><i>4</i> ช่วงเวลา</h2>
+            <h2 class="q"><i>⏰</i> ช่วงเวลา</h2>
             <div class="pick" id="slots" role="radiogroup" aria-label="เลือกช่วงเวลา">
                 <label><input type="radio" name="slot" value="ช่วงเช้า (8:00–12:00)"><i aria-hidden="true">🌤️</i>เช้า 8–12 น.</label>
                 <label><input type="radio" name="slot" value="ช่วงบ่าย (13:00–17:00)"><i aria-hidden="true">☀️</i>บ่าย 13–17 น.</label>
@@ -251,7 +273,7 @@
         </div>
 
         <div class="card">
-            <h2 class="q"><i>5</i> ต้องการบริการ <small style="font-weight:400;color:#64748b">(เลือกได้มากกว่า 1)</small></h2>
+            <h2 class="q"><i>🛠️</i> ต้องการบริการ <small style="font-weight:400;color:#64748b">(เลือกได้มากกว่า 1)</small></h2>
             <div class="svl" id="svc" role="group" aria-label="เลือกบริการ เลือกได้มากกว่า 1 อย่าง">
                 <div><label><input type="checkbox" data-k="wall" value="ล้างแอร์ผนัง"><span><i aria-hidden="true">🧼</i> ล้างแอร์ผนัง</span><small>เริ่ม 500 บาท</small></label><span class="qty" hidden><button type="button" class="qm" aria-label="ลดจำนวน">−</button><output>1</output><button type="button" class="qp" aria-label="เพิ่มจำนวน">+</button><small>เครื่อง</small></span></div>
                 <div><label><input type="checkbox" data-k="ceiling" value="ล้างแอร์แขวนใต้ฝ้า"><span><i aria-hidden="true">🧼</i> ล้างแอร์แขวนใต้ฝ้า</span><small>800 บาท</small></label><span class="qty" hidden><button type="button" class="qm" aria-label="ลดจำนวน">−</button><output>1</output><button type="button" class="qp" aria-label="เพิ่มจำนวน">+</button><small>เครื่อง</small></span></div>
@@ -358,7 +380,7 @@
             <p style="margin-top:.8rem;padding:.6rem .8rem;border-radius:.8rem;background:#fff7ed;border:1px solid #fdba74;font-size:.88rem;color:#7c2d12">👨‍👩‍👧 จองและชำระแทนคุณพ่อคุณแม่หรือคนที่บ้าน? <a href="service_family.html" style="color:#9a3412;font-weight:800">ดูรายละเอียดและจองแทนได้ที่นี่ →</a></p>
         </div>
 
-        <p class="q" style="margin-top:1rem"><i>6</i> ตรวจข้อความก่อนส่ง</p>
+        <h2 class="q stepbar"><span class="st">STEP 3</span> ตรวจข้อความ แล้วกดส่ง</h2>
         <div class="sum" id="sum"></div>
         <p class="ready">👇 เรียบร้อยแล้ว กดส่งได้เลยค่ะ 👇</p>
         <a class="send" id="send" href="https://lin.ee/Vvo5Bdw" target="_blank" rel="noopener">💬 ส่งขอคิวทาง LINE</a>
@@ -607,7 +629,6 @@
             renderZone();
             $('sum').textContent = message();
             var locDone = !!(state.pin || state.zone);
-            $('err1').hidden = locDone;
             $('nexthint').hidden = !locDone || !!state.day;
         }
         function copy() { try { navigator.clipboard.writeText(message()); } catch (e) {} }
