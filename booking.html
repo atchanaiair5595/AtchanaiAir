@@ -150,6 +150,9 @@
         .stepbar { margin: 1.4rem 0 -.3rem; font-size: 1.05rem; }
         .q i:not(:empty) { font-size: .85rem; }
         @media (prefers-reduced-motion: reduce) { .bounce { animation: none; } }
+        .opt { font-weight: 400; font-size: .78rem; color: #64748b; }
+        .req { font-weight: 800; font-size: .78rem; color: #dc2626; }
+        .namerr { margin: -.2rem 0 .2rem; color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; border-radius: .7rem; padding: .45rem .7rem; font-size: .85rem; font-weight: 700; }
         .zhint { display: block; font-size: .88rem; font-weight: 700; color: #0369a1; margin-bottom: .25rem; text-align: center; }
         .pinmsg { font-size: .8rem; color: #475569; }
         .pinmsg a { color: #2563eb; font-weight: 700; }
@@ -248,7 +251,7 @@
 
         <h2 class="q stepbar"><span class="st">STEP 2</span> ใส่รายละเอียดนัดหมาย</h2>
         <div class="card">
-            <h2 class="q"><i>📅</i> วันที่สะดวก</h2>
+            <h2 class="q"><i>📅</i> วันที่สะดวก <small class="opt">(ไม่บังคับ)</small></h2>
             <p class="hint">เลื่อนซ้าย-ขวาเพื่อดูวันอื่น</p>
             <div class="days" id="days" role="group" aria-label="เลือกวัน"></div>
         </div>
@@ -256,14 +259,15 @@
         <div class="card">
             <h2 class="q"><i>👤</i> ข้อมูลติดต่อ</h2>
             <div class="row">
-                <label>ชื่อ<input id="f_name" autocomplete="name" placeholder="เช่น คุณแอน"></label>
-                <label>เบอร์โทร<input id="f_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="ไม่บังคับ"></label>
-                <label><span id="loclbl">บ้านเลขที่ / จุดสังเกต</span><input id="f_loc" placeholder="เช่น หอ... ประตู 4 มทส. / หมู่บ้าน..."></label>
+                <label><span>ชื่อ-นามสกุล <small class="req">* จำเป็น</small></span><input id="f_name" autocomplete="name" required aria-required="true" placeholder="เช่น แอน ใจดี"></label>
+                <p class="namerr" id="namerr" role="alert" hidden>✍️ ช่วยกรอกชื่อ-นามสกุลก่อนส่งนะคะ</p>
+                <label><span>เบอร์โทร <small class="opt">(ไม่บังคับ)</small></span><input id="f_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="เช่น 08x-xxx-xxxx"></label>
+                <label><span id="loclbl">บ้านเลขที่ / จุดสังเกต <small class="opt">(ไม่บังคับ)</small></span><input id="f_loc" placeholder="เช่น หอ... ประตู 4 มทส. / หมู่บ้าน..."></label>
             </div>
         </div>
 
         <div class="card">
-            <h2 class="q"><i>⏰</i> ช่วงเวลา</h2>
+            <h2 class="q"><i>⏰</i> ช่วงเวลา <small class="opt">(ไม่บังคับ)</small></h2>
             <div class="pick" id="slots" role="radiogroup" aria-label="เลือกช่วงเวลา">
                 <label><input type="radio" name="slot" value="ช่วงเช้า (8:00–12:00)"><i aria-hidden="true">🌤️</i>เช้า 8–12 น.</label>
                 <label><input type="radio" name="slot" value="ช่วงบ่าย (13:00–17:00)"><i aria-hidden="true">☀️</i>บ่าย 13–17 น.</label>
@@ -273,7 +277,7 @@
         </div>
 
         <div class="card">
-            <h2 class="q"><i>🛠️</i> ต้องการบริการ <small style="font-weight:400;color:#64748b">(เลือกได้มากกว่า 1)</small></h2>
+            <h2 class="q"><i>🛠️</i> ต้องการบริการ <small class="opt">(ไม่บังคับ · ไม่แน่ใจเว้นไว้ได้ เลือกได้มากกว่า 1)</small></h2>
             <div class="svl" id="svc" role="group" aria-label="เลือกบริการ เลือกได้มากกว่า 1 อย่าง">
                 <div><label><input type="checkbox" data-k="wall" value="ล้างแอร์ผนัง"><span><i aria-hidden="true">🧼</i> ล้างแอร์ผนัง</span><small>เริ่ม 500 บาท</small></label><span class="qty" hidden><button type="button" class="qm" aria-label="ลดจำนวน">−</button><output>1</output><button type="button" class="qp" aria-label="เพิ่มจำนวน">+</button><small>เครื่อง</small></span></div>
                 <div><label><input type="checkbox" data-k="ceiling" value="ล้างแอร์แขวนใต้ฝ้า"><span><i aria-hidden="true">🧼</i> ล้างแอร์แขวนใต้ฝ้า</span><small>800 บาท</small></label><span class="qty" hidden><button type="button" class="qm" aria-label="ลดจำนวน">−</button><output>1</output><button type="button" class="qp" aria-label="เพิ่มจำนวน">+</button><small>เครื่อง</small></span></div>
@@ -376,7 +380,7 @@
                 <label class="lbl2">อยากให้ช่างทำอะไร (พิมพ์เพิ่มได้)<textarea id="hm_txt" placeholder="เช่น ก๊อกในห้องน้ำชั้น 2 น้ำซึม / ติดราวผ้าม่าน 2 จุด"></textarea></label>
                 <div class="rpf"><p class="rperr" style="color:#64748b;font-weight:600">ส่งรูปจุดที่ต้องการให้ทำในแชท LINE ได้ ช่างจะประเมินให้</p><button type="button" class="rpok">👍 OK บันทึก</button></div>
             </dialog>
-            <label style="margin-top:.7rem">บริการอื่น ๆ หรือสิ่งที่อยากแจ้งช่างเพิ่มเติม<textarea id="f_note" placeholder="ไม่บังคับ เช่น งานอื่นที่ไม่มีในรายการ ชั้นที่ ที่จอดรถ" style="min-height:3.2rem"></textarea></label>
+            <label style="margin-top:.7rem"><span>บริการอื่น ๆ หรือสิ่งที่อยากแจ้งช่างเพิ่มเติม <small class="opt">(ไม่บังคับ)</small></span><textarea id="f_note" placeholder="เช่น งานอื่นที่ไม่มีในรายการ ชั้นที่ ที่จอดรถ" style="min-height:3.2rem"></textarea></label>
             <p style="margin-top:.8rem;padding:.6rem .8rem;border-radius:.8rem;background:#fff7ed;border:1px solid #fdba74;font-size:.88rem;color:#7c2d12">👨‍👩‍👧 จองและชำระแทนคุณพ่อคุณแม่หรือคนที่บ้าน? <a href="service_family.html" style="color:#9a3412;font-weight:800">ดูรายละเอียดและจองแทนได้ที่นี่ →</a></p>
         </div>
 
@@ -526,6 +530,7 @@
             d.addEventListener('click', function (e) { if (e.target === d) closeDlg(d); });
         });
         ['f_name', 'f_phone', 'f_loc', 'f_note'].forEach(function (id) { $(id).addEventListener('input', update); });
+        $('f_name').addEventListener('input', function () { if (val('f_name')) $('namerr').hidden = true; });
 
         // ===== โซนค่าเดินทาง (ชมพู/ฟ้า/แดง) =====
         var SHOP = [14.8583194, 102.0290048];
@@ -559,7 +564,6 @@
             zoneBody();
             var mode = state.zone && state.pin ? 'pin' : state.zone && state.pre ? 'area' : '';
             $('zbox').parentNode.classList.toggle('pre', !!mode);
-            $('loclbl').textContent = mode === 'pin' ? 'บ้านเลขที่ / จุดสังเกต (ไม่บังคับ)' : 'บ้านเลขที่ / จุดสังเกต';
             if (!mode) return;
             $('zbox').insertAdjacentHTML('afterbegin', '<div class="zhead"><b>✅ ' + (mode === 'pin' ? 'ปักหมุดแล้ว</b><a href="' + state.pin + '" target="_blank" rel="noopener">ดูแผนที่</a>' : state.pre + '</b>') +
                 '<button type="button" id="rezone">เปลี่ยน</button></div>');
@@ -633,6 +637,11 @@
         }
         function copy() { try { navigator.clipboard.writeText(message()); } catch (e) {} }
         $('send').addEventListener('click', function (e) {
+            if (!val('f_name')) {
+                e.preventDefault(); $('namerr').hidden = false;
+                $('f_name').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('f_name').focus({ preventScroll: true });
+                return;
+            }
             copy();
             this.href = 'https://line.me/R/oaMessage/@195qaimc/?' + encodeURIComponent(message());
             $('after').hidden = false;
