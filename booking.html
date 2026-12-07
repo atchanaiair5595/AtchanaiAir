@@ -207,11 +207,12 @@
             <div class="row">
                 <div class="locbox">
                     <span class="lbl">ปักหมุด หรือเลือกตำบล</span>
-                    <p class="err" id="err" style="margin:.2rem 0 .3rem" hidden></p>
+                    <p class="err" id="err1" style="margin:.2rem 0 .3rem" hidden></p>
                     <button type="button" class="pin" id="pin">📍 กดปุ่มนี้เพื่อแชร์โลเคชั่นทันที</button>
                     <p class="pinmsg" id="pinmsg" hidden></p>
                     <label class="zsel"><span class="zhint">กรณีไม่สะดวกปักหมุด ให้เลือกตำบลแทนตรงนี้ได้ค่ะ&nbsp;👇</span><select id="f_zone"><option value="">— เลือกตำบล (ช่วยคำนวณค่าเดินทาง) —</option><option value="p|หมู่บ้านรอบ มทส.">หมู่บ้านรอบ มทส. / ใกล้ร้าน</option><optgroup label="≤20 กม. (ชมพู)"><option value="p|ต.สุรนารี">ต.สุรนารี</option><option value="p|ต.ไชยมงคล">ต.ไชยมงคล</option><option value="p|ต.โคกกรวด">ต.โคกกรวด</option><option value="p|ต.หนองบัวศาลา">ต.หนองบัวศาลา</option><option value="p|ต.โพธิ์กลาง">ต.โพธิ์กลาง</option><option value="p|ต.หมื่นไวย">ต.หมื่นไวย</option><option value="p|ต.ในเมือง">ต.ในเมือง</option><option value="p|ต.ธงชัยเหนือ">ต.ธงชัยเหนือ</option><option value="p|ต.บ้านใหม่">ต.บ้านใหม่</option><option value="p|ต.บ้านเกาะ">ต.บ้านเกาะ</option><option value="p|ต.หัวทะเล">ต.หัวทะเล</option><option value="p|ต.หนองกระทุ่ม">ต.หนองกระทุ่ม</option></optgroup><optgroup label="≤30 กม. (ฟ้า)"><option value="b|ต.จอหอ">ต.จอหอ</option><option value="b|ต.พุดซา">ต.พุดซา</option><option value="b|ต.สีมุม">ต.สีมุม</option><option value="b|ต.มะเริง">ต.มะเริง</option><option value="b|ต.ขามทะเลสอ">ต.ขามทะเลสอ</option></optgroup><optgroup label="30++ กม. (แดง)"><option value="r|ต.ด่านเกวียน">ต.ด่านเกวียน</option><option value="r|ต.พะเนา">ต.พะเนา</option><option value="r|ต.เมืองปัก">ต.เมืองปัก</option><option value="r|ต.บึงอ้อ">ต.บึงอ้อ</option><option value="r|ต.บ้านโพธิ์">ต.บ้านโพธิ์</option><option value="r|ต.ท่าอ่าง">ต.ท่าอ่าง</option><option value="r|ต.โคกสูง">ต.โคกสูง</option><option value="r|ต.หนองไข่น้ำ">ต.หนองไข่น้ำ</option><option value="r|ต.สะแกราช">ต.สะแกราช</option></optgroup><option value="?|ไม่แน่ใจ">ไม่แน่ใจ / ไม่อยู่ในรายการ</option></select></label>
                     <div class="zbox" id="zbox" role="status" hidden></div>
+                    <p class="pinhint done" id="nexthint" hidden>👇 เลือกวันที่สะดวกด้านล่างได้เลยค่ะ 👇</p>
                     <p class="pinmsg zlink"><a href="service_area.html">ดูพื้นที่บริการและค่าเดินทางทั้งหมด</a></p>
                 </div>
             </div>
@@ -352,6 +353,7 @@
 
         <p class="q" style="margin-top:1rem"><i>6</i> ตรวจข้อความก่อนส่ง</p>
         <div class="sum" id="sum"></div>
+        <p class="err" id="err" hidden></p>
         <a class="send" id="send" href="https://lin.ee/Vvo5Bdw" target="_blank" rel="noopener">💬 ส่งขอคิวทาง LINE</a>
         <div class="after" id="after" hidden>✅ ระบบคัดลอกข้อความไว้ให้แล้ว ถ้าเปิดแชทแล้วไม่มีข้อความขึ้น ให้กดค้างในช่องพิมพ์แล้วเลือก <b>วาง</b> จากนั้นกดส่ง · <button type="button" id="copy">คัดลอกอีกครั้ง</button></div>
 
@@ -591,7 +593,7 @@
         function missing() {
             var m = [];
             if (!state.day) m.push('วันที่'); if (!state.slot) m.push('ช่วงเวลา'); if (!state.svc) m.push('บริการ');
-            if (!val('f_name')) m.push('ชื่อ'); if (!val('f_loc') && !state.pin) m.push('สถานที่ (ปักหมุดหรือพิมพ์)');
+            if (!val('f_name')) m.push('ชื่อ'); if (!val('f_loc') && !state.pin && !state.zone) m.push('สถานที่ (ปักหมุดหรือพิมพ์)');
             return m;
         }
         function update() {
@@ -600,6 +602,10 @@
             var m = missing();
             $('err').textContent = '💗 กรอก ' + m.join(' / ') + ' เพิ่มอีกนิด ช่วยให้นัดหมายสะดวกรวดเร็วขึ้นค่ะ (ไม่กรอกก็กดส่งได้เลย)';
             $('err').hidden = !m.length;
+            var locDone = !!(state.pin || state.zone);
+            $('err1').textContent = $('err').textContent;
+            $('err1').hidden = locDone || !m.length;
+            $('nexthint').hidden = !locDone || !!state.day;
         }
         function copy() { try { navigator.clipboard.writeText(message()); } catch (e) {} }
         $('send').addEventListener('click', function (e) {
