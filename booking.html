@@ -206,7 +206,7 @@
             <div class="row">
                 <div class="locbox">
                     <span class="lbl">ปักหมุด หรือเลือกตำบล</span>
-                    <p class="pinhint">👇 ปักหมุดเพื่อแชร์โลเคชั่น กดปุ่มนี้ได้เลยค่ะ 👇</p>
+                    <p class="err" id="err" style="margin:.2rem 0 .3rem" hidden></p>
                     <button type="button" class="pin" id="pin">📍 ปักหมุดตำแหน่งที่อยู่ตอนนี้</button>
                     <p class="pinmsg" id="pinmsg" hidden></p>
                     <label class="zsel">ตำบล<select id="f_zone"><option value="">— เลือกตำบล (ช่วยคำนวณค่าเดินทาง) —</option><option value="p|หมู่บ้านรอบ มทส.">หมู่บ้านรอบ มทส. / ใกล้ร้าน</option><optgroup label="≤20 กม. (ชมพู)"><option value="p|ต.สุรนารี">ต.สุรนารี</option><option value="p|ต.ไชยมงคล">ต.ไชยมงคล</option><option value="p|ต.โคกกรวด">ต.โคกกรวด</option><option value="p|ต.หนองบัวศาลา">ต.หนองบัวศาลา</option><option value="p|ต.โพธิ์กลาง">ต.โพธิ์กลาง</option><option value="p|ต.หมื่นไวย">ต.หมื่นไวย</option><option value="p|ต.ในเมือง">ต.ในเมือง</option><option value="p|ต.ธงชัยเหนือ">ต.ธงชัยเหนือ</option><option value="p|ต.บ้านใหม่">ต.บ้านใหม่</option><option value="p|ต.บ้านเกาะ">ต.บ้านเกาะ</option><option value="p|ต.หัวทะเล">ต.หัวทะเล</option><option value="p|ต.หนองกระทุ่ม">ต.หนองกระทุ่ม</option></optgroup><optgroup label="≤30 กม. (ฟ้า)"><option value="b|ต.จอหอ">ต.จอหอ</option><option value="b|ต.พุดซา">ต.พุดซา</option><option value="b|ต.สีมุม">ต.สีมุม</option><option value="b|ต.มะเริง">ต.มะเริง</option><option value="b|ต.ขามทะเลสอ">ต.ขามทะเลสอ</option></optgroup><optgroup label="30++ กม. (แดง)"><option value="r|ต.ด่านเกวียน">ต.ด่านเกวียน</option><option value="r|ต.พะเนา">ต.พะเนา</option><option value="r|ต.เมืองปัก">ต.เมืองปัก</option><option value="r|ต.บึงอ้อ">ต.บึงอ้อ</option><option value="r|ต.บ้านโพธิ์">ต.บ้านโพธิ์</option><option value="r|ต.ท่าอ่าง">ต.ท่าอ่าง</option><option value="r|ต.โคกสูง">ต.โคกสูง</option><option value="r|ต.หนองไข่น้ำ">ต.หนองไข่น้ำ</option><option value="r|ต.สะแกราช">ต.สะแกราช</option></optgroup><option value="?|ไม่แน่ใจ">ไม่แน่ใจ / ไม่อยู่ในรายการ</option></select></label>
@@ -351,7 +351,6 @@
 
         <p class="q" style="margin-top:1rem"><i>6</i> ตรวจข้อความก่อนส่ง</p>
         <div class="sum" id="sum"></div>
-        <p class="err" id="err" hidden></p>
         <a class="send" id="send" href="https://lin.ee/Vvo5Bdw" target="_blank" rel="noopener">💬 ส่งขอคิวทาง LINE</a>
         <div class="after" id="after" hidden>✅ ระบบคัดลอกข้อความไว้ให้แล้ว ถ้าเปิดแชทแล้วไม่มีข้อความขึ้น ให้กดค้างในช่องพิมพ์แล้วเลือก <b>วาง</b> จากนั้นกดส่ง · <button type="button" id="copy">คัดลอกอีกครั้ง</button></div>
 
@@ -528,7 +527,6 @@
             zoneBody();
             var mode = state.zone && state.pin ? 'pin' : state.zone && state.pre ? 'area' : '';
             $('zbox').parentNode.classList.toggle('pre', !!mode);
-            var ph = document.querySelector('.pinhint'); if (ph) { ph.textContent = mode ? '👇 เลือกวันที่สะดวกด้านล่างได้เลยค่ะ 👇' : '👇 ปักหมุดเพื่อแชร์โลเคชั่น กดปุ่มนี้ได้เลยค่ะ 👇'; ph.classList.toggle('done', !!mode); }
             $('loclbl').textContent = mode === 'pin' ? 'บ้านเลขที่ / จุดสังเกต (ไม่บังคับ)' : 'บ้านเลขที่ / จุดสังเกต';
             if (!mode) return;
             $('zbox').insertAdjacentHTML('afterbegin', '<div class="zhead"><b>✅ ' + (mode === 'pin' ? 'ปักหมุดแล้ว</b><a href="' + state.pin + '" target="_blank" rel="noopener">ดูแผนที่</a>' : state.pre + '</b>') +
