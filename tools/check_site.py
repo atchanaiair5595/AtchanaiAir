@@ -22,4 +22,7 @@ for p in glob.glob('img/**/*', recursive=True):
     if os.path.isfile(p) and os.path.getsize(p) > 300_000 and not p.endswith('.ico'):
         bad.append(f'{p}: รูปใหญ่เกิน 300 KB ({os.path.getsize(p)//1024} KB)')
 print('\n'.join(bad) if bad else '✅ ผ่านทุกข้อ: คำอธิบายรูป ไอคอน ปุ่ม ลิงก์ข้ามเนื้อหา รูป WebP ขนาดไฟล์')
-sys.exit(1 if bad else 0)
+# ตรวจแบบเปิดหน้าจริง: ช่องกรอก ลิงก์ หัวข้อหลัก สีตัดกัน
+import subprocess
+rc = subprocess.call([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'check_a11y.py')])
+sys.exit(1 if (bad or rc) else 0)

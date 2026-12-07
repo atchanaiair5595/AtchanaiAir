@@ -30,7 +30,7 @@
 .s-menu__head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.75rem; }
 .s-menu__title { font-weight: 800; font-size: 1.05rem; color: #0f172a; }
 .s-menu__close { width: 2.25rem; height: 2.25rem; border: 0; border-radius: 0.6rem; background: #f1f5f9; color: #334155; font-size: 1.1rem; cursor: pointer; }
-.s-menu__label { font-size: 0.72rem; font-weight: 800; color: #94a3b8; text-transform: uppercase; margin: 1rem 0 0.4rem; }
+.s-menu__label { font-size: 0.72rem; font-weight: 800; color: #64748b; text-transform: uppercase; margin: 1rem 0 0.4rem; }
 .s-menu a { text-decoration: none; }
 .s-main a {
     display: flex; align-items: center; gap: 0.75rem; padding: 0.8rem 0.9rem; margin-bottom: 0.45rem;
