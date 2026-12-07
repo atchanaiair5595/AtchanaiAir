@@ -22,7 +22,7 @@
       '<span style="flex:1 1 220px">🍪 เว็บนี้ใช้คุกกี้เพื่อนับจำนวนผู้เข้าชม ช่วยให้เราปรับปรุงบริการ ไม่เก็บข้อมูลส่วนตัว</span>' +
       '<span style="display:flex;gap:8px;margin-left:auto">' +
       '<button type="button" data-c="no" style="background:transparent;color:#d1d5db;border:1px solid #6b7280;border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer">ไม่ยินยอม</button>' +
-      '<button type="button" data-c="yes" style="background:#f97316;color:#fff;border:0;border-radius:999px;padding:6px 18px;font:inherit;font-weight:700;cursor:pointer">ยอมรับ</button>' +
+      '<button type="button" data-c="yes" style="background:#c2410c;color:#fff;border:0;border-radius:999px;padding:6px 18px;font:inherit;font-weight:700;cursor:pointer">ยอมรับ</button>' +
       '</span>';
     b.addEventListener('click', function (e) {
       var c = e.target.getAttribute && e.target.getAttribute('data-c');
@@ -32,7 +32,7 @@
       b.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;background:rgba(31,41,55,.94);color:#fff;padding:6px 10px;font:12px/1.4 Sarabun,sans-serif;display:flex;gap:8px;align-items:center;justify-content:center';
       b.innerHTML = '<span>🍪 ใช้คุกกี้นับผู้เข้าชม ไม่เก็บข้อมูลส่วนตัว</span>' +
         '<button type="button" data-c="no" style="background:transparent;color:#d1d5db;border:0;padding:4px 6px;font:inherit;cursor:pointer;text-decoration:underline">ไม่ยินยอม</button>' +
-        '<button type="button" data-c="yes" style="background:#f97316;color:#fff;border:0;border-radius:999px;padding:4px 12px;font:inherit;font-weight:700;cursor:pointer">ตกลง</button>';
+        '<button type="button" data-c="yes" style="background:#c2410c;color:#fff;border:0;border-radius:999px;padding:4px 12px;font:inherit;font-weight:700;cursor:pointer">ตกลง</button>';
     }
     document.body.appendChild(b);
   }

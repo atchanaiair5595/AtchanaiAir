@@ -82,7 +82,7 @@
 
 .q-custom__row { display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); }
 .q-custom__row input { width: 100%; font: inherit; padding: 0.45rem 0.6rem; border: 1px solid var(--q-line); border-radius: 0.5rem; }
-.q-btn--add { background: #f59e0b; border-color: #f59e0b; color: #fff; padding: 0.45rem 0.75rem; }
+.q-btn--add { background: #b45309; border-color: #f59e0b; color: #fff; padding: 0.45rem 0.75rem; }
 .q-custom__msg { color: #b91c1c; font-size: 0.8rem; }
 .q-custom__msg:empty { display: none; }
 .q-custom__list { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.35rem; font-size: 0.8rem; }

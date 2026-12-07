@@ -44,7 +44,7 @@
 .s-more a:hover { background: #f1f5f9; }
 .s-menu__cta {
     display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 1rem; padding: 0.8rem;
-    border-radius: 0.9rem; background: #f97316; color: #fff; font-weight: 800;
+    border-radius: 0.9rem; background: #c2410c; color: #fff; font-weight: 800;
 }
 .s-menu__tel { text-align: center; margin-top: 0.6rem; font-size: 0.85rem; color: #64748b; }
 .s-menu__tel a { color: #2563eb; font-weight: 700; }

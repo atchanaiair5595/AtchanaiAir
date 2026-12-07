@@ -61,7 +61,7 @@ h1, h2, h3, h4, h5, h6 {
 /* 🟢 ปุ่มสถานะกระพริบกระตุ้นความสนใจ */
 .live-badge {
     display: inline-block;
-    background: #ff7a00;
+    background: #c2410c;
     color: #fff;
     padding: 4px 12px;
     border-radius: 20px;
@@ -145,7 +145,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .page-btn.active, .page-btn:hover:not([disabled]) {
-    background: #ff7a00;
+    background: #c2410c;
     border-color: #ff7a00;
     color: #ffffff;
 }
@@ -254,8 +254,8 @@ h1, h2, h3, h4, h5, h6 {
     transform: translateY(-2px);
     box-shadow: 0 4px 8px rgba(0,0,0,0.15);
 }
-.btn-share.facebook { background: #1877F2; }
-.btn-share.line { background: #00B900; }
+.btn-share.facebook { background: #1660d0; }
+.btn-share.line { background: #1e3a8a; }
 .btn-share.copy-link { background: #6b7280; }
 
 /* ===== คลังความรู้เรื่องแอร์ (หน้าแรก) : ตาราง 3 คอลัมน์ x 2 แถว ===== */
@@ -270,7 +270,7 @@ h1, h2, h3, h4, h5, h6 {
 .nz-img{display:block;aspect-ratio:16/10;background:#f1f5f9;overflow:hidden}
 .nz-img img{width:100%;height:100%;object-fit:cover;display:block}
 .nz-body{display:flex;flex-direction:column;gap:.3rem;padding:.6rem .7rem .75rem}
-.nz-new{align-self:flex-start;background:#f97316;color:#fff;font-size:.7rem;font-weight:800;border-radius:999px;padding:.1rem .55rem}
+.nz-new{align-self:flex-start;background:#c2410c;color:#fff;font-size:.7rem;font-weight:800;border-radius:999px;padding:.1rem .55rem}
 .nz-title{font-size:.88rem;font-weight:800;color:#1e3a8a;line-height:1.45 !important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .nz-date{font-size:.75rem;color:#64748b}
 

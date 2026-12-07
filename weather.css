@@ -15,7 +15,7 @@
 .wx-act { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
 .wx-act > * { font: inherit; font-size: .8rem; font-weight: 700; border-radius: 999px; padding: .35rem .8rem; cursor: pointer; text-decoration: none; }
 .wx-next { background: #f0f9ff; color: #0369a1; border: 1px solid #bae6fd; }
-.wx-book { background: #f97316; color: #fff; border: 1px solid #f97316; }
+.wx-book { background: #c2410c; color: #fff; border: 1px solid #f97316; }
 .wx-src { margin: .3rem 0 0; text-align: right; font-size: .68rem; color: #64748b; }
 /* หลอดไฟกะพริบ + ประกายดาว */
 .wx-ava { position: relative; flex: none; }
