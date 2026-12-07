@@ -151,6 +151,7 @@
         .q i:not(:empty) { font-size: .85rem; }
         @media (prefers-reduced-motion: reduce) { .bounce { animation: none; } }
         .opt { font-weight: 400; font-size: .78rem; color: #64748b; }
+        .rq { color: #dc2626; font-weight: 800; }
         .req { font-weight: 800; font-size: .78rem; color: #dc2626; }
         .namerr { margin: -.2rem 0 .2rem; color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; border-radius: .7rem; padding: .45rem .7rem; font-size: .85rem; font-weight: 700; }
         .zhint { display: block; font-size: .88rem; font-weight: 700; color: #0369a1; margin-bottom: .25rem; text-align: center; }
@@ -259,9 +260,9 @@
         <div class="card">
             <h2 class="q"><i>👤</i> ข้อมูลติดต่อ</h2>
             <div class="row">
-                <label><span>ชื่อ-นามสกุล <small class="req">* จำเป็น</small></span><input id="f_name" autocomplete="name" required aria-required="true" placeholder="เช่น แอน ใจดี"></label>
-                <p class="namerr" id="namerr" role="alert" hidden>✍️ ช่วยกรอกชื่อ-นามสกุลก่อนส่งนะคะ</p>
-                <label><span>เบอร์โทร <small class="opt">(ไม่บังคับ)</small></span><input id="f_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="เช่น 08x-xxx-xxxx"></label>
+                <label><span class="rq">ชื่อผู้ติดต่อ *</span><input id="f_name" autocomplete="nickname" required aria-required="true" placeholder="ชื่อเล่นก็ได้ เช่น คุณแอน"></label>
+                <label><span class="rq">เบอร์โทร *</span><input id="f_phone" type="tel" inputmode="tel" autocomplete="tel" required aria-required="true" placeholder="เช่น 08x-xxx-xxxx"></label>
+                <p class="namerr" id="namerr" role="alert" hidden></p>
                 <label><span id="loclbl">บ้านเลขที่ / จุดสังเกต <small class="opt">(ไม่บังคับ)</small></span><input id="f_loc" placeholder="เช่น หอ... ประตู 4 มทส. / หมู่บ้าน..."></label>
             </div>
         </div>
@@ -530,7 +531,7 @@
             d.addEventListener('click', function (e) { if (e.target === d) closeDlg(d); });
         });
         ['f_name', 'f_phone', 'f_loc', 'f_note'].forEach(function (id) { $(id).addEventListener('input', update); });
-        $('f_name').addEventListener('input', function () { if (val('f_name')) $('namerr').hidden = true; });
+        ['f_name', 'f_phone'].forEach(function (id) { $(id).addEventListener('input', function () { if (val('f_name') && val('f_phone').replace(/\D/g, '').length >= 9) $('namerr').hidden = true; }); });
 
         // ===== โซนค่าเดินทาง (ชมพู/ฟ้า/แดง) =====
         var SHOP = [14.8583194, 102.0290048];
@@ -637,9 +638,13 @@
         }
         function copy() { try { navigator.clipboard.writeText(message()); } catch (e) {} }
         $('send').addEventListener('click', function (e) {
-            if (!val('f_name')) {
-                e.preventDefault(); $('namerr').hidden = false;
-                $('f_name').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('f_name').focus({ preventScroll: true });
+            var needN = !val('f_name'), needP = (val('f_phone').replace(/\D/g, '').length < 9);
+            if (needN || needP) {
+                e.preventDefault();
+                $('namerr').textContent = '✍️ ช่วยกรอก' + (needN && needP ? 'ชื่อผู้ติดต่อและเบอร์โทร' : needN ? 'ชื่อผู้ติดต่อ' : 'เบอร์โทรให้ครบ') + 'ก่อนส่งนะคะ ร้านจะได้โทรนัดได้ค่ะ';
+                $('namerr').hidden = false;
+                var t = needN ? $('f_name') : $('f_phone');
+                t.scrollIntoView({ behavior: 'smooth', block: 'center' }); t.focus({ preventScroll: true });
                 return;
             }
             copy();
