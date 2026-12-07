@@ -187,10 +187,10 @@
             <h2 style="text-align:left">📋 Book a technician</h2>
             <p style="font-size:.88rem;color:#475569;margin-top:.3rem">Fill in what you can, then tap <b>Send via LINE</b>. Your details are copied and a chat with our shop opens, ready to send. Nothing is stored on this website.</p>
             <div class="form" id="enForm" style="margin-top:.9rem">
-                <label>Your name *<input type="text" id="f_name" maxlength="60" autocomplete="name"></label>
-                <label>Your phone / WhatsApp<input type="tel" id="f_phone" maxlength="30" autocomplete="tel"></label>
+                <label><span style="color:#dc2626;font-weight:800">Your name *</span><input type="text" required id="f_name" maxlength="60" autocomplete="name"></label>
+                <label><span style="color:#dc2626;font-weight:800">Your phone / WhatsApp *</span><input type="tel" required id="f_phone" maxlength="30" autocomplete="tel"></label>
                 <label>Thai-speaking contact (name and phone)<input type="text" id="f_thai" maxlength="80" placeholder="Optional: a friend, landlord or building staff"></label>
-                <label>Location *<input type="text" id="f_loc" maxlength="200" placeholder="Google Maps link, building name, room number"></label>
+                <label>Location <small style="font-weight:400;color:#64748b">(optional)</small><input type="text" id="f_loc" maxlength="200" placeholder="Google Maps link, building name, room number"></label>
                 <div class="row2">
                     <label>Service
                         <select id="f_service">
@@ -251,9 +251,9 @@
             return [
                 'Booking request (English website)',
                 'Name: ' + v('f_name'),
-                v('f_phone') && 'Phone/WhatsApp: ' + v('f_phone'),
+                'Phone/WhatsApp: ' + v('f_phone'),
                 v('f_thai') && 'Thai-speaking contact: ' + v('f_thai'),
-                'Location: ' + v('f_loc'),
+                'Location: ' + (v('f_loc') || 'will share in chat'),
                 'Service: ' + v('f_service') + ' x ' + (v('f_units') || '1'),
                 v('f_problem') && 'Details: ' + v('f_problem'),
                 v('f_care') && 'Please be careful: ' + v('f_care'),
@@ -262,9 +262,9 @@
             ].filter(Boolean).join('\n');
         }
         function ok() {
-            const good = v('f_name') && v('f_loc');
+            const good = v('f_name') && v('f_phone').replace(/\D/g, '').length >= 9;
             $('f_msg').hidden = !!good;
-            $('f_msg').textContent = 'Please add your name and location.';
+            $('f_msg').textContent = 'Please add your name and phone / WhatsApp number so we can contact you.';
             return !!good;
         }
         $('f_line').addEventListener('click', (e) => {

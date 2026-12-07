@@ -221,10 +221,10 @@
             <h2 style="text-align:left">📋 Request your quote</h2>
             <p style="font-size:.88rem;color:#475569;margin-top:.3rem">Fill in what you can, then tap <b>Send via LINE</b>. Nothing is stored on this website.</p>
             <div class="form" id="enForm" style="margin-top:.9rem">
-                <label>Your name *<input type="text" id="f_name" maxlength="60" autocomplete="name"></label>
-                <label>Your phone / WhatsApp<input type="tel" id="f_phone" maxlength="30" autocomplete="tel"></label>
+                <label><span style="color:#dc2626;font-weight:800">Your name *</span><input type="text" required id="f_name" maxlength="60" autocomplete="name"></label>
+                <label><span style="color:#dc2626;font-weight:800">Your phone / WhatsApp *</span><input type="tel" required id="f_phone" maxlength="30" autocomplete="tel"></label>
                 <label>Thai-speaking contact (name and phone)<input type="text" id="f_thai" maxlength="80" placeholder="Optional: a friend, landlord or building staff"></label>
-                <label>Installation address *<input type="text" id="f_loc" maxlength="200" placeholder="Village or building name, house or room number"></label>
+                <label>Installation address <small style="font-weight:400;color:#64748b">(optional)</small><input type="text" id="f_loc" maxlength="200" placeholder="Village or building name, house or room number"></label>
                 <button type="button" class="pin" id="f_pin">📍 Add my current location (if I am at the property now)</button>
                 <p id="f_pinmsg" role="status" style="font-size:.82rem;color:#475569" hidden></p>
                 <div class="row2">
@@ -272,9 +272,9 @@
             return [
                 '🇬🇧 ขอราคาแอร์ใหม่พร้อมติดตั้ง (ลูกค้าต่างชาติ จากเว็บ)',
                 '👤 ชื่อ: ' + v('f_name'),
-                v('f_phone') && '📞 โทร/WhatsApp: ' + v('f_phone'),
+                '📞 โทร/WhatsApp: ' + v('f_phone'),
                 v('f_thai') && '🇹🇭 ผู้ติดต่อที่พูดไทยได้: ' + v('f_thai'),
-                '📍 ที่ติดตั้ง: ' + v('f_loc'),
+                '📍 ที่ติดตั้ง: ' + (v('f_loc') || 'ยังไม่ระบุ (จะส่งในแชท)'),
                 pin && '🗺️ หมุด: ' + pin,
                 '🏠 ประเภท: ' + v('f_type') + (v('f_floors') ? ' · อาคาร ' + v('f_floors') + ' ชั้น' : '') + (v('f_floor') ? ' · ติดที่ชั้น ' + v('f_floor') : ''),
                 '❄️ จำนวน: ' + (v('f_units') || '1') + ' เครื่อง',
@@ -290,7 +290,7 @@
         }
         function ok() {
             let m = '';
-            if (!v('f_name') || !v('f_loc')) m = 'Please add your name and installation address.';
+            if (!v('f_name') || v('f_phone').replace(/\D/g, '').length < 9) m = 'Please add your name and phone / WhatsApp number so we can contact you.';
             else if (!$('f_agree').checked) m = 'Please tick the box to confirm the payment terms.';
             $('f_msg').hidden = !m; $('f_msg').textContent = m;
             return !m;

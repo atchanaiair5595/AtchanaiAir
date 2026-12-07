@@ -218,22 +218,22 @@
             <div class="fm-form">
                 <fieldset>
                     <legend>ผู้จอง (คุณ)</legend>
-                    <label>ชื่อผู้จอง *<input id="b_name" autocomplete="name" maxlength="60"></label>
+                    <label><span style="color:#dc2626;font-weight:800">ชื่อผู้จอง *</span><input id="b_name" autocomplete="nickname" maxlength="60" required placeholder="ชื่อเล่นก็ได้"></label>
                     <label>การชำระเงิน
                         <select id="b_pay"><option>ฉันโอนจ่ายให้ร้านเอง</option><option>คนที่บ้านจ่ายเอง</option></select>
                     </label>
                 </fieldset>
                 <fieldset>
                     <legend>บ้านที่ให้ช่างไป</legend>
-                    <label>ชื่อคนที่บ้าน *<input id="h_name" maxlength="60" placeholder="เช่น คุณแม่สมศรี"></label>
-                    <label>เบอร์โทรคนที่บ้าน *<input id="h_phone" type="tel" inputmode="tel" maxlength="20"></label>
-                    <label>ที่อยู่ หรือลิงก์ Google Maps *<input id="h_loc" maxlength="250" placeholder="บ้านเลขที่ หมู่บ้าน ตำบล หรือวางลิงก์แผนที่"></label>
+                    <label>ชื่อคนที่บ้าน <small style="font-weight:400;color:#64748b">(ไม่บังคับ)</small><input id="h_name" maxlength="60" placeholder="เช่น คุณแม่สมศรี"></label>
+                    <label><span style="color:#dc2626;font-weight:800">เบอร์โทรคนที่บ้าน *</span><input required id="h_phone" type="tel" inputmode="tel" maxlength="20"></label>
+                    <label>ที่อยู่ หรือลิงก์ Google Maps <small style="font-weight:400;color:#64748b">(ไม่บังคับ)</small><input id="h_loc" maxlength="250" placeholder="บ้านเลขที่ หมู่บ้าน ตำบล หรือวางลิงก์แผนที่"></label>
                     <label>บริการที่ต้องการ
                         <select id="h_svc"><option>ล้างแอร์</option><option>ซ่อมแอร์</option><option>ซื้อแอร์ใหม่พร้อมติดตั้ง</option><option>ติดตั้ง / ย้ายแอร์</option><option>งานสารพัดช่าง</option><option>ยังไม่แน่ใจ ให้ช่างดูก่อน</option></select>
                     </label>
                     <label>จำนวนเครื่อง<input id="h_units" type="number" min="1" max="30" value="1" inputmode="numeric"></label>
-                    <label>วันที่สะดวก<input id="h_when" maxlength="80" placeholder="เช่น สัปดาห์นี้ วันไหนก็ได้ ช่วงเช้า"></label>
-                    <label>เรื่องที่ช่างควรรู้<input id="h_note" maxlength="300" placeholder="เช่น คุณพ่อหูไม่ค่อยดี มีผู้ป่วยติดเตียง มีสุนัข อาการแอร์"></label>
+                    <label>วันที่สะดวก <small style="font-weight:400;color:#64748b">(ไม่บังคับ)</small><input id="h_when" maxlength="80" placeholder="เช่น สัปดาห์นี้ วันไหนก็ได้ ช่วงเช้า"></label>
+                    <label>เรื่องที่ช่างควรรู้ <small style="font-weight:400;color:#64748b">(ไม่บังคับ)</small><input id="h_note" maxlength="300" placeholder="เช่น คุณพ่อหูไม่ค่อยดี มีผู้ป่วยติดเตียง มีสุนัข อาการแอร์"></label>
                     <label style="display:flex;gap:.5rem;align-items:center;font-weight:600"><input type="checkbox" id="h_photo" style="width:auto"> ขอรูปถ่ายงานส่งให้ทางแชท</label>
                 </fieldset>
                 <p class="fm-warn" id="f_msg" role="alert" hidden></p>
@@ -260,8 +260,8 @@
             return [
                 '👨‍👩‍👧 จองให้คนที่บ้าน (ลูกหลานจองแทน จากเว็บ)',
                 '🙋 ผู้จอง: ' + v('b_name'),
-                '🏠 คนที่บ้าน: ' + v('h_name') + ' · โทร ' + v('h_phone'),
-                '📍 ที่อยู่: ' + v('h_loc'),
+                '🏠 คนที่บ้าน: ' + (v('h_name') || 'ไม่ระบุชื่อ') + ' · โทร ' + v('h_phone'),
+                '📍 ที่อยู่: ' + (v('h_loc') || 'ยังไม่ระบุ ขอคุยในแชท'),
                 '🔧 ' + v('h_svc') + ' จำนวน ' + (v('h_units') || '1') + ' เครื่อง',
                 v('h_when') && '📅 วันที่สะดวก: ' + v('h_when'),
                 v('h_note') && '📝 ' + v('h_note'),
@@ -270,8 +270,9 @@
             ].filter(Boolean).join('\n');
         }
         $('f_line').addEventListener('click', function (e) {
-            var bad = !v('b_name') || !v('h_name') || !v('h_phone') || !v('h_loc');
-            $('f_msg').hidden = !bad; $('f_msg').textContent = 'กรุณากรอกชื่อผู้จอง ชื่อและเบอร์คนที่บ้าน และที่อยู่';
+            var nN = !v('b_name'), nP = v('h_phone').replace(/\D/g, '').length < 9, bad = nN || nP;
+            $('f_msg').hidden = !bad; $('f_msg').textContent = '✍️ ช่วยกรอก' + (nN && nP ? 'ชื่อผู้จองและเบอร์โทรคนที่บ้าน' : nN ? 'ชื่อผู้จอง' : 'เบอร์โทรคนที่บ้านให้ครบ') + 'ก่อนส่งนะคะ ร้านจะได้โทรนัดได้ค่ะ';
+            if (bad) { (nN ? $('b_name') : $('h_phone')).focus(); }
             if (bad) { e.preventDefault(); return; }
             try { navigator.clipboard.writeText(message()); } catch (err) {}
             $('f_line').href = 'https://line.me/R/oaMessage/@195qaimc/?' + encodeURIComponent(message());
