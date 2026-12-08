@@ -37,6 +37,9 @@
             overflow-x: hidden;
         }
         #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+        .poster{display:block;margin:14px auto 4px;border-radius:1rem;overflow:hidden;box-shadow:0 4px 14px rgba(15,23,42,.15)}
+        .poster img{display:block;width:100%;height:auto}
+        .poster-hint{font-size:.8rem;color:#475569;margin:0 0 14px}
         .card {
             position: relative; z-index: 1; width: 100%; max-width: 26rem; text-align: center;
             background: #fff; border-radius: 1.75rem; padding: 2rem 1.5rem 1.5rem;
@@ -99,6 +102,11 @@
         <a class="btn btn-google" id="reviewBtn" href="https://search.google.com/local/writereview?placeid=ChIJxV-u8pVNGTERHdlE9dmqHlI" target="_blank" rel="noopener">
             ⭐ แตะเพื่อรีวิวบน Google
         </a>
+
+        <a class="poster" href="https://search.google.com/local/writereview?placeid=ChIJxV-u8pVNGTERHdlE9dmqHlI" target="_blank" rel="noopener" aria-label="แตะภาพเพื่อรีวิวร้านอัชนัยแอร์บน Google (เปิดหน้าต่างใหม่)">
+            <img src="/img/review-poster.webp" width="900" height="985" loading="lazy" decoding="async" alt="ภาพช่างร้านอัชนัยแอร์ชูนิ้วโป้งและถือมือถือที่มีดาวรีวิว ข้อความว่า ช่วยกดรีวิวให้กระผมด้วยนะครับ แนะนำ ติชม ให้ข้อเสนอแนะ เพื่อพัฒนาการให้บริการ พร้อม QR code สำหรับสแกนเพื่อรีวิวร้านบน Google">
+        </a>
+        <p class="poster-hint">แตะที่ภาพก็รีวิวได้ หรือเปิดหน้านี้ในคอมแล้วสแกน QR ด้วยมือถือ</p>
 
         <div class="steps">
             <b>ไม่รู้จะเขียนอะไร? เล่าสั้น ๆ แค่นี้ก็พอค่ะ</b>
