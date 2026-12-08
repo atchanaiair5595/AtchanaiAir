@@ -79,3 +79,7 @@
 .sc-post a.sc-pim { display: block; padding: .75rem; }
 .sc-post img { display: block; width: 100%; height: auto; border-radius: 1rem; }
 .sc-post a.sc-pbtn { display: inline-block; background: #c2410c; color: #fff; font-weight: 900; padding: .5rem 1.25rem; border-radius: .75rem; margin: 0 0 .8rem; text-decoration: none; }
+
+/* เวลาที่ร้านลงประกาศ (ตัวเล็ก เทาเข้ม) */
+.sc-note .sc-nw { display: block; margin-top: .2rem; font-size: .62rem; font-weight: 600; color: #475569; line-height: 1.25; }
+.sc-post .sc-upd { font-size: .75rem; color: #475569; margin: 0 .8rem .3rem; }

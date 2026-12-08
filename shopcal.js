@@ -12,6 +12,12 @@
   var TODAY = new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10);
 
   var note = null;
+  /* เวลาที่ร้านลงประกาศ เช่น "8 ธ.ค. 69 เวลา 06:17 น." (วันนี้ = "วันนี้ 06:17 น.") */
+  function stamp(s) {
+    var t = Date.parse(s || ''); if (isNaN(t)) return '';
+    var d = new Date(t + 7 * 36e5), k = d.toISOString().slice(0, 10), hm = d.toISOString().slice(11, 16) + ' น.';
+    return k === TODAY ? 'วันนี้ ' + hm : (+k.slice(8)) + ' ' + MON[+k.slice(5, 7) - 1] + ' ' + String(+k.slice(0, 4) + 543).slice(2) + ' เวลา ' + hm;
+  }
   function ts(s) { var t = Date.parse(s || ''); return isNaN(t) ? 0 : t; }
   function pick(list) {
     var nowT = Date.now();
@@ -61,7 +67,8 @@
     var a = document.createElement('a'), end = ts(e.until), beg = ts(e.from) || Date.now(), span = Math.max(end - beg, 6e4);
     a.href = 'booking.html'; a.className = 'sc-note';
     a.setAttribute('aria-label', 'ข้อความจากช่างไน: ' + e.text + ' กดเพื่อจองคิว');
-    a.innerHTML = '<span class="sc-nt">' + esc(String(e.text).slice(0, 80)) + '</span><span class="sc-bar" aria-hidden="true"><i></i></span>';
+    var sw = stamp(e.from);
+    a.innerHTML = '<span class="sc-nt">' + esc(String(e.text).slice(0, 80)) + '</span>' + (sw ? '<small class="sc-nw">ส่งเมื่อ <span style="white-space:nowrap">' + sw + '</span></small>' : '') + '<span class="sc-bar" aria-hidden="true"><i></i></span>';
     var bar = a.querySelector('.sc-bar i');
     function tick() {
       var left = end - Date.now();
@@ -96,11 +103,12 @@
     var k = K[e.kind] ? e.kind : 'shop', title = String(e.title || e.text || 'ประกาศจากร้านอัชนัยแอร์').slice(0, 60), sub = e.title ? String(e.text || '').slice(0, 120) : '';
     var st = e.status === 'open' ? '<span class="sc-st sc-open">✅ ร้านเปิดทำการปกติ</span>' : e.status === 'closed' ? '<span class="sc-st sc-shut">🔴 ร้านหยุดทำการ</span>' : '';
     var end = RE.test(e.to || '') ? e.to : e.date, days = end !== e.date ? dm(e.date) + ' – ' + dm(end) : (e.date === TODAY ? 'วันนี้ ' : '') + dm(e.date);
+    var up = stamp(e.posted || e.updated || e.created || e.ts);
     var im = new Image(), n = 0;
     im.alt = 'ประกาศร้านอัชนัยแอร์ โคราช: ' + title + (sub ? ' ' + sub : ''); im.decoding = 'async'; im.referrerPolicy = 'no-referrer';
     im.onload = function () {
       box.innerHTML = '<div class="sc-post sc-k-' + k + '"><div class="sc-ph"><span class="sc-chip">' + K[k][0] + ' ' + K[k][1] + '</span><span class="sc-day">📅 ' + days + '</span></div>' +
-        '<h2>' + esc(title) + '</h2>' + st + (sub ? '<p>' + esc(sub) + '</p>' : '') +
+        '<h2>' + esc(title) + '</h2>' + (up ? '<p class="sc-upd">📝 อัปเดตล่าสุด ' + up + '</p>' : '') + st + (sub ? '<p>' + esc(sub) + '</p>' : '') +
         '<a class="sc-pim" href="booking.html" aria-label="จองคิวช่างแอร์"></a>' + (e.status === 'closed' ? '<a class="sc-pbtn" href="booking.html">📅 จองคิวล่วงหน้า</a>' : '<a class="sc-pbtn" href="booking.html">📅 จองคิว</a>') + '</div>';
       box.querySelector('.sc-pim').appendChild(im); box.hidden = false;
       var old = document.getElementById('shop-notice'); if (old) old.hidden = true;

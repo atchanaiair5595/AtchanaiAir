@@ -21,6 +21,11 @@ for f in pages:
 for p in glob.glob('img/**/*', recursive=True):
     if os.path.isfile(p) and os.path.getsize(p) > 300_000 and not p.endswith('.ico'):
         bad.append(f'{p}: รูปใหญ่เกิน 300 KB ({os.path.getsize(p)//1024} KB)')
+# กล่องประกาศหน้าแรก: ต้องบอกเวลาที่ลงประกาศ
+for f in ('index.html',):
+    s = open(f, encoding='utf-8').read()
+    if 'id="shop-notice"' in s and not re.search(r'class="sc-upd"[^>]*>.*?<time datetime="\d{4}-\d\d-\d\dT\d\d:\d\d', s, re.S):
+        bad.append(f'{f}: กล่องประกาศหน้าแรกไม่มีบรรทัด "📝 อัปเดตล่าสุด <time datetime=...>" บอกวันเวลาที่ลงประกาศ')
 # หน้าบทความ: ต้องมีกรอบเว็บ (หัว/ท้าย) และเนื้อหาห้ามซ้ำกับบทความอื่น
 import hashlib
 KNOWN_DUP = set()
