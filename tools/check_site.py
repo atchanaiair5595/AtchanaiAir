@@ -23,7 +23,7 @@ for p in glob.glob('img/**/*', recursive=True):
         bad.append(f'{p}: รูปใหญ่เกิน 300 KB ({os.path.getsize(p)//1024} KB)')
 # หน้าบทความ: ต้องมีกรอบเว็บ (หัว/ท้าย) และเนื้อหาห้ามซ้ำกับบทความอื่น
 import hashlib
-KNOWN_DUP = {'korat-air-service-00011.html', 'korat-air-service-00012.html', 'korat-air-service-00013.html'}  # รอแก้เนื้อหา แล้วลบชื่อออกจากบรรทัดนี้
+KNOWN_DUP = set()
 seen = {}
 for f in sorted(glob.glob('news/*.html')):
     s = open(f, encoding='utf-8').read()
