@@ -1,0 +1,14 @@
+/* กรอบหน้าบทความ (หัวเว็บ เส้นทาง ท้ายเว็บ) ใช้ร่วมกันทุกบทความใน /news/ */
+body { padding: 0 !important; margin: 0; }
+.top { position: sticky; top: 0; z-index: 40; background: #fff; border-bottom: 1px solid #e2e8f0; line-height: 1.5; }
+.top__in { max-width: 56rem; margin: 0 auto; padding: .7rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.top__name { font-weight: 800; text-decoration: none; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.top .s-brand { min-width: 0; flex: 1 1 auto; }
+.top__line { flex: 0 0 auto; background: #c2410c; color: #fff; text-decoration: none; font-weight: 800; font-size: .8rem; padding: .45rem .8rem; border-radius: .75rem; }
+@media (max-width: 420px) { .top__name { font-size: .9rem; } .top__line { padding: .45rem .6rem; } }
+.art-main { padding: 12px; }
+.art-crumb { max-width: 800px; margin: 0 auto 10px; font-size: .85rem; color: #64748b; line-height: 1.6; }
+.art-crumb a { color: #1d4ed8; font-weight: 700; text-decoration: none; }
+.art-crumb a:hover { text-decoration: underline; }
+.foot { text-align: center; font-size: .8rem; color: #64748b; padding: 1.5rem 1rem 2.5rem; border-top: 1px solid #e2e8f0; background: #fff; line-height: 1.8; }
+.foot a { color: #1d4ed8; font-weight: 700; text-decoration: none; }

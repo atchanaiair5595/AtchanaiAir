@@ -21,6 +21,22 @@ for f in pages:
 for p in glob.glob('img/**/*', recursive=True):
     if os.path.isfile(p) and os.path.getsize(p) > 300_000 and not p.endswith('.ico'):
         bad.append(f'{p}: รูปใหญ่เกิน 300 KB ({os.path.getsize(p)//1024} KB)')
+# หน้าบทความ: ต้องมีกรอบเว็บ (หัว/ท้าย) และเนื้อหาห้ามซ้ำกับบทความอื่น
+import hashlib
+KNOWN_DUP = {'korat-air-service-00011.html', 'korat-air-service-00012.html', 'korat-air-service-00013.html'}  # รอแก้เนื้อหา แล้วลบชื่อออกจากบรรทัดนี้
+seen = {}
+for f in sorted(glob.glob('news/*.html')):
+    s = open(f, encoding='utf-8').read()
+    if '<!-- SHELL:TOP -->' not in s or '<!-- SHELL:FOOT -->' not in s:
+        bad.append(f'{f}: ยังไม่มีหัวเว็บ/ท้ายเว็บ → รัน python3 tools/news_build.py')
+    m = re.search(r'<div class="art-body">(.*?)(?:<div class="art-src">|<div style="background: #f0f8ff)', s, re.S)
+    if m:
+        h = hashlib.md5(re.sub(r'\s+', '', m.group(1)).encode()).hexdigest()
+        if h in seen:
+            msg = f'{f}: เนื้อหาบทความซ้ำกับ {seen[h]} ทั้งเรื่อง (ลืมเปลี่ยนเนื้อหา?)'
+            if os.path.basename(f) in KNOWN_DUP: print('⚠️ ' + msg)
+            else: bad.append(msg)
+        else: seen[h] = f
 print('\n'.join(bad) if bad else '✅ ผ่านทุกข้อ: คำอธิบายรูป ไอคอน ปุ่ม ลิงก์ข้ามเนื้อหา รูป WebP ขนาดไฟล์')
 # ตรวจแบบเปิดหน้าจริง: ช่องกรอก ลิงก์ หัวข้อหลัก สีตัดกัน
 import subprocess
