@@ -49,7 +49,7 @@
         .logo { width: 5rem; height: 5rem; object-fit: contain; border-radius: 1rem; margin: 0 auto .75rem; display: block; }
         h1 { font-size: 1.5rem; font-weight: 800; color: #1d4ed8; line-height: 1.35; }
         .sub { color: #475569; margin-top: .5rem; font-size: .95rem; }
-        .stars { display: flex; justify-content: center; gap: .35rem; margin: 1.25rem 0 .25rem; font-size: 2.6rem; line-height: 1; }
+        .stars { text-decoration: none; display: flex; justify-content: center; gap: .35rem; margin: 1.25rem 0 .25rem; font-size: 2.6rem; line-height: 1; }
         .stars span { color: #b45309; opacity: 0; transform: scale(.2) rotate(-40deg); animation: pop .5s cubic-bezier(.2, .9, .3, 1.6) forwards; text-shadow: 0 4px 10px rgba(245, 158, 11, .4); }
         .stars span:nth-child(1) { animation-delay: .35s; } .stars span:nth-child(2) { animation-delay: .5s; }
         .stars span:nth-child(3) { animation-delay: .65s; } .stars span:nth-child(4) { animation-delay: .8s; }
@@ -88,6 +88,16 @@
 
     <main class="card">
         <img decoding="async" class="logo" src="/img/logo-round.webp" alt="โลโก้ อัชนัยแอร์ โคราช" width="80" height="80">
+        <!-- 🔗 ลิงก์รีวิวของหมุด "อัชนัยแอร์ 9 สาขา มทส." ถ้าเปลี่ยนหมุด ให้แก้รหัสหลัง placeid= -->
+        <a class="btn btn-google" id="reviewBtn" href="https://search.google.com/local/writereview?placeid=ChIJxV-u8pVNGTERHdlE9dmqHlI" target="_blank" rel="noopener">
+            ⭐ แตะเพื่อรีวิวบน Google
+        </a>
+
+        <a class="poster" href="https://search.google.com/local/writereview?placeid=ChIJxV-u8pVNGTERHdlE9dmqHlI" target="_blank" rel="noopener" aria-label="แตะภาพเพื่อรีวิวร้านอัชนัยแอร์บน Google (เปิดหน้าต่างใหม่)">
+            <img src="/img/review-poster.webp" width="900" height="985" fetchpriority="high" decoding="async" alt="ภาพช่างร้านอัชนัยแอร์ชูนิ้วโป้งและถือมือถือที่มีดาวรีวิว ข้อความว่า ช่วยกดรีวิวให้กระผมด้วยนะครับ แนะนำ ติชม ให้ข้อเสนอแนะ เพื่อพัฒนาการให้บริการ พร้อม QR code สำหรับสแกนเพื่อรีวิวร้านบน Google">
+        </a>
+        <p class="poster-hint">แตะตรงไหนของหน้านี้ก็ไปหน้ารีวิวได้ หรือเปิดหน้านี้ในคอมแล้วสแกน QR ด้วยมือถือ</p>
+
         <h1>ขอบคุณที่ไว้วางใจ<br>อัชนัยแอร์ 🙏</h1>
         <p class="sub">งานเสร็จแล้ว หวังว่าแอร์จะเย็นฉ่ำถูกใจนะคะ<br>ช่วยให้ดาวและรีวิวร้านสักนิด เป็นกำลังใจให้ทีมช่างได้มากเลยค่ะ</p>
         <div class="invite">
@@ -96,17 +106,7 @@
             <div class="fl" aria-hidden="true"><span>🌼</span><span>🌺</span><span>🌸</span><span>💐</span><span>🌷</span><span>🌼</span><span>🌸</span></div>
         </div>
 
-        <div class="stars" aria-hidden="true"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
-
-        <!-- 🔗 ลิงก์รีวิวของหมุด "อัชนัยแอร์ 9 สาขา มทส." ถ้าเปลี่ยนหมุด ให้แก้รหัสหลัง placeid= -->
-        <a class="btn btn-google" id="reviewBtn" href="https://search.google.com/local/writereview?placeid=ChIJxV-u8pVNGTERHdlE9dmqHlI" target="_blank" rel="noopener">
-            ⭐ แตะเพื่อรีวิวบน Google
-        </a>
-
-        <a class="poster" href="https://search.google.com/local/writereview?placeid=ChIJxV-u8pVNGTERHdlE9dmqHlI" target="_blank" rel="noopener" aria-label="แตะภาพเพื่อรีวิวร้านอัชนัยแอร์บน Google (เปิดหน้าต่างใหม่)">
-            <img src="/img/review-poster.webp" width="900" height="985" loading="lazy" decoding="async" alt="ภาพช่างร้านอัชนัยแอร์ชูนิ้วโป้งและถือมือถือที่มีดาวรีวิว ข้อความว่า ช่วยกดรีวิวให้กระผมด้วยนะครับ แนะนำ ติชม ให้ข้อเสนอแนะ เพื่อพัฒนาการให้บริการ พร้อม QR code สำหรับสแกนเพื่อรีวิวร้านบน Google">
-        </a>
-        <p class="poster-hint">แตะที่ภาพก็รีวิวได้ หรือเปิดหน้านี้ในคอมแล้วสแกน QR ด้วยมือถือ</p>
+        <a class="stars" href="https://search.google.com/local/writereview?placeid=ChIJxV-u8pVNGTERHdlE9dmqHlI" target="_blank" rel="noopener" aria-label="แตะดาวเพื่อให้คะแนนร้านบน Google (เปิดหน้าต่างใหม่)"><span aria-hidden="true">★</span><span aria-hidden="true">★</span><span aria-hidden="true">★</span><span aria-hidden="true">★</span><span aria-hidden="true">★</span></a>
 
         <div class="steps">
             <b>ไม่รู้จะเขียนอะไร? เล่าสั้น ๆ แค่นี้ก็พอค่ะ</b>
@@ -164,6 +164,18 @@
         document.getElementById('reviewBtn').addEventListener('click', () => burst(60));
     })();
     </script>
+<script>
+/* แตะตรงไหนของหน้าก็ได้ (ที่ไม่ใช่ปุ่ม/ลิงก์อื่น) → เปิดหน้าให้ดาวของร้านบน Google */
+(function () {
+  var R = document.getElementById('reviewBtn').href;
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.target.closest('a,button,input,select,textarea,label,[id*="consent"],[class*="consent"]')) return;
+    var w = window.open(R, '_blank');
+    if (w) w.opener = null; else location.href = R;
+  });
+  document.body.style.cursor = 'pointer';
+})();
+</script>
 <script src="/deco.js?v=9" defer></script>
 </body>
 </html>
