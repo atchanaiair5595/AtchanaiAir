@@ -601,14 +601,27 @@
             msg.hidden = false;
             if (!navigator.geolocation) { msg.textContent = 'เครื่องนี้ปักหมุดอัตโนมัติไม่ได้ กรุณาพิมพ์ที่อยู่ หรือส่งโลเคชันในแชท LINE แทน'; return; }
             btn.textContent = '⏳ กำลังหาตำแหน่ง...';
-            navigator.geolocation.getCurrentPosition(function (p) {
+            var inApp = /FBAN|FBAV|FB_IAB|Messenger|Line\/|Instagram|TikTok/i.test(navigator.userAgent);
+            function ok(p) {
                 setPin(p.coords.latitude, p.coords.longitude); saveLoc({ lat: p.coords.latitude, lon: p.coords.longitude });
                 btn.textContent = '📍 กดปุ่มนี้เพื่อแชร์โลเคชั่นทันที'; msg.hidden = true;
                 update();
-            }, function () {
+            }
+            function fail(e) {
                 btn.textContent = '📍 กดปุ่มนี้เพื่อแชร์โลเคชั่นทันที';
-                msg.textContent = 'ยังไม่ได้รับอนุญาตให้ใช้ตำแหน่ง กรุณากด "อนุญาต" เมื่อเครื่องถาม หรือพิมพ์ที่อยู่แทน';
-            }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+                if (e && e.code === 1) {
+                    msg.textContent = inApp
+                        ? 'แอปที่เปิดลิงก์นี้อยู่ (เช่น LINE หรือ Messenger) ไม่ยอมให้ใช้ตำแหน่ง กด ⋮ หรือ ⋯ มุมขวาบน แล้วเลือก "เปิดใน Chrome / เบราว์เซอร์" แล้วกดปุ่มอีกครั้ง หรือเลือกตำบลด้านล่างแทนได้เลยค่ะ'
+                        : 'เครื่องยังไม่อนุญาตให้เว็บนี้ใช้ตำแหน่ง กดรูปแม่กุญแจ/จุดข้างช่องที่อยู่เว็บ → สิทธิ์ → ตำแหน่ง → อนุญาต แล้วกดปุ่มอีกครั้ง หรือเลือกตำบลด้านล่างแทนได้เลยค่ะ';
+                } else {
+                    msg.textContent = 'หาตำแหน่งไม่เจอ ลองเปิด GPS (ตำแหน่ง) ในมือถือ หรือขยับใกล้หน้าต่าง แล้วกดปุ่มอีกครั้ง หรือเลือกตำบลด้านล่างแทนได้เลยค่ะ';
+                }
+            }
+            /* ลองแบบแม่นยำก่อน ถ้าในบ้านจับ GPS ไม่ได้ ให้ใช้ตำแหน่งจากเน็ต/ไวไฟแทน */
+            navigator.geolocation.getCurrentPosition(ok, function (e) {
+                if (e && e.code === 1) return fail(e);
+                navigator.geolocation.getCurrentPosition(ok, fail, { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
+            }, { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 });
         });
         function val(id) { return $(id).value.trim(); }
         function message() {
