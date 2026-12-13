@@ -44,6 +44,20 @@ def menu_block():
     return blk.replace('href="/index.html"', 'href="/"')
 
 
+FOLLOW_TH = ('ติดตามร้าน: <a href="https://www.facebook.com/atchanaiair.co.ltd" target="_blank" rel="noopener">Facebook</a> · '
+             '<a href="https://www.tiktok.com/@atchanaiair_korat" target="_blank" rel="noopener">TikTok</a> · '
+             '<a href="https://www.google.com/maps/place/?q=place_id:ChIJxV-u8pVNGTERHdlE9dmqHlI" target="_blank" rel="noopener">Google Maps</a>')
+
+
+def shop_link(url):
+    # ประโยคลิงก์กลับหน้าแรก สลับคำลิงก์ตามเลขบทความ (คู่ = ร้านแอร์โคราช, คี่ = ช่างแอร์โคราช)
+    m = re.search(r'(\d+)\.html$', url)
+    odd = bool(m and int(m.group(1)) % 2)
+    anchor = 'ช่างแอร์โคราช อัชนัยแอร์' if odd else 'ร้านแอร์โคราช อัชนัยแอร์'
+    return ('    <p class="art-shop">อยากให้ช่างแอร์มาดูถึงบ้าน ดูบริการและราคาทั้งหมดได้ที่ '
+            '<a href="/">' + anchor + '</a></p>\n')
+
+
 def shell_parts(title, url):
     crumb_ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "หน้าแรก", "item": SITE + "/"},
@@ -54,10 +68,11 @@ def shell_parts(title, url):
     top = ('<!-- SHELL:TOP -->\n    <a class="skip-link" href="#main">ข้ามไปเนื้อหาหลัก</a>\n    ' + menu_block().rstrip() +
            '\n    <span id="main" tabindex="-1"></span>\n    <main class="art-main">\n'
            '    <nav class="art-crumb" aria-label="เส้นทาง"><a href="/">🏡 หน้าแรก</a> › <a href="/atnews_library.html">บทความสาระแอร์</a></nav>\n    <!-- /SHELL:TOP -->')
-    foot = ('<!-- SHELL:FOOT -->\n    </main>\n    <footer class="foot">\n'
+    foot = ('<!-- SHELL:FOOT -->\n' + shop_link(url) + '    </main>\n    <footer class="foot">\n'
             '        ร้านอัชนัยแอร์ สาขา มทส. · 357 หมู่ 7 ตำบลสุรนารี อำเภอเมือง จังหวัดนครราชสีมา 30000<br>\n'
             '        🕖 รับจองคิว 7.00–20.00 น. · ช่างออกงาน 8.00–17.00 น.<br>\n'
-            '        <a href="/">กลับหน้าแรก</a> · <a href="/atnews_library.html">บทความทั้งหมด</a> · <a href="/booking.html">จองคิวช่างแอร์</a>\n'
+            '        <a href="/">กลับหน้าแรก</a> · <a href="/atnews_library.html">บทความทั้งหมด</a> · <a href="/booking.html">จองคิวช่างแอร์</a><br>\n'
+            '        ' + FOLLOW_TH + '\n'
             '    </footer>\n    <!-- /SHELL:FOOT -->')
     return head, top, foot
 
