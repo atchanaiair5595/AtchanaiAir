@@ -135,16 +135,31 @@
             </a>
         </div>
 
-        <!-- 🎁 สิทธิพิเศษ -->
-        <section class="bg-sky-50 border border-sky-200 p-5 md:p-6 rounded-2xl space-y-3">
-            <h2 class="text-base md:text-lg font-black text-blue-900">🎁 สิทธิพิเศษเมื่อติดตั้งกับอัชนัยแอร์</h2>
-            <ul class="space-y-2 text-sm text-blue-900">
-                <li class="flex gap-2"><i class="fas fa-check-circle text-orange-700 mt-1 shrink-0" aria-hidden="true"></i><span>ซื้อแอร์พร้อมติดตั้งกับทางร้าน <strong>แถมฟรี! รางครอบท่อและขาแขวน</strong></span></li>
-                <li class="flex gap-2"><i class="fas fa-check-circle text-orange-700 mt-1 shrink-0" aria-hidden="true"></i><span>ซื้อ<strong>แอร์ใหม่พร้อมติดตั้ง</strong>กับร้าน และมีแอร์เก่าติดอยู่ <strong>ถอดแอร์เก่าให้ฟรี</strong> (กรณีลูกค้ามีแอร์มาเอง คิดค่าถอดตามปกติ: ผนัง 600 · แขวน 800 บาท)</span></li>
-                <li class="flex gap-2"><i class="fas fa-check-circle text-orange-700 mt-1 shrink-0" aria-hidden="true"></i><span>ซื้อแอร์ใหม่แกะกล่องพร้อมติดตั้งกับร้าน: นอกจากประกันของแบรนด์ผู้ผลิต ร้านเพิ่ม <strong>ประกันท่อแอร์รั่วภายใน 1 ปี ซ่อมฟรี</strong></span></li>
-                <li class="flex gap-2"><i class="fas fa-check-circle text-orange-700 mt-1 shrink-0" aria-hidden="true"></i><span>ออกใบเสนอราคาและใบกำกับภาษีได้ สำหรับบริษัทและหน่วยงาน</span></li>
-                <li class="flex gap-2"><i class="fas fa-credit-card text-orange-700 mt-1 shrink-0" aria-hidden="true"></i><span><strong>รูดบัตรเครดิตได้</strong> บัตรกรุงศรี กรุงไทย และ SCB สแกน QR ผ่านแอปบัตรเครดิต ร้านไม่บวกค่าธรรมเนียมเพิ่ม อยากแบ่งจ่ายติดต่อธนาคารเจ้าของบัตรได้ (ร้านไม่มีผ่อนชำระโดยตรง)</span></li>
-            </ul>
+        <!-- 🎁 แยก 2 แบบ: ซื้อพร้อมติดตั้ง / มีแอร์เอง-ย้ายแอร์ -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="bg-orange-50 border-2 border-orange-500 p-5 md:p-6 rounded-2xl shadow-md space-y-3">
+                <span class="inline-block bg-orange-700 text-white text-xs font-black px-3 py-1 rounded-full">🎁 สิทธิพิเศษครบชุด</span>
+                <h2 class="text-lg md:text-xl font-black text-slate-900 leading-snug">📦 ซื้อแอร์พร้อมติดตั้งกับทางร้าน</h2>
+                <ul class="space-y-2 text-sm text-slate-800">
+                    <li class="flex gap-2"><i class="fas fa-check-circle text-orange-700 mt-1 shrink-0" aria-hidden="true"></i><span><strong>แถมฟรี! รางครอบท่อ ขาแขวน และอุปกรณ์ติดตั้งครบชุด</strong> รวมท่อทองแดงตามระยะมาตรฐาน</span></li>
+                    <li class="flex gap-2"><i class="fas fa-check-circle text-orange-700 mt-1 shrink-0" aria-hidden="true"></i><span>มีแอร์เก่าติดอยู่ <strong>ถอดแอร์เก่าให้ฟรี</strong></span></li>
+                    <li class="flex gap-2"><i class="fas fa-check-circle text-orange-700 mt-1 shrink-0" aria-hidden="true"></i><span>แอร์ใหม่แกะกล่อง นอกจากประกันของแบรนด์ ร้านเพิ่ม <strong>ประกันท่อแอร์รั่วซ่อมฟรี 1 ปี</strong> และประกันงานติดตั้ง 3 เดือน</span></li>
+                    <li class="flex gap-2"><i class="fas fa-check-circle text-orange-700 mt-1 shrink-0" aria-hidden="true"></i><span>ฟรีค่าเดินทางในอำเภอเมืองนครราชสีมา และร้านช่วยประสานเคลมศูนย์ให้</span></li>
+                </ul>
+                <a href="affiliate.html" class="block text-center bg-orange-700 hover:bg-orange-800 text-white font-extrabold text-sm py-3 rounded-xl transition">❄️ ดูแอร์ราคาพร้อมติดตั้ง</a>
+            </div>
+            <div class="bg-white border-2 border-slate-300 p-5 md:p-6 rounded-2xl shadow-sm space-y-3">
+                <span class="inline-block bg-blue-900 text-white text-xs font-black px-3 py-1 rounded-full">🛠️ จ้างค่าแรงติดตั้ง</span>
+                <h2 class="text-lg md:text-xl font-black text-slate-900 leading-snug">สำหรับท่านที่มีแอร์มาเอง หรือย้ายแอร์กับทางร้าน</h2>
+                <ul class="space-y-2 text-sm text-slate-800">
+                    <li class="flex gap-2"><span aria-hidden="true">💰</span><span>คิดค่าแรงติดตั้งตาม<a href="#install-price" class="text-blue-700 font-bold underline">ตารางราคาด้านล่าง</a> แอร์ผนังเริ่มต้น 2,500–3,500 บาทตามขนาด BTU</span></li>
+                    <li class="flex gap-2"><span aria-hidden="true">🧼</span><span>แอร์ที่เคยใช้งานแล้ว (ถอดมาจากที่เดิม หรือย้ายแอร์) <strong>ล้างทำความสะอาดให้ฟรีก่อนติดตั้ง</strong></span></li>
+                    <li class="flex gap-2"><span aria-hidden="true">🔩</span><span><strong>รางครอบท่อ ขาแขวน และอุปกรณ์เสริมอื่น ๆ คิดแยก</strong> ตามที่ใช้จริง (รางครอบท่อแบบมาตรฐานหลังชนหลัง 1,000 บาท) ท่อเกินระยะเมตรละ 400 บาท ช่างแจ้งราคาก่อนเริ่มงานทุกครั้ง</span></li>
+                    <li class="flex gap-2"><span aria-hidden="true">🔧</span><span>ถอดแอร์เก่าคิดตามปกติ ผนัง 600 · แขวน 800 บาท หรือขายเป็นซากให้ร้าน ไม่เสียค่ารื้อ <a href="#tradein" class="text-blue-700 font-bold underline">ดูเรทรับซื้อ</a></span></li>
+                    <li class="flex gap-2"><span aria-hidden="true">🛡️</span><span>รับประกันงานติดตั้ง 1 เดือน ถ้ามีเสียงดังผิดปกติหรือน้ำหยดจากงานติดตั้ง ร้านกลับไปแก้ให้ฟรี</span></li>
+                </ul>
+            </div>
+            <p class="md:col-span-2 text-xs text-slate-600 text-center leading-relaxed">🧾 ออกใบเสนอราคาและใบกำกับภาษีได้ · <strong>💳 รูดบัตรเครดิตได้</strong> บัตรกรุงศรี กรุงไทย และ SCB สแกน QR ผ่านแอปบัตรเครดิต ร้านไม่บวกค่าธรรมเนียม (อยากแบ่งจ่ายติดต่อธนาคารเจ้าของบัตร)</p>
         </section>
 
 
@@ -164,7 +179,7 @@
                 <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-2">
                     <h3 class="font-black text-slate-900">🛠️ มีแอร์แล้ว จ้างติดตั้งอย่างเดียว</h3>
                     <p class="text-xs text-slate-600">ลูกค้าซื้อแอร์มาเอง ร้านรับ<strong>เหมาค่าแรงติดตั้ง</strong> ตามตารางราคาด้านล่าง (แอร์ผนังเริ่มต้น 2,500–3,500 ตามขนาด BTU · แอร์แขวนเริ่มต้น 3,500) ท่อส่วนที่เกินระยะ คิดเมตรละ 400 บาท</p>
-                    <p class="text-xs text-slate-600"><strong>ถอดแอร์เก่าคิดค่าบริการตามปกติ</strong> ผนัง 600 · แขวน 800 บาท หรือขายแอร์เก่าเป็นซากให้ร้าน ไม่เสียค่ารื้อ <a href="#tradein" class="text-blue-700 font-bold underline">ดูเรทรับซื้อ</a></p>
+                    <p class="text-xs text-slate-600">แอร์ที่ถอดมาจากที่เดิม <strong>ล้างให้ฟรีก่อนติดตั้ง</strong> · รางครอบท่อ ขาแขวน และอุปกรณ์เสริม คิดแยกตามจริง</p>
                     <p class="text-xs text-slate-600">🛡️ <strong>รับประกันงานติดตั้ง 1 เดือน</strong> (รวมงานย้ายแอร์) ถ้ามีเสียงดังผิดปกติหรือน้ำหยดที่เกิดจากงานติดตั้ง ร้านกลับไปแก้ไขให้ฟรี</p>
                 </div>
                 <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-2">
@@ -197,7 +212,7 @@
         <!-- 🖼️ ช่องรอภาพแบนเนอร์รับบัตรเครดิต (1200x630) -->
 
         <!-- 💡 ตารางราคา -->
-        <section class="space-y-4">
+        <section id="install-price" class="space-y-4 scroll-mt-20">
             <div class="text-center">
                 <h2 class="text-lg font-black text-slate-900">💡 อัตราค่าบริการติดตั้ง ย้าย และถอดแอร์</h2>
                 <p class="text-xs text-slate-500 mt-1">ราคาเริ่มต้นสำหรับงานมาตรฐาน ค่าท่อและอุปกรณ์ที่ต้องใช้เพิ่มคิดตามหน้างานจริง แจ้งราคาก่อนเริ่มงานทุกครั้ง</p>
@@ -228,7 +243,8 @@
                     </div>
                     <ul class="text-xs text-slate-600 mt-2 space-y-1 leading-relaxed">
                         <li>✅ ใช้ราคาเดียวกัน ทั้งแอร์ที่ถอดมาจากที่เดิม และแอร์ที่ลูกค้าซื้อมาเอง</li>
-                        <li>🧼 แอร์เก่าที่ถอดมาติดตั้งใหม่ <strong>แถมล้างให้ฟรี</strong></li>
+                        <li>🧼 แอร์ที่เคยใช้งานแล้ว (ถอดมาจากที่เดิม/ย้ายแอร์) <strong>ล้างทำความสะอาดให้ฟรีก่อนติดตั้ง</strong></li>
+                        <li>🔩 ราคาในตารางเป็นค่าแรงติดตั้ง รางครอบท่อ ขาแขวน และอุปกรณ์เสริมอื่น ๆ คิดแยกตามที่ใช้จริง (ซื้อแอร์พร้อมติดตั้งกับร้าน แถมให้ครบชุด)</li>
                         <li>📏 เดินท่อเกินระยะปกติ (เช่น ลากท่อจากหน้าบ้านไปหลังบ้าน) คิดท่อเพิ่มตามจริง เมตรละ 400 บาท ช่างแจ้งค่าใช้จ่ายก่อนทำ</li>
                         <li>🪜 ติดตั้งชั้นบน แจ้งร้านล่วงหน้า ช่างจะเตรียมบันไดและอุปกรณ์ไปให้พร้อม</li>
                     </ul>
