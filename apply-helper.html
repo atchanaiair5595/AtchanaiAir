@@ -253,12 +253,33 @@
                         <label><input type="checkbox" name="ready" value="ทำงานกลางแดดได้">ทำงานกลางแดดได้</label>
                     </div>
                 </fieldset>
+                <label><span>อยากทำบ่อยแค่ไหน <b class="req">*</b></span>
+                    <select name="freq">
+                        <option value="">เลือก</option>
+                        <option>ทุกวันที่ร้านเรียก</option>
+                        <option>สัปดาห์ละ 3–4 วัน</option>
+                        <option>สัปดาห์ละ 1–2 วัน</option>
+                        <option>เฉพาะเสาร์-อาทิตย์ หรือช่วงปิดเทอม</option>
+                    </select>
+                </label>
                 <label>เริ่มงานได้ตั้งแต่วันที่<input name="start" type="date"></label>
+                <label><span>รู้จักร้านจากไหน <b class="req">*</b></span>
+                    <select name="source">
+                        <option value="">เลือก</option>
+                        <option>กลุ่ม Facebook หางาน / รับสมัครงาน</option>
+                        <option>เพจ Facebook ของร้าน</option>
+                        <option>TikTok</option>
+                        <option>คนรู้จักแนะนำ</option>
+                        <option>อื่น ๆ</option>
+                    </select>
+                </label>
+                <label>ถ้าเห็นจากกลุ่ม Facebook ชื่อกลุ่มอะไร (ไม่ใส่ก็ได้)<input name="sourceDetail" maxlength="120"></label>
                 <label>แนะนำตัวสั้น ๆ หรือฝากถึงร้าน<textarea name="about" rows="3" maxlength="500"></textarea></label>
             </div>
         </div>
 
         <div class="card">
+            <label class="consent" style="margin-bottom:.6rem"><input type="checkbox" name="age18" value="yes"><span>ฉันอายุ 18 ปีขึ้นไป <b class="req">*</b></span></label>
             <label class="consent"><input type="checkbox" name="consent" value="yes"><span>ยินยอมให้ร้านอัชนัยแอร์เก็บข้อมูลในใบสมัครนี้ไว้ใช้ติดต่อเรื่องงานเท่านั้น ไม่เปิดเผยให้ผู้อื่น และลบได้เมื่อขอ <b class="req">*</b></span></label>
             <button class="send2" id="submit" type="submit">📨 ส่งใบสมัคร</button>
             <p class="hint" style="text-align:center;margin-top:.5rem">🔒 ร้านใช้ข้อมูลนี้เพื่อติดต่อเรื่องสมัครงานเท่านั้น ไม่ขอเลขหรือรูปบัตรประชาชนในฟอร์ม</p>
@@ -295,6 +316,9 @@
             if (!o.travel) miss.push('การเดินทาง');
             if (!o.exp) miss.push('ประสบการณ์');
             if (!o.days) miss.push('วันที่สะดวก');
+            if (!o.freq) miss.push('อยากทำบ่อยแค่ไหน');
+            if (!o.source) miss.push('รู้จักร้านจากไหน');
+            if (o.age18 !== 'yes') miss.push('ติ๊กยืนยันอายุ 18 ปีขึ้นไป');
             if (o.consent !== 'yes') miss.push('ติ๊กยินยอมเก็บข้อมูล');
             if (miss.length) { $('err').textContent = 'กรุณากรอก: ' + miss.join(', '); $('err').hidden = false; return; }
             $('err').hidden = true;
