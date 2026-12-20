@@ -47,7 +47,7 @@
         .steps b { display: block; color: #0f172a; font-size: .93rem; }
         .steps figure { margin: .5rem 0 0; }
         .steps figure img { width: 100%; max-width: 16rem; height: auto; border-radius: .7rem; display: block; }
-        .steps figcaption { font-size: .75rem; color: #64748b; margin-top: .25rem; }
+        .steps figcaption { font-size: .75rem; color: #475569; margin-top: .25rem; }
         .trust, .grow { margin-top: .7rem; border-radius: .9rem; padding: .7rem .9rem; font-size: .88rem; }
         .trust { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e293b; }
         .grow { background: #f0f9ff; border: 1px solid #bae6fd; color: #1e293b; }
@@ -85,7 +85,14 @@
         .pin { font: inherit; font-weight: 800; font-size: .95rem; padding: .7rem; border-radius: .8rem; border: 2px solid #be185d; background: #fff; color: #9d174d; cursor: pointer; }
         .zres { border-radius: .8rem; padding: .6rem .75rem; font-size: .88rem; font-weight: 700; }
         .zres.p { background: #fce7f3; border: 1.5px solid #db2777; color: #831843; }
-        .zres.b, .zres.r { background: #fef2f2; border: 1.5px solid #dc2626; color: #7f1d1d; }
+        .zres.b { background: #dbeafe; border: 1.5px solid #2563eb; color: #1e3a8a; }
+        .zres.r { background: #fef2f2; border: 1.5px solid #dc2626; color: #7f1d1d; }
+        .zlegend { display: grid; gap: .25rem; font-size: .84rem; color: #334155; }
+        .far { border: 0; border-radius: 1rem; padding: 1.2rem 1.1rem 1rem; max-width: 22rem; width: calc(100% - 2rem); box-shadow: 0 20px 50px rgba(0,0,0,.3); }
+        .far::backdrop { background: rgba(15,23,42,.55); }
+        .far h2 { font-size: 1.1rem; font-weight: 900; color: #7f1d1d; margin: 0 0 .5rem; }
+        .far p { font-size: .92rem; color: #1e293b; line-height: 1.6; margin: 0 0 .9rem; }
+        .far button { font: inherit; font-weight: 800; width: 100%; padding: .7rem; border-radius: .8rem; border: 0; background: #c2410c; color: #fff; cursor: pointer; }
         .zres a { color: #1d4ed8; }
     </style>
 </head>
@@ -179,7 +186,7 @@
                 <p>💵 <b>จ่ายค่าแรงทุกวัน</b> ตอนเลิกงาน</p>
                 <p>🍛 <b>เลี้ยงอาหารกลางวันฟรี</b> 1 มื้อ</p>
                 <p>📍 <b>เข้างานที่ มทส.</b> หลังพิพิธภัณฑ์ไม้กลายเป็นหิน แล้วออกไปบ้านลูกค้า</p>
-                <p>🏠 <b>อยู่ห่าง มทส. ไม่เกิน 20 กม.</b> ไม่ต้องมีรถก็ได้ มาทันเวลาก็พอ</p>
+                <p>🏠 <b>อยู่ห่าง มทส. ไม่เกิน 20 กม. พิจารณาก่อน</b> ไม่ต้องมีรถก็ได้ มาทันเวลาก็พอ (20–30 กม. รับไว้เป็นรายชื่อสำรอง)</p>
                 <p>🧪 <b>วันแรกเป็นวันทดลองงาน</b> ได้ค่าแรงเต็มวัน</p>
                 <p>🎓 <b>นักศึกษา หรือคนมีงานประจำ</b> ที่ว่างบางวัน สมัครได้</p>
                 <p>📆 <b>ช่วง ก.พ.–มิ.ย. มีงานทุกวัน</b> เดือนอื่นเรียกตามคิวงาน</p>
@@ -204,7 +211,12 @@
                 </div>
                 <div class="zcheck">
                     <b>📍 เช็กพิกัดก่อน ว่าบ้านอยู่ในพื้นที่รับเข้าทำงานไหม</b>
-                    <p>ร้านรับเฉพาะคนที่บ้านอยู่ <b>โซนสีชมพู</b> (ไม่เกิน 20 กม. จากร้านใกล้ มทส.) โซนสีฟ้าและสีแดงร้านยังไม่รับ กดปุ่มตอนอยู่ที่บ้านนะคะ</p>
+                    <div class="zlegend">
+                        <span>🩷 <b>โซนสีชมพู</b> ไม่เกิน 20 กม. จากร้านใกล้ มทส. <b>พิจารณาเป็นอันดับแรก</b></span>
+                        <span>🔵 <b>โซนสีฟ้า</b> 20–30 กม. รับไว้เป็น<b>รายชื่อสำรอง</b> เรียกเฉพาะวันที่มีงานแถวบ้าน</span>
+                        <span>🔴 <b>โซนสีแดง</b> เกิน 30 กม. ร้านยังไม่รับ</span>
+                    </div>
+                    <p>กดปุ่มตอนอยู่ที่บ้านนะคะ</p>
                     <button type="button" class="pin" id="pin">📍 กดเช็กพิกัดบ้าน ว่ารับเข้าทำงานไหม</button>
                     <p class="zres" id="zres" role="status" hidden></p>
                 </div>
@@ -214,7 +226,8 @@
                         <option value="">เลือก</option>
                         <option>ไม่เกิน 10 กม.</option>
                         <option>10–20 กม.</option>
-                        <option>เกิน 20 กม.</option>
+                        <option>20–30 กม.</option>
+                        <option>เกิน 30 กม.</option>
                     </select>
                 </label>
                 <label><span>เดินทางมาทำงานด้วย <b class="req">*</b></span>
@@ -310,6 +323,11 @@
             <p class="hint" style="margin-top:.5rem">ร้านจะดูข้อมูลก่อน แล้วติดต่อกลับเมื่อมีงานตรงกับวันที่สะดวก ขอบคุณที่สนใจร่วมงานกับอัชนัยแอร์ค่ะ</p>
         </div>
     </main>
+    <dialog class="far" id="far" aria-labelledby="farT">
+        <h2 id="farT">🔴 ระยะทางไกลเกินไป</h2>
+        <p>บ้านอยู่ไกลจากร้านเกิน 30 กม. อาจไม่เหมาะกับการเดินทางมาทำงาน และอาจไม่คุ้มค่าเดินทางค่ะ ร้านจึงยังไม่รับสมัครพื้นที่นี้ ขออภัยด้วยนะคะ 🙏</p>
+        <button type="button" id="farOk">รับทราบ</button>
+    </dialog>
     <footer class="foot">
         <div style="text-align:center;margin:0 auto 12px"><a href="tel:0916695595" aria-label="โทรหาร้านอัชนัยแอร์ 091-669-5595"><img src="/img/logo-wide-560.webp" width="560" height="210" loading="lazy" decoding="async" alt="โลโก้ร้านอัชนัยแอร์ โคราช โทร 091-669-5595, 065-789-3239 สแกน LINE ติดต่อเรา" style="display:inline-block;width:100%;max-width:320px;height:auto"></a></div>
         ร้านอัชนัยแอร์ สาขา มทส. · 357 หมู่ 7 ต.สุรนารี อ.เมืองนครราชสีมา จ.นครราชสีมา · <a href="index.html">หน้าแรก</a><br>
@@ -333,6 +351,7 @@
                 '📋 สมัครงาน ผู้ช่วยช่างแอร์',
                 '👤 ' + o.name + (o.nick ? ' (' + o.nick + ')' : '') + ' · โทร ' + o.phone,
                 o.line && '💬 LINE: ' + o.line,
+                (o.zone === 'b' ? '🔵 โซนสีฟ้า (รายชื่อสำรอง)' : '🩷 โซนสีชมพู'),
                 '🏠 ' + o.area + ' · ' + o.distance + ' · ' + o.travel,
                 pinUrl && '📍 หมุดบ้าน: ' + pinUrl,
                 '🛠️ ' + o.exp,
@@ -340,7 +359,7 @@
                 o.start && '🚀 เริ่มได้: ' + o.start
             ].filter(Boolean).join('\n');
         }
-        // ===== เช็กพิกัดโซน (แบบเดียวกับหน้าจองคิว) ชมพู ≤20 กม. รับ / ฟ้า ≤30 กม. และแดง 30++ ไม่รับ =====
+        // ===== เช็กพิกัดโซน (แบบเดียวกับหน้าจองคิว) ชมพู ≤20 กม. อันดับแรก / ฟ้า ≤30 กม. รายชื่อสำรอง / แดง 30++ ไม่รับ (พี่คิมกำหนด 20 ธ.ค. 69) =====
         var SHOP = [14.8583194, 102.0290048], zone = null, zkm = null, pinUrl = '';
         var ZN = { p: 'โซนสีชมพู', b: 'โซนสีฟ้า', r: 'โซนสีแดง' };
         function km(lat, lon) {
@@ -348,19 +367,28 @@
             var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(SHOP[0] * r) * Math.cos(lat * r) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
             return Math.round(2 * 6371 * Math.asin(Math.sqrt(h)) * 1.15);
         }
-        function outZone() { return zone === 'b' || zone === 'r' || form.elements.distance.value === 'เกิน 20 กม.'; }
+        function pickZone() {   // หมุดที่เช็กแล้วใช้ก่อน ไม่งั้นดูจากระยะที่เลือก
+            if (zone) return zone;
+            var v = form.elements.distance.value;
+            return v === 'เกิน 30 กม.' ? 'r' : v === '20–30 กม.' ? 'b' : v ? 'p' : null;
+        }
+        function outZone() { return pickZone() === 'r'; }
+        function farPop() { var d = $('far'); if (d.showModal && !d.open) d.showModal(); else if (!d.showModal) alert(d.querySelector('p').textContent); }
+        $('farOk').onclick = function () { $('far').close(); };
         function showZone() {
             var box = $('zres'); box.hidden = false; box.className = 'zres ' + zone;
             box.innerHTML = zone === 'p'
-                ? '✅ ' + ZN.p + ' ประมาณ ' + zkm + ' กม. อยู่ในพื้นที่ที่ร้านรับเข้าทำงาน กรอกใบสมัครต่อด้านล่างได้เลยค่ะ'
-                : '❌ ' + ZN[zone] + ' ประมาณ ' + zkm + ' กม. ไกลเกินพื้นที่ที่ร้านรับ ร้านรับเฉพาะโซนสีชมพู (ไม่เกิน 20 กม.) ขออภัยด้วยนะคะ<br><small>ถ้าตอนนี้ไม่ได้อยู่ที่บ้าน กดปุ่มอีกครั้งตอนอยู่บ้านได้ค่ะ</small>';
+                ? '✅ 🩷 ' + ZN.p + ' ประมาณ ' + zkm + ' กม. อยู่ในพื้นที่ที่ร้านพิจารณาเป็นอันดับแรก กรอกใบสมัครต่อด้านล่างได้เลยค่ะ'
+                : zone === 'b'
+                ? '🔵 ' + ZN.b + ' ประมาณ ' + zkm + ' กม. ร้านรับไว้เป็นรายชื่อสำรอง เรียกเฉพาะวันที่มีงานแถวบ้าน อาจนัดเจอใกล้จุดงานแทนการเข้าร้าน สมัครต่อด้านล่างได้เลยค่ะ'
+                : '❌ 🔴 ' + ZN.r + ' ประมาณ ' + zkm + ' กม. ไกลเกินพื้นที่ที่ร้านรับ ขออภัยด้วยนะคะ<br><small>ถ้าตอนนี้ไม่ได้อยู่ที่บ้าน กดปุ่มอีกครั้งตอนอยู่บ้านได้ค่ะ</small>';
         }
         function gate() {
             var bad = outZone();
             $('submit').disabled = bad;
-            $('submit').textContent = bad ? 'ร้านรับเฉพาะคนที่อยู่โซนสีชมพู (ไม่เกิน 20 กม.)' : '📨 ส่งใบสมัคร';
+            $('submit').textContent = bad ? 'ระยะทางไกลเกินไป ร้านยังไม่รับพื้นที่นี้' : '📨 ส่งใบสมัคร';
         }
-        form.elements.distance.addEventListener('change', gate);
+        form.elements.distance.addEventListener('change', function () { gate(); if (outZone()) farPop(); });
         $('pin').addEventListener('click', function () {
             var btn = this, box = $('zres');
             if (!navigator.geolocation) { box.hidden = false; box.className = 'zres'; box.textContent = 'เครื่องนี้เช็กพิกัดไม่ได้ เลือกระยะทางด้านล่างแทนได้เลยค่ะ'; return; }
@@ -370,9 +398,9 @@
                 var lat = p.coords.latitude, lon = p.coords.longitude;
                 zkm = km(lat, lon); zone = zkm <= 20 ? 'p' : zkm <= 30 ? 'b' : 'r';
                 pinUrl = 'https://www.google.com/maps/search/?api=1&query=' + lat.toFixed(6) + ',' + lon.toFixed(6);
-                form.elements.distance.value = zkm <= 10 ? 'ไม่เกิน 10 กม.' : zkm <= 20 ? '10–20 กม.' : 'เกิน 20 กม.';
+                form.elements.distance.value = zkm <= 10 ? 'ไม่เกิน 10 กม.' : zkm <= 20 ? '10–20 กม.' : zkm <= 30 ? '20–30 กม.' : 'เกิน 30 กม.';
                 btn.textContent = '📍 เช็กพิกัดใหม่อีกครั้ง';
-                showZone(); gate();
+                showZone(); gate(); if (zone === 'r') farPop();
             }
             function fail(e) {
                 btn.textContent = '📍 กดเช็กพิกัดบ้าน ว่ารับเข้าทำงานไหม';
@@ -405,8 +433,9 @@
             if (!/^0\d{8,9}$/.test((o.phone || '').replace(/[^0-9]/g, ''))) miss.push('เบอร์โทรให้ถูกต้อง');
             if (!o.area) miss.push('ตำบล / อำเภอ');
             if (!o.distance) miss.push('ระยะทางถึง มทส.');
-            if (outZone()) { gate(); $('err').textContent = 'ร้านรับเฉพาะคนที่บ้านอยู่โซนสีชมพู (ไม่เกิน 20 กม. จากร้านใกล้ มทส.) ขออภัยด้วยนะคะ'; $('err').hidden = false; return; }
-            if (zone) o.distance += ' · เช็กหมุดแล้ว ' + ZN[zone] + ' ~' + zkm + ' กม.';
+            if (outZone()) { gate(); farPop(); $('err').textContent = 'บ้านอยู่ไกลเกิน 30 กม. ร้านยังไม่รับพื้นที่นี้ ขออภัยด้วยนะคะ'; $('err').hidden = false; return; }
+            o.zone = pickZone() || 'p';
+            if (zone) { o.distance += ' · เช็กหมุดแล้ว ' + ZN[zone] + ' ~' + zkm + ' กม.'; o.km = zkm; o.pin = pinUrl; }
             if (!o.travel) miss.push('การเดินทาง');
             if (!o.exp) miss.push('ประสบการณ์');
             if (!o.days) miss.push('วันที่สะดวก');
