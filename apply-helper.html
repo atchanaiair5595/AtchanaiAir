@@ -40,6 +40,18 @@
         .list { list-style: none; padding: 0; margin: .7rem 0 0; display: grid; gap: .45rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
         .list li { display: flex; gap: .55rem; align-items: flex-start; background: #fff7ed; border: 1px solid #fed7aa; border-radius: .8rem; padding: .55rem .7rem; font-size: .88rem; }
         .list span { font-size: 1.2rem; line-height: 1.2; flex: none; }
+        .goal { margin-top: .8rem; background: #c2410c; color: #fff; border-radius: .9rem; padding: .7rem .9rem; font-size: .95rem; text-align: center; }
+        .steps { list-style: none; padding: 0; margin: .7rem 0 0; display: grid; gap: .45rem; counter-reset: st; }
+        .steps li { display: flex; gap: .6rem; align-items: flex-start; background: #fff7ed; border: 1px solid #fed7aa; border-radius: .8rem; padding: .6rem .75rem; font-size: .88rem; }
+        .steps li > span { font-size: 1.3rem; line-height: 1.2; flex: none; }
+        .steps b { display: block; color: #0f172a; font-size: .93rem; }
+        .steps figure { margin: .5rem 0 0; }
+        .steps figure img { width: 100%; max-width: 16rem; height: auto; border-radius: .7rem; display: block; }
+        .steps figcaption { font-size: .75rem; color: #64748b; margin-top: .25rem; }
+        .trust, .grow { margin-top: .7rem; border-radius: .9rem; padding: .7rem .9rem; font-size: .88rem; }
+        .trust { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e293b; }
+        .grow { background: #f0f9ff; border: 1px solid #bae6fd; color: #1e293b; }
+        .trust b, .grow b { color: #0f172a; font-size: .95rem; }
         .facts { display: grid; gap: .45rem; margin-top: .7rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
         .facts p { background: #f0f9ff; border: 1px solid #bae6fd; border-radius: .8rem; padding: .55rem .7rem; font-size: .88rem; }
         .facts b { color: #0f172a; }
@@ -126,13 +138,27 @@
         <section class="card" aria-labelledby="dutyH">
             <h2 class="q" id="dutyH">👷 หน้าที่ของผู้ช่วยช่าง</h2>
             <img class="duty-img" src="/img/helper-duties.webp" width="1200" height="800" loading="lazy" decoding="async" alt="ภาพ 4 ช่องหน้าที่ผู้ช่วยช่างแอร์: ถือกล่องเครื่องมือและบันไดจากรถเข้าบ้านลูกค้า, ปูพลาสติกคลุมโซฟาและพื้นใต้แอร์, ส่งเครื่องมือให้ช่างที่ยืนบนบันได, และเช็ดพื้นเก็บพลาสติกหลังเสร็จงานโดยเจ้าของบ้านยิ้มพอใจ">
-            <ul class="list">
-                <li><span aria-hidden="true">📦</span><p>ยกของ ยกเครื่องมือ ขึ้นลงรถ และส่งเครื่องมือให้ช่าง</p></li>
-                <li><span aria-hidden="true">🧹</span><p>ปูผ้ากันเปื้อน เก็บกวาด เช็ดทำความสะอาดหลังติดตั้งหรือล้างแอร์</p></li>
-                <li><span aria-hidden="true">🏠</span><p>ทำงานอย่างระมัดระวัง ไม่ให้เครื่องมือหรือของในบ้านลูกค้าเสียหาย</p></li>
-                <li><span aria-hidden="true">🤝</span><p>ซื่อสัตย์ สุภาพ แต่งกายสะอาดเรียบร้อย</p></li>
-                <li><span aria-hidden="true">🗺️</span><p>ช่วยดูเส้นทางไปบ้านลูกค้า</p></li>
-            </ul>
+            <p class="goal">🎯 เป้าหมายของผู้ช่วยช่าง: <b>ทำให้บ้านลูกค้าสะอาดกว่าเดิม</b> ไม่ใช่สกปรกกว่าเดิม</p>
+            <ol class="steps">
+                <li><span aria-hidden="true">🚐</span><p><b>ระหว่างทาง</b>คุยกับช่างที่ขับรถ ช่วยกันจำเส้นทางไปบ้านลูกค้า</p></li>
+                <li><span aria-hidden="true">🙏</span><p><b>ถึงบ้านลูกค้า</b>ยกมือไหว้ ทักทายสุภาพ มีสัมมาคารวะ</p></li>
+                <li><span aria-hidden="true">🪜</span><p><b>ยกบันไดและเครื่องมือ</b>ยกขึ้นเสมอ ไม่ลากครูดพื้น ระวังผนังและของในบ้าน</p></li>
+                <li class="with-img"><span aria-hidden="true">🧺</span><div><p><b>ปูผ้ารองพื้น คลุมเฟอร์นิเจอร์</b>ก่อนช่างเริ่มงาน กันน้ำและฝุ่นโดนของลูกค้า</p>
+                    <figure><img src="/img/helper-cover-real.webp" width="600" height="799" loading="lazy" decoding="async" alt="ภาพงานจริงของร้าน ห้องลูกค้าปูผ้าใบลายฟ้าขาวรองพื้นใต้แอร์ คลุมเฟอร์นิเจอร์ด้วยผ้าใบสีน้ำเงิน มีบันไดอะลูมิเนียมตั้งอยู่และฝาครอบแอร์วางบนผ้ารอง"><figcaption>ภาพงานจริงของร้าน: ปูผ้ารองพื้นและคลุมของก่อนล้างแอร์</figcaption></figure></div></li>
+                <li><span aria-hidden="true">🧰</span><p><b>วางของเป็นที่</b>ไม่วางเกะกะในบ้านลูกค้า ส่งเครื่องมือให้ช่างตามที่ขอ</p></li>
+                <li><span aria-hidden="true">🚿</span><p><b>ใช้ห้องน้ำลูกค้าล้างชิ้นส่วนแอร์</b>เสร็จแล้วล้างทำความสะอาดให้กลับเป็นสภาพเดิมทุกครั้ง</p></li>
+                <li><span aria-hidden="true">🧹</span><p><b>เสร็จงาน</b>เก็บผ้า เช็ดพื้น เก็บเครื่องมือเป็นระเบียบ ตรวจให้ครบ ไม่ลืมของไว้บ้านลูกค้า</p></li>
+                <li><span aria-hidden="true">🧾</span><p><b>พิมพ์ใบเสร็จให้ลูกค้าทุกครั้ง</b>ใช้มือถือกับเครื่องปริ้นสลิป พิมพ์ใบเสร็จที่มี QR code ชำระเงิน (ช่างสอนวิธีใช้)</p></li>
+                <li><span aria-hidden="true">💐</span><p><b>ก่อนกลับ</b>ขอบพระคุณลูกค้าทุกครั้ง</p></li>
+            </ol>
+            <div class="trust">
+                <p><b>🤝 ความซื่อสัตย์สำคัญที่สุด</b></p>
+                <p>ไม่แตะต้องหรือหยิบของในบ้านลูกค้าที่ไม่เกี่ยวกับงาน ร้านขอตรวจสอบประวัติก่อนเริ่มงาน และถ้ามีของเสียหายหรือสูญหาย ร้านดำเนินการตามกฎหมาย เพื่อให้ลูกค้าทุกบ้านสบายใจ</p>
+            </div>
+            <div class="grow">
+                <p><b>🌱 อยากเป็นช่างแอร์ ร้านสอนให้</b></p>
+                <p>ตั้งใจเรียนรู้งาน ถ้าอยากเรียน ช่างพร้อมสอนงานแอร์ให้ ต่อยอดเป็นอาชีพของตัวเองได้ในอนาคต</p>
+            </div>
         </section>
 
         <section class="card" aria-labelledby="termH">
