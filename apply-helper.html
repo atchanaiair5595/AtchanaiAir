@@ -79,6 +79,14 @@
         .hp { position: absolute; left: -9999px; }
         .foot { text-align: center; font-size: .75rem; color: #64748b; padding: 1.5rem 1rem 2.5rem; border-top: 1px solid #e2e8f0; background: #fff; }
         .foot a { color: #2563eb; font-weight: 700; text-decoration: none; }
+        .zcheck { background: #fdf2f8; border: 1.5px solid #f9a8d4; border-radius: .9rem; padding: .75rem .85rem; display: grid; gap: .5rem; }
+        .zcheck > b { color: #0f172a; font-size: .95rem; }
+        .zcheck p { font-size: .84rem; color: #334155; }
+        .pin { font: inherit; font-weight: 800; font-size: .95rem; padding: .7rem; border-radius: .8rem; border: 2px solid #be185d; background: #fff; color: #9d174d; cursor: pointer; }
+        .zres { border-radius: .8rem; padding: .6rem .75rem; font-size: .88rem; font-weight: 700; }
+        .zres.p { background: #fce7f3; border: 1.5px solid #db2777; color: #831843; }
+        .zres.b, .zres.r { background: #fef2f2; border: 1.5px solid #dc2626; color: #7f1d1d; }
+        .zres a { color: #1d4ed8; }
     </style>
 </head>
 <body>
@@ -193,6 +201,12 @@
                 <div class="two">
                     <label><span>เบอร์โทร <b class="req">*</b></span><input name="phone" type="tel" inputmode="tel" required autocomplete="tel"></label>
                     <label>LINE ID<input name="line" maxlength="60"></label>
+                </div>
+                <div class="zcheck">
+                    <b>📍 เช็กพิกัดก่อน ว่าบ้านอยู่ในพื้นที่รับเข้าทำงานไหม</b>
+                    <p>ร้านรับเฉพาะคนที่บ้านอยู่ <b>โซนสีชมพู</b> (ไม่เกิน 20 กม. จากร้านใกล้ มทส.) โซนสีฟ้าและสีแดงร้านยังไม่รับ กดปุ่มตอนอยู่ที่บ้านนะคะ</p>
+                    <button type="button" class="pin" id="pin">📍 กดเช็กพิกัดบ้าน ว่ารับเข้าทำงานไหม</button>
+                    <p class="zres" id="zres" role="status" hidden></p>
                 </div>
                 <label><span>บ้านอยู่ตำบล / อำเภอ <b class="req">*</b></span><input name="area" maxlength="120" required placeholder="เช่น ต.สุรนารี อ.เมือง"></label>
                 <label><span>ระยะทางจากบ้านถึง มทส. <b class="req">*</b></span>
@@ -320,11 +334,59 @@
                 '👤 ' + o.name + (o.nick ? ' (' + o.nick + ')' : '') + ' · โทร ' + o.phone,
                 o.line && '💬 LINE: ' + o.line,
                 '🏠 ' + o.area + ' · ' + o.distance + ' · ' + o.travel,
+                pinUrl && '📍 หมุดบ้าน: ' + pinUrl,
                 '🛠️ ' + o.exp,
                 '📅 ว่าง: ' + o.days + ' · ' + o.freq,
                 o.start && '🚀 เริ่มได้: ' + o.start
             ].filter(Boolean).join('\n');
         }
+        // ===== เช็กพิกัดโซน (แบบเดียวกับหน้าจองคิว) ชมพู ≤20 กม. รับ / ฟ้า ≤30 กม. และแดง 30++ ไม่รับ =====
+        var SHOP = [14.8583194, 102.0290048], zone = null, zkm = null, pinUrl = '';
+        var ZN = { p: 'โซนสีชมพู', b: 'โซนสีฟ้า', r: 'โซนสีแดง' };
+        function km(lat, lon) {
+            var r = Math.PI / 180, dLat = (lat - SHOP[0]) * r, dLon = (lon - SHOP[1]) * r;
+            var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(SHOP[0] * r) * Math.cos(lat * r) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+            return Math.round(2 * 6371 * Math.asin(Math.sqrt(h)) * 1.15);
+        }
+        function outZone() { return zone === 'b' || zone === 'r' || form.elements.distance.value === 'เกิน 20 กม.'; }
+        function showZone() {
+            var box = $('zres'); box.hidden = false; box.className = 'zres ' + zone;
+            box.innerHTML = zone === 'p'
+                ? '✅ ' + ZN.p + ' ประมาณ ' + zkm + ' กม. อยู่ในพื้นที่ที่ร้านรับเข้าทำงาน กรอกใบสมัครต่อด้านล่างได้เลยค่ะ'
+                : '❌ ' + ZN[zone] + ' ประมาณ ' + zkm + ' กม. ไกลเกินพื้นที่ที่ร้านรับ ร้านรับเฉพาะโซนสีชมพู (ไม่เกิน 20 กม.) ขออภัยด้วยนะคะ<br><small>ถ้าตอนนี้ไม่ได้อยู่ที่บ้าน กดปุ่มอีกครั้งตอนอยู่บ้านได้ค่ะ</small>';
+        }
+        function gate() {
+            var bad = outZone();
+            $('submit').disabled = bad;
+            $('submit').textContent = bad ? 'ร้านรับเฉพาะคนที่อยู่โซนสีชมพู (ไม่เกิน 20 กม.)' : '📨 ส่งใบสมัคร';
+        }
+        form.elements.distance.addEventListener('change', gate);
+        $('pin').addEventListener('click', function () {
+            var btn = this, box = $('zres');
+            if (!navigator.geolocation) { box.hidden = false; box.className = 'zres'; box.textContent = 'เครื่องนี้เช็กพิกัดไม่ได้ เลือกระยะทางด้านล่างแทนได้เลยค่ะ'; return; }
+            btn.textContent = '⏳ กำลังหาตำแหน่ง...';
+            var inApp = /FBAN|FBAV|FB_IAB|Messenger|Line\/|Instagram|TikTok/i.test(navigator.userAgent);
+            function ok(p) {
+                var lat = p.coords.latitude, lon = p.coords.longitude;
+                zkm = km(lat, lon); zone = zkm <= 20 ? 'p' : zkm <= 30 ? 'b' : 'r';
+                pinUrl = 'https://www.google.com/maps/search/?api=1&query=' + lat.toFixed(6) + ',' + lon.toFixed(6);
+                form.elements.distance.value = zkm <= 10 ? 'ไม่เกิน 10 กม.' : zkm <= 20 ? '10–20 กม.' : 'เกิน 20 กม.';
+                btn.textContent = '📍 เช็กพิกัดใหม่อีกครั้ง';
+                showZone(); gate();
+            }
+            function fail(e) {
+                btn.textContent = '📍 กดเช็กพิกัดบ้าน ว่ารับเข้าทำงานไหม';
+                box.hidden = false; box.className = 'zres';
+                box.textContent = e && e.code === 1
+                    ? (inApp ? 'แอปที่เปิดลิงก์นี้อยู่ (เช่น Facebook หรือ LINE) ไม่ยอมให้ใช้ตำแหน่ง กด ⋮ หรือ ⋯ มุมขวาบน เลือก "เปิดใน Chrome / เบราว์เซอร์" แล้วกดปุ่มอีกครั้ง หรือเลือกระยะทางด้านล่างแทนได้ค่ะ'
+                             : 'เครื่องยังไม่อนุญาตให้เว็บนี้ใช้ตำแหน่ง กดรูปแม่กุญแจข้างช่องที่อยู่เว็บ → สิทธิ์ → ตำแหน่ง → อนุญาต แล้วกดปุ่มอีกครั้ง หรือเลือกระยะทางด้านล่างแทนได้ค่ะ')
+                    : 'หาตำแหน่งไม่เจอ ลองเปิด GPS ในมือถือ แล้วกดปุ่มอีกครั้ง หรือเลือกระยะทางด้านล่างแทนได้ค่ะ';
+            }
+            navigator.geolocation.getCurrentPosition(ok, function (e) {
+                if (e && e.code === 1) return fail(e);
+                navigator.geolocation.getCurrentPosition(ok, fail, { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
+            }, { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 });
+        });
         var msg = '';
         function copy() { try { navigator.clipboard.writeText(msg); } catch (e) {} }
         function done(o) {
@@ -343,6 +405,8 @@
             if (!/^0\d{8,9}$/.test((o.phone || '').replace(/[^0-9]/g, ''))) miss.push('เบอร์โทรให้ถูกต้อง');
             if (!o.area) miss.push('ตำบล / อำเภอ');
             if (!o.distance) miss.push('ระยะทางถึง มทส.');
+            if (outZone()) { gate(); $('err').textContent = 'ร้านรับเฉพาะคนที่บ้านอยู่โซนสีชมพู (ไม่เกิน 20 กม. จากร้านใกล้ มทส.) ขออภัยด้วยนะคะ'; $('err').hidden = false; return; }
+            if (zone) o.distance += ' · เช็กหมุดแล้ว ' + ZN[zone] + ' ~' + zkm + ' กม.';
             if (!o.travel) miss.push('การเดินทาง');
             if (!o.exp) miss.push('ประสบการณ์');
             if (!o.days) miss.push('วันที่สะดวก');
