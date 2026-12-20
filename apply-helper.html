@@ -309,17 +309,17 @@
         <div class="card">
             <label class="consent" style="margin-bottom:.6rem"><input type="checkbox" name="age18" value="yes"><span>ฉันอายุ 18 ปีขึ้นไป <b class="req">*</b></span></label>
             <label class="consent"><input type="checkbox" name="consent" value="yes"><span>ยินยอมให้ร้านอัชนัยแอร์เก็บข้อมูลในใบสมัครนี้ไว้ใช้ติดต่อเรื่องงานเท่านั้น ไม่เปิดเผยให้ผู้อื่น และลบได้เมื่อขอ <b class="req">*</b></span></label>
-            <button class="send2" id="submit" type="submit">📨 ส่งใบสมัคร</button>
+            <button class="send2" id="submit" type="submit">📨 ส่งใบสมัครเข้า LINE ร้าน</button>
             <p class="hint" style="text-align:center;margin-top:.5rem">🔒 ร้านใช้ข้อมูลนี้เพื่อติดต่อเรื่องสมัครงานเท่านั้น ไม่ขอเลขหรือรูปบัตรประชาชนในฟอร์ม</p>
             <p class="err" id="err" role="alert" hidden></p>
         </div>
       </form>
         <div class="ok" id="ok" role="status" tabindex="-1" hidden>
-            <p>✅ กรอกครบแล้ว เหลืออีกขั้นเดียว</p>
-            <p style="font-weight:600;margin-top:.4rem">กดปุ่มด้านล่างเพื่อส่งใบสมัครเข้า LINE ร้าน ระบบเตรียมข้อความไว้ให้แล้ว แค่กดส่งในแชท</p>
+            <p>⚠️ ยังไม่เสร็จ ต้องกดส่งในแชท LINE ร้านด้วย</p>
+            <p style="font-weight:600;margin-top:.4rem">ระบบเปิด LINE ร้านพร้อมข้อความใบสมัครให้แล้ว <b>กดปุ่มส่งในแชท 1 ครั้ง</b> ใบสมัครจึงจะถึงร้าน ถ้า LINE ไม่เปิดขึ้นมา กดปุ่มด้านล่างค่ะ</p>
             <div class="sum" id="sum"></div>
-            <a class="send2" id="lineSend" style="text-decoration:none;margin-top:.8rem" href="https://lin.ee/Vvo5Bdw" target="_blank" rel="noopener">💬 ส่งใบสมัครทาง LINE</a>
-            <p class="hint" id="after" hidden style="margin-top:.5rem">ระบบคัดลอกข้อความไว้ให้แล้ว ถ้าเปิดแชทแล้วไม่มีข้อความ ให้กดค้างในช่องพิมพ์แล้วเลือก <b>วาง</b> จากนั้นกดส่ง · <button type="button" id="copyAgain" style="font:inherit;font-weight:700;color:#2563eb;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline">คัดลอกอีกครั้ง</button></p>
+            <a class="send2" id="lineSend" style="text-decoration:none;margin-top:.8rem" href="https://lin.ee/Vvo5Bdw" target="_blank" rel="noopener">💬 เปิด LINE ร้านอีกครั้ง เพื่อกดส่งใบสมัคร</a>
+            <p class="hint" id="after" style="margin-top:.5rem">ระบบคัดลอกข้อความไว้ให้แล้ว ถ้าเปิดแชทแล้วไม่มีข้อความ ให้กดค้างในช่องพิมพ์แล้วเลือก <b>วาง</b> จากนั้นกดส่ง · <button type="button" id="copyAgain" style="font:inherit;font-weight:700;color:#2563eb;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline">คัดลอกอีกครั้ง</button></p>
             <p class="hint" style="margin-top:.5rem">ร้านจะดูข้อมูลก่อน แล้วติดต่อกลับเมื่อมีงานตรงกับวันที่สะดวก ขอบคุณที่สนใจร่วมงานกับอัชนัยแอร์ค่ะ</p>
         </div>
     </main>
@@ -386,7 +386,7 @@
         function gate() {
             var bad = outZone();
             $('submit').disabled = bad;
-            $('submit').textContent = bad ? 'ระยะทางไกลเกินไป ร้านยังไม่รับพื้นที่นี้' : '📨 ส่งใบสมัคร';
+            $('submit').textContent = bad ? 'ระยะทางไกลเกินไป ร้านยังไม่รับพื้นที่นี้' : '📨 ส่งใบสมัครเข้า LINE ร้าน';
         }
         form.elements.distance.addEventListener('change', function () { gate(); if (outZone()) farPop(); });
         $('pin').addEventListener('click', function () {
@@ -423,6 +423,8 @@
             $('lineSend').href = 'https://line.me/R/oaMessage/@195qaimc/?' + encodeURIComponent(msg);
             form.hidden = true; $('ok').hidden = false; $('ok').focus(); $('ok').scrollIntoView();
             if (window.gtag) gtag('event', 'job_apply');
+            copy();
+            location.href = $('lineSend').href;   // กดส่งใบสมัครครั้งเดียว = บันทึก + เปิดแชท LINE ร้านทันที (พี่คิมกำหนด 20 ธ.ค. 69)
         }
         $('lineSend').addEventListener('click', function () { copy(); $('after').hidden = false; });
         $('copyAgain').onclick = function () { copy(); this.textContent = '✅ คัดลอกแล้ว'; };
@@ -446,11 +448,9 @@
             if (miss.length) { $('err').textContent = 'กรุณากรอก: ' + miss.join(', '); $('err').hidden = false; return; }
             $('err').hidden = true;
             if (!ENDPOINT) { done(o); return; }
-            var btn = $('submit'); btn.disabled = true; btn.textContent = '⏳ กำลังส่ง...';
-            fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) })
-                .then(function (r) { return r.json(); })
-                .then(function (r) { if (!r.ok) throw new Error(r.error || 'ส่งไม่สำเร็จ'); done(o); })
-                .catch(function () { done(o); }); // บันทึกชีตไม่สำเร็จ ยังส่งทาง LINE ได้
+            // บันทึกชีตเบื้องหลัง (keepalive: ส่งต่อได้แม้หน้าเว็บสลับไป LINE) แล้วเปิด LINE ทันทีในจังหวะที่กดปุ่ม ไม่ให้เบราว์เซอร์บล็อก
+            try { fetch(ENDPOINT, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) }).catch(function () {}); } catch (x) {}
+            done(o);
         };
     })();
     </script>
