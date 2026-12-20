@@ -160,14 +160,14 @@
             <p class="hint">ช่องที่มี <b class="req">*</b> ต้องกรอก</p>
             <div class="row">
                 <div class="two">
-                    <label><span>ชื่อ-นามสกุล <b class="req">*</b></span><input name="name" required autocomplete="name"></label>
-                    <label>ชื่อเล่น<input name="nick" autocomplete="nickname"></label>
+                    <label><span>ชื่อเล่น <b class="req">*</b></span><input name="name" required autocomplete="nickname" maxlength="60"></label>
+                    <label>ชื่อจริง (ไม่ใส่ก็ได้)<input name="nick" autocomplete="name" maxlength="80"></label>
                 </div>
                 <div class="two">
                     <label><span>เบอร์โทร <b class="req">*</b></span><input name="phone" type="tel" inputmode="tel" required autocomplete="tel"></label>
-                    <label>LINE ID<input name="line"></label>
+                    <label>LINE ID<input name="line" maxlength="60"></label>
                 </div>
-                <label><span>บ้านอยู่ตำบล / อำเภอ <b class="req">*</b></span><input name="area" required placeholder="เช่น ต.สุรนารี อ.เมือง"></label>
+                <label><span>บ้านอยู่ตำบล / อำเภอ <b class="req">*</b></span><input name="area" maxlength="120" required placeholder="เช่น ต.สุรนารี อ.เมือง"></label>
                 <label><span>ระยะทางจากบ้านถึง มทส. <b class="req">*</b></span>
                     <select name="distance">
                         <option value="">เลือก</option>
@@ -199,7 +199,7 @@
                         <label><input type="radio" name="exp" value="เคยทำงานไฟฟ้า / งานช่าง">เคยทำงานไฟฟ้า หรืองานช่างอื่น</label>
                     </div>
                 </fieldset>
-                <label>เล่าสั้น ๆ ว่าเคยทำอะไร ที่ไหน นานเท่าไร<textarea name="expDetail" rows="3"></textarea></label>
+                <label>เล่าสั้น ๆ ว่าเคยทำอะไร ที่ไหน นานเท่าไร<textarea name="expDetail" rows="3" maxlength="500"></textarea></label>
             </div>
         </div>
 
@@ -228,13 +228,14 @@
                     </div>
                 </fieldset>
                 <label>เริ่มงานได้ตั้งแต่วันที่<input name="start" type="date"></label>
-                <label>แนะนำตัวสั้น ๆ หรือฝากถึงร้าน<textarea name="about" rows="3"></textarea></label>
+                <label>แนะนำตัวสั้น ๆ หรือฝากถึงร้าน<textarea name="about" rows="3" maxlength="500"></textarea></label>
             </div>
         </div>
 
         <div class="card">
             <label class="consent"><input type="checkbox" name="consent" value="yes"><span>ยินยอมให้ร้านอัชนัยแอร์เก็บข้อมูลในใบสมัครนี้ไว้ใช้ติดต่อเรื่องงานเท่านั้น ไม่เปิดเผยให้ผู้อื่น และลบได้เมื่อขอ <b class="req">*</b></span></label>
             <button class="send2" id="submit" type="submit">📨 ส่งใบสมัคร</button>
+            <p class="hint" style="text-align:center;margin-top:.5rem">🔒 ร้านใช้ข้อมูลนี้เพื่อติดต่อเรื่องสมัครงานเท่านั้น ไม่ขอเลขหรือรูปบัตรประชาชนในฟอร์ม</p>
             <p class="err" id="err" role="alert" hidden></p>
         </div>
       </form>
@@ -261,7 +262,7 @@
         form.onsubmit = function (e) {
             e.preventDefault();
             var o = data(), miss = [];
-            if (!o.name) miss.push('ชื่อ-นามสกุล');
+            if (!o.name) miss.push('ชื่อเล่น');
             if (!/^0\d{8,9}$/.test((o.phone || '').replace(/[^0-9]/g, ''))) miss.push('เบอร์โทรให้ถูกต้อง');
             if (!o.area) miss.push('ตำบล / อำเภอ');
             if (!o.distance) miss.push('ระยะทางถึง มทส.');
