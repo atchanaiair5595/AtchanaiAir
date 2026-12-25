@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <!-- Google Analytics (GA4) -->
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', { analytics_storage: (function(){try{return localStorage.getItem('at_consent')==='yes'?'granted':'denied'}catch(e){return 'denied'}})(), ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    gtag('js', new Date());
+    gtag('config', 'G-T3TH6KWYFZ');
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-T3TH6KWYFZ"></script>
+    <script src="/consent.js" defer></script>
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="96x96" href="/img/icon-96.png">
+    <link rel="apple-touch-icon" href="/img/icon-180.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>ทดลอง: คำนวณค่าติดตั้งแอร์โดยประมาณ | อัชนัยแอร์ โคราช</title>
+    <meta name="description" content="หน้าทดลอง เครื่องคำนวณค่าติดตั้งแอร์โดยประมาณ ร้านอัชนัยแอร์ โคราช">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="menu.css">
+    <style>
+        /* หน้านี้มี CSS ของตัวเองทั้งหมด ไม่ใช้ Tailwind จึงเบาและโหลดเร็ว */
+        * { box-sizing: border-box; margin: 0; }
+        body { font-family: 'Sarabun', sans-serif; line-height: 1.6; color: #1e293b; background: #f8fafc; }
+        a { color: inherit; }
+        .top { position: sticky; top: 0; z-index: 40; background: #fff; border-bottom: 1px solid #e2e8f0; }
+        .top__in { max-width: 56rem; margin: 0 auto; padding: .7rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+        .top__name { font-weight: 800; text-decoration: none; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+        .top .s-brand { min-width: 0; flex: 1 1 auto; }
+        @media (max-width: 420px) { .top__name { font-size: .9rem; } .top__line { padding: .45rem .6rem; } }
+        .top__line { flex: 0 0 auto; background: #c2410c; color: #fff; text-decoration: none; font-weight: 800; font-size: .8rem; padding: .45rem .8rem; border-radius: .75rem; }
+        .wrap { max-width: 56rem; margin: 0 auto; padding: 0 1rem; }
+        .hero { text-align: center; padding: 2rem 1rem 1.25rem; background: linear-gradient(180deg, #e0f2fe, #f8fafc); }
+        .tag { display: inline-block; background: #0369a1; color: #fff; font-size: .72rem; font-weight: 800; padding: .2rem .7rem; border-radius: 999px; }
+        .hero h1 { font-size: 1.6rem; font-weight: 800; color: #0f172a; line-height: 1.35; margin-top: .6rem; }
+        .hero h1 span { color: #0369a1; }
+        .hero p { color: #475569; font-size: .92rem; max-width: 34rem; margin: .5rem auto 0; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; background: #c2410c; color: #fff; text-decoration: none; font-weight: 800; padding: .8rem 1.4rem; border-radius: 1rem; box-shadow: 0 8px 18px -8px rgba(5,150,105,.7); }
+        section { margin-top: 1.75rem; }
+        h2 { font-size: 1.15rem; font-weight: 800; color: #0f172a; text-align: center; }
+        .sub { text-align: center; font-size: .8rem; color: #64748b; margin-top: .25rem; }
+        .plans { display: grid; gap: .9rem; margin-top: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+        .plan { background: #fff; border: 1px solid #e2e8f0; border-radius: 1.25rem; padding: 1.25rem; position: relative; }
+        .plan--vip { border: 2px solid #f59e0b; background: linear-gradient(180deg, #fffbeb, #fff); }
+        .plan__badge { position: absolute; top: -.7rem; left: 1rem; background: #b45309; color: #fff; font-size: .72rem; font-weight: 800; padding: .15rem .6rem; border-radius: 999px; }
+        .plan h3 { font-weight: 800; color: #0f172a; font-size: 1.05rem; }
+        .plan__price { font-size: 1.9rem; font-weight: 800; color: #0369a1; line-height: 1.2; margin-top: .35rem; }
+        .plan--vip .plan__price { color: #b45309; }
+        .plan__price small { font-size: .8rem; color: #64748b; font-weight: 600; }
+        .plan ul { list-style: none; padding: 0; margin-top: .6rem; font-size: .86rem; color: #334155; }
+        .plan li { padding: .3rem 0 .3rem 1.4rem; position: relative; }
+        .plan li::before { content: '✓'; position: absolute; left: 0; color: #c2410c; font-weight: 800; }
+        .perks { display: grid; gap: .7rem; margin-top: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+        .perk { background: #fff; border: 1px solid #e2e8f0; border-radius: 1rem; padding: .9rem 1rem; font-size: .85rem; color: #475569; }
+        .perk b { display: block; color: #0f172a; font-size: .95rem; margin-bottom: .15rem; }
+        .note { margin-top: 1rem; font-size: .8rem; color: #92400e; background: #fffbeb; border: 1px solid #fde68a; border-radius: .9rem; padding: .75rem 1rem; }
+        .steps { list-style: none; padding: 0; display: grid; gap: .7rem; margin-top: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+        .steps li { background: #fff; border: 1px solid #e2e8f0; border-radius: 1rem; padding: .9rem 1rem; font-size: .85rem; color: #475569; }
+        .steps b { display: block; color: #0f172a; }
+        .cta { text-align: center; margin: 2rem 0 2.5rem; }
+        .cta p { font-size: .82rem; color: #64748b; margin-top: .6rem; }
+        .cta p a { color: #2563eb; font-weight: 700; text-decoration: none; }
+        .foot { text-align: center; font-size: .75rem; color: #64748b; padding: 1.5rem 1rem 2.5rem; border-top: 1px solid #e2e8f0; background: #fff; }
+        .foot a { color: #2563eb; font-weight: 700; text-decoration: none; }
+        .card { background:#fff; border:1px solid #e2e8f0; border-radius:1.1rem; padding:1.1rem; margin-top:1rem; }
+        .faq details { background:#fff; border:1px solid #e2e8f0; border-radius:1rem; margin-top:.6rem; }
+        .faq summary { cursor:pointer; list-style:none; padding:.85rem 2.4rem .85rem 1rem; font-weight:800; color:#0f172a; position:relative; }
+        .faq summary::-webkit-details-marker { display:none; }
+        .faq summary::after { content:'+'; position:absolute; right:1rem; top:50%; transform:translateY(-50%); color:#2563eb; font-size:1.2rem; }
+        .faq details[open] summary::after { content:'–'; }
+        .faq .ans { padding:0 1rem 1rem; font-size:.9rem; color:#475569; }
+        .faq .ans a { color:#2563eb; font-weight:700; }
+        .faq h2 { text-align:left; margin-top:1.75rem; font-size:1.05rem; }
+        .form { display:grid; gap:.8rem; }
+        .form label { display:grid; gap:.3rem; font-weight:700; font-size:.88rem; color:#334155; }
+        .form input, .form select { font:inherit; font-size:1rem; padding:.65rem .75rem; border:1px solid #cbd5e1; border-radius:.7rem; background:#fff; width:100%; }
+        .row2 { display:grid; grid-template-columns:1fr 1fr; gap:.7rem; }
+        .check { display:flex !important; align-items:center; gap:.5rem; font-weight:600 !important; }
+        .check input { width:auto; }
+        .result { margin-top:1rem; text-align:center; background:linear-gradient(135deg,#1d4ed8,#0ea5e9); color:#fff; border-radius:1.2rem; padding:1.2rem 1rem; }
+        .result .big { font-size:2.2rem; font-weight:800; line-height:1.2; }
+        .result .small { font-size:.85rem; opacity:.9; }
+        .warn { margin-top:.8rem; font-size:.82rem; color:#92400e; background:#fffbeb; border:1px solid #fde68a; border-radius:.8rem; padding:.7rem .9rem; }
+        .src { font-size:.75rem; color:#64748b; margin-top:1rem; }
+        .src a { color:#64748b; }
+        .en-note { background:#eff6ff; border:1px solid #bfdbfe; color:#1e3a8a; border-radius:1rem; padding:1rem; margin-top:1rem; font-size:.92rem; }
+        .en-note b { color:#064e3b; }
+        table.t { width:100%; border-collapse:collapse; font-size:.9rem; }
+        table.t td { padding:.55rem .2rem; border-bottom:1px solid #e2e8f0; vertical-align:top; }
+        table.t td:last-child { text-align:right; font-weight:800; color:#0369a1; white-space:nowrap; }
+
+        fieldset { border:1px solid #e2e8f0; border-radius:1rem; padding:.9rem 1rem 1rem; background:#fff; margin-top:.9rem; min-width:0; }
+        legend { font-weight:800; color:#0f172a; padding:0 .4rem; font-size:1rem; }
+        .opts { display:grid; gap:.5rem; margin-top:.4rem; }
+        .opts label { display:flex; align-items:flex-start; gap:.55rem; font-weight:600; font-size:.95rem; color:#1e293b; border:1.5px solid #cbd5e1; border-radius:.8rem; padding:.6rem .75rem; cursor:pointer; background:#fff; }
+        .opts input { width:1.15rem; height:1.15rem; margin-top:.2rem; flex:none; accent-color:#c2410c; }
+        .opts label:has(input:checked) { border-color:#c2410c; background:#fff7ed; }
+        .hint { font-size:.84rem; color:#1e3a8a; background:#eff6ff; border:1px solid #bfdbfe; border-radius:.8rem; padding:.55rem .75rem; margin-top:.55rem; }
+        .q { font-weight:700; font-size:.92rem; color:#334155; margin-top:.8rem; }
+        .num { font:inherit; font-size:1rem; padding:.6rem .7rem; border:1px solid #94a3b8; border-radius:.7rem; width:7rem; background:#fff; }
+        .sum { background:#fff; border:2px solid #0369a1; border-radius:1.2rem; padding:1rem; margin-top:1.2rem; }
+        .sum h2 { text-align:left; }
+        .sum table { width:100%; border-collapse:collapse; font-size:.92rem; margin-top:.6rem; }
+        .sum td { padding:.5rem .15rem; border-bottom:1px solid #e2e8f0; vertical-align:top; }
+        .sum td:last-child { text-align:right; font-weight:800; color:#0f172a; white-space:nowrap; }
+        .sum .total td { border-bottom:0; font-size:1.15rem; font-weight:800; color:#0369a1; padding-top:.8rem; }
+        .sum .total td:last-child { color:#0369a1; font-size:1.3rem; }
+        .sum ul { font-size:.85rem; color:#475569; padding-left:1.1rem; margin-top:.7rem; }
+        .send { display:block; width:100%; margin-top:1rem; border:0; border-radius:999px; background:#15803d; color:#fff; font:inherit; font-weight:800; font-size:1.05rem; padding:.9rem; cursor:pointer; text-align:center; text-decoration:none; }
+        .pv { background:#fef3c7; border:1px solid #f59e0b; color:#78350f; font-size:.85rem; font-weight:700; text-align:center; padding:.5rem 1rem; }
+        .job { display:flex; align-items:center; justify-content:space-between; gap:.6rem; padding:.6rem 0; border-bottom:1px solid #e2e8f0; }
+        .job:last-child { border-bottom:0; }
+        .job b { display:block; color:#0f172a; font-size:.95rem; }
+        .job span { font-size:.84rem; color:#475569; }
+        .job input { font:inherit; font-size:1rem; width:4.2rem; padding:.5rem; border:1px solid #94a3b8; border-radius:.6rem; text-align:center; flex:none; }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#main">ข้ามไปเนื้อหาหลัก</a>
+    <header class="top">
+        <div class="top__in">
+            <div class="s-brand">
+                <button type="button" class="s-burger" id="siteMenuBtn" aria-label="เปิดเมนูบริการ" aria-controls="siteMenu" aria-expanded="false"><span></span><span></span><span></span></button>
+                <a href="index.html" class="top__name">❄️ อัชนัยแอร์ โคราช</a>
+            </div>
+            <div class="lang-wrap"><a class="lang-btn" href="service_en.html" hreflang="en" lang="en" aria-label="English">🇬🇧 <span>EN</span></a><a class="top__line" href="https://lin.ee/Vvo5Bdw" target="_blank" rel="noopener">จองคิวด่วน</a></div>
+        </div>
+    </header>
+    <!-- ===== เมนูหลัก (เริ่ม) : ข้อความเหมือนกันทุกหน้า หน้าตาอยู่ในไฟล์สไตล์ของเมนู ===== -->
+    <div class="s-overlay" data-menu-close></div>
+    <aside class="s-menu" id="siteMenu" aria-hidden="true" aria-label="เมนูบริการ">
+        <div class="s-menu__head">
+            <span class="s-menu__title">❄️ ร้านอัชนัยแอร์ โคราช</span>
+            <button type="button" class="s-menu__close" data-menu-close aria-label="ปิดเมนู">✕</button>
+        </div>
+        <p class="s-menu__label">บริการหลัก</p>
+        <nav class="s-main" aria-label="บริการหลัก">
+            <a href="service_clean.html"><span class="s-ico">🧼</span><span>ล้างแอร์<small>เริ่มต้น 500 บาท ประกัน 3 เดือน</small></span></a>
+            <a href="service_repair.html"><span class="s-ico">🔧</span><span>ซ่อมแอร์<small>ไม่เย็น น้ำหยด เสียงดัง แอร์ไม่ติด</small></span></a>
+            <a href="service_install.html"><span class="s-ico">🛠️</span><span>ติดตั้ง / ย้ายแอร์<small>เริ่มต้น 2,500 บาท</small></span></a>
+            <a href="service_remove.html"><span class="s-ico">📦</span><span>ถอดเก็บแอร์<small>ผนัง 600 · แขวน 800 บาท</small></span></a>
+            <a href="service_install.html#tradein"><span class="s-ico">♻️</span><span>รับซื้อแอร์เก่า<small>ตีเทิร์นได้ รับถึงบ้าน</small></span></a>
+        </nav>
+        <p class="s-menu__label">อื่น ๆ</p>
+        <nav class="s-more" aria-label="เมนูอื่น ๆ">
+            <a href="booking.html">📅 จองคิวออนไลน์</a>
+            <a href="service_family.html">👨‍👩‍👧 จองให้พ่อแม่ที่บ้าน</a>
+            <a href="service_area.html">📍 พื้นที่บริการ ค่าเดินทาง</a>
+            <a href="about.html">🏡 รู้จักอัชนัยแอร์</a>
+            <a href="service_dorm.html">🏢 ล้างแอร์หอพัก รีสอร์ท</a>
+            <a href="service_corporate.html">🏛️ ดูแลแอร์รายปี องค์กร</a>
+            <a href="service_handyman.html">🏠 สารพัดช่างรอบ มทส.</a>
+            <a href="quote.html">📋 สร้างใบเสนอราคา</a>
+            <a href="btu.html">🧮 คำนวณ BTU แอร์</a>
+            <a href="aircost.html">⚡ คำนวณค่าไฟแอร์</a>
+            <a href="faq.html">❓ คำถามที่พบบ่อย</a>
+            <a href="affiliate.html">🛒 ของใช้แนะนำจากช่าง</a>
+            <a href="service_portfolio.html">📂 ผลงาน</a>
+            <a href="atnews_library.html">📚 บทความสาระแอร์</a>
+            <a href="at_review.html">⭐ รีวิวลูกค้า</a>
+            <a href="service_en.html">🇬🇧 English</a>
+            <a href="index.html">🏡 หน้าแรก</a>
+        </nav>
+        <a class="s-menu__cta" href="https://lin.ee/Vvo5Bdw" target="_blank" rel="noopener">💬 จองคิวทาง LINE</a>
+        <p class="s-menu__tel">โทร <a href="tel:0657893239">065-789-3239</a> · <a href="tel:0916695595">091-669-5595</a></p>
+    </aside>
+    <script src="menu.js" defer></script>
+    <!-- ===== เมนูหลัก (จบ) ===== -->
+    <span id="main" tabindex="-1"></span>
+
+    <p class="pv">🧪 หน้าทดลอง ยังไม่เปิดให้ลูกค้าเห็น</p>
+    <div class="hero">
+        <span class="tag">🧮 คำนวณค่าใช้จ่ายคร่าว ๆ</span>
+        <h1>คำนวณ <span>ค่าติดตั้งแอร์</span> โดยประมาณ</h1>
+        <p>มีแอร์อยู่แล้ว จะจ้างร้านติดตั้งหรือย้ายแอร์ ตอบคำถามไม่กี่ข้อ รู้ราคาประมาณได้ทันที ทุกข้อมีคำแนะนำว่าดูคำตอบได้จากตรงไหน</p>
+    </div>
+    <main class="wrap">
+
+        <form id="f" onsubmit="return false">
+        <fieldset><legend>1. แอร์เป็นแบบไหน</legend>
+            <div class="opts"><label><input type="radio" name="type" value="wall" checked> <span>แอร์ติดผนัง (แบบที่บ้านทั่วไปใช้)</span></label><label><input type="radio" name="type" value="ceil"> <span>แอร์แขวนใต้ฝ้า ไม่เกิน 48,000 BTU</span></label><label><input type="radio" name="type" value="other"> <span>แบบอื่น เช่น ฝังฝ้าสี่ทิศทาง ตู้ตั้ง</span></label></div>
+            <div id="btuBox"><p class="q">ขนาดกี่ BTU</p>
+            <div class="opts"><label><input type="radio" name="btu" value="2500" checked> <span>9,000–12,000 BTU</span></label><label><input type="radio" name="btu" value="3000"> <span>14,000–16,000 BTU</span></label><label><input type="radio" name="btu" value="3500"> <span>18,000 BTU ขึ้นไป</span></label></div>
+            <p class="hint">🔎 ดูได้ที่ป้ายสติกเกอร์ข้างตัวเครื่อง หรือบนกล่อง มองหาคำว่า BTU/h ถ้าไม่เจอ ดูชื่อรุ่น มักมีเลข 09, 12, 18 หรือ 24 อยู่ในรหัส (09 คือ 9,000 BTU) ยังไม่รู้ว่าห้องควรใช้กี่ BTU ลอง <a href="btu.html">เครื่องคำนวณ BTU</a></p></div>
+        </fieldset>
+
+        <fieldset><legend>2. สภาพแอร์</legend>
+            <div class="opts"><label><input type="radio" name="cond" value="new" checked> <span>แอร์ใหม่ ยังไม่แกะกล่อง</span></label><label><input type="radio" name="cond" value="old"> <span>แอร์เก่า ถอดมาจากที่อื่น</span></label></div>
+            <div id="newBox"><p class="q">ในกล่องมีท่อทองแดงมาด้วยไหม</p>
+            <div class="opts"><label><input type="radio" name="npipe" value="y" checked> <span>มีท่อมาในกล่อง</span></label><label><input type="radio" name="npipe" value="n"> <span>ไม่มีท่อ</span></label><label><input type="radio" name="npipe" value="u"> <span>ไม่แน่ใจ</span></label></div>
+            <p class="hint">🔎 เปิดกล่องคอยล์เย็น (ตัวที่ติดในห้อง) ถ้ามีท่อแถมจะเห็นม้วนท่อหุ้มฉนวนสีขาวหรือเทา ขดเป็นวงอยู่ในกล่อง หรือดูที่ข้างกล่อง มักเขียนว่า "พร้อมท่อ" หรือ "ท่อ 4 เมตร"</p></div>
+            <div id="oldBox" hidden><p class="q">ตอนถอด เก็บท่อทองแดงมาด้วยไหม</p>
+            <div class="opts"><label><input type="radio" name="opipe" value="y" checked> <span>มีท่อมาด้วย</span></label><label><input type="radio" name="opipe" value="n"> <span>ไม่มีท่อ</span></label><label><input type="radio" name="opipe" value="u"> <span>ไม่แน่ใจ</span></label></div>
+            <p class="hint">🔎 ท่อเดิมเป็นท่อทองแดง 2 เส้นหุ้มฉนวน ต่ออยู่หลังคอยล์เย็น ถ้าช่างตัดทิ้งไว้ที่บ้านเดิม ต้องใช้ท่อชุดใหม่</p>
+            <p class="q">คนที่ถอด ล็อกน้ำยาเก็บไว้ในเครื่องให้ไหม</p>
+            <div class="opts"><label><input type="radio" name="lock" value="y" checked> <span>ล็อกน้ำยาไว้ให้แล้ว</span></label><label><input type="radio" name="lock" value="n"> <span>ไม่ได้ล็อก / น้ำยาหมด</span></label><label><input type="radio" name="lock" value="u"> <span>ไม่แน่ใจ</span></label></div>
+            <p class="hint">🔎 ถามช่างที่ถอดได้เลยว่า "เก็บน้ำยาไว้ในคอมเพรสเซอร์ให้ไหม" ถ้าถอดเอง หรือตัดท่อออกโดยไม่ได้ปิดวาล์ว น้ำยาจะรั่วออกหมด ต้องเติมใหม่</p>
+            <div id="gasBox" hidden><p class="q">แอร์ใช้น้ำยาอะไร</p>
+            <div class="opts"><label><input type="radio" name="gas" value="r22"> <span>R22 (แอร์รุ่นเก่า)</span></label><label><input type="radio" name="gas" value="r410"> <span>R410A</span></label><label><input type="radio" name="gas" value="r32"> <span>R32 (แอร์รุ่นใหม่)</span></label><label><input type="radio" name="gas" value="u" checked> <span>ไม่รู้</span></label></div>
+            <p class="hint">🔎 ดูที่ป้ายสติกเกอร์ข้างคอยล์ร้อน (ตัวที่อยู่นอกบ้าน) มองหาคำว่า Refrigerant ตามด้วย R22, R410A หรือ R32</p></div>
+            <p class="hint" style="background:#f0fdf4;border-color:#bbf7d0;color:#14532d">🧼 แอร์เก่าที่ถอดมา ร้านล้างทำความสะอาดให้ฟรีก่อนติดตั้ง</p></div>
+        </fieldset>
+
+        <fieldset><legend>3. จุดที่จะติดตั้ง</legend>
+            <p class="q" style="margin-top:.2rem">ติดตั้งที่ชั้นไหน</p>
+            <div class="opts"><label><input type="radio" name="floor" value="1" checked> <span>ชั้น 1</span></label><label><input type="radio" name="floor" value="2"> <span>ชั้น 2</span></label><label><input type="radio" name="floor" value="3"> <span>ชั้น 3 ขึ้นไป หรือคอนโด/อาคารสูง</span></label></div>
+            <p class="q">การเดินท่อ</p>
+            <div class="opts"><label><input type="radio" name="route" value="b2b" checked> <span>หลังชนหลัง: เจาะผนังออกไปแล้ววางหรือแขวนคอยล์ร้อนได้เลย</span></label><label><input type="radio" name="route" value="long"> <span>ไม่ใช่หลังชนหลัง: ต้องลากท่อไปวางคอยล์ร้อนที่จุดอื่น</span></label></div>
+            <p class="hint">🔎 หลังชนหลัง คือคอยล์เย็นติดผนังด้านที่อีกฝั่งเป็นนอกบ้าน คอยล์ร้อนอยู่ถัดจากผนังนั้นเลย เป็นแบบที่ใช้ท่อสั้นที่สุด</p>
+            <div id="longBox" hidden>
+                <p class="q">ท่อต้องเจาะผ่านห้องอื่นกี่ห้อง</p>
+                <div class="opts"><label><input type="radio" name="rooms" value="0" checked> <span>ไม่ผ่านห้องอื่น เดินตามผนังนอกบ้าน</span></label><label><input type="radio" name="rooms" value="1"> <span>ผ่าน 1 ห้อง</span></label><label><input type="radio" name="rooms" value="2"> <span>ผ่าน 2 ห้อง</span></label><label><input type="radio" name="rooms" value="3"> <span>ผ่าน 3 ห้องขึ้นไป</span></label></div>
+                <p class="q"><label for="m">ระยะท่อจากคอยล์เย็นถึงคอยล์ร้อน ประมาณกี่เมตร</label></p>
+                <input class="num" type="number" id="m" min="1" max="60" step="1" inputmode="numeric" value="8"> เมตร
+                <p class="hint">🔎 วัดตามแนวที่ท่อจะเดินจริง รวมช่วงขึ้นลงผนังด้วย ไม่มีตลับเมตรใช้นับก้าวได้ 1 ก้าวยาวประมาณ 0.5–0.7 เมตร หรือนับแผ่นกระเบื้องพื้น (แผ่น 60 ซม. 5 แผ่นคือ 3 เมตร)</p>
+            </div>
+        </fieldset>
+
+        <fieldset><legend>4. อุปกรณ์เสริมและงานเพิ่ม</legend>
+            <p class="q" style="margin-top:.2rem">รางครอบท่อนอกอาคาร</p>
+            <div class="opts"><label><input type="radio" name="trunk" value="n" checked> <span>ไม่ใส่ (แอร์ใช้งานได้ดีเหมือนกัน)</span></label><label><input type="radio" name="trunk" value="y"> <span>ใส่รางครอบท่อ ให้ดูเรียบร้อย</span></label></div>
+            <p class="q">มีแอร์เก่าติดอยู่ที่จุดนั้น ต้องถอดออกก่อนไหม</p>
+            <div class="opts"><label><input type="radio" name="rm" value="n" checked> <span>ไม่มี / ไม่ต้องถอด</span></label><label><input type="radio" name="rm" value="y"> <span>ให้ร้านถอดแอร์เก่าออกด้วย</span></label></div>
+        </fieldset>
+        </form>
+
+        <section class="sum" aria-live="polite">
+            <h2>💰 ค่าใช้จ่ายโดยประมาณ</h2>
+            <table><tbody id="rows"></tbody></table>
+            <ul id="notes"></ul>
+            <a class="send" id="send" href="https://lin.ee/Vvo5Bdw" target="_blank" rel="noopener">💬 ส่งรายละเอียดนี้ให้ร้านทาง LINE</a>
+            <p class="sub" style="color:#475569">กดแล้วข้อความสรุปจะไปรออยู่ในแชท LINE ร้าน กดส่งได้เลย แอดมินยืนยันราคาและนัดวันให้</p>
+        </section>
+
+        <section class="card">
+            <h2 style="text-align:left">📐 ร้านคิดราคายังไง</h2>
+            <ul style="padding-left:1.2rem; font-size:.88rem; color:#475569; margin-top:.5rem">
+                <li>ค่าแรงติดตั้งแอร์ติดผนัง เริ่มต้น 2,500 / 3,000 / 3,500 บาท ตามขนาด BTU แอร์แขวนไม่เกิน 48,000 BTU เริ่มต้น 7,500 บาท</li>
+                <li>ขาแขวนคอมเพรสเซอร์ ร้านให้ฟรี (แอร์ติดผนัง)</li>
+                <li>ท่อส่วนที่เกินระยะปกติ คิดเมตรละ 500 บาท</li>
+                <li>รางครอบท่อ ระยะปกติ 1,000 บาท ระยะยาวพิเศษแอดมินเสนอราคา</li>
+                <li>ราคานี้เป็นค่าประมาณจากข้อมูลที่เลือก ช่างดูหน้างานแล้วแจ้งราคาจริงก่อนเริ่มงานทุกครั้ง</li>
+                <li>ยังไม่รวมค่าเดินทาง <a href="service_area.html">เช็กค่าเดินทางตามพื้นที่</a></li>
+            </ul>
+        </section>
+
+    </main>
+    <script>
+
+    (function () {
+        'use strict';
+        // ===== เรทราคาของร้าน แก้ตรงนี้ที่เดียว =====
+        const RATE = {
+            ceil: 7500,          // แอร์แขวนไม่เกิน 48,000 BTU
+            pipeM: 500,          // ท่อเกินระยะ บาท/เมตร
+            stdM: 4,             // ระยะท่อปกติที่รวมในค่าแรง (เมตร)
+            pipeSet: [1000, 1500], // ไม่มีท่อมา ต้องใช้ท่อชุดใหม่ ระยะปกติ
+            gas: { r22: [800, 800], r410: [800, 1200], r32: [1200, 1200], u: [800, 1200] },
+            trunk: 1000,
+            rmWall: 600, rmCeil: 800
+        };
+        const $ = (id) => document.getElementById(id);
+        const val = (n) => { const e = document.querySelector('input[name="' + n + '"]:checked'); return e ? e.value : ''; };
+        const txt = (n) => { const e = document.querySelector('input[name="' + n + '"]:checked'); return e ? e.parentNode.textContent.trim() : ''; };
+        const fmt = (n) => n.toLocaleString('th-TH');
+        const rng = (a, b) => a === b ? fmt(a) + ' บาท' : fmt(a) + '–' + fmt(b) + ' บาท';
+        function calc() {
+            const type = val('type'), cond = val('cond'), route = val('route');
+            $('btuBox').hidden = type !== 'wall';
+            $('newBox').hidden = cond !== 'new';
+            $('oldBox').hidden = cond !== 'old';
+            $('gasBox').hidden = !(cond === 'old' && val('lock') !== 'y');
+            $('longBox').hidden = route !== 'long';
+            const rows = [], notes = [], msg = ['🧮 ขอประเมินราคาติดตั้งแอร์ (จากหน้าเว็บ)'];
+            let lo = 0, hi = 0, ask = false;
+            const add = (name, a, b) => { rows.push([name, rng(a, b)]); lo += a; hi += b; };
+            const free = (name) => rows.push([name, 'ฟรี']);
+            if (type === 'other') {
+                rows.push(['แอร์แบบฝังฝ้าสี่ทิศทาง ตู้ตั้ง หรือแบบอื่น', 'แอดมินเสนอราคา']);
+                notes.push('แอร์แบบนี้ต้องดูหน้างานก่อน ส่งรูปแอร์และจุดติดตั้งให้ร้านทาง LINE ได้เลย');
+                ask = true; msg.push('ประเภท: ' + txt('type'));
+            } else {
+                if (type === 'wall') { const p = Number(val('btu')); add('ค่าแรงติดตั้งแอร์ติดผนัง ' + txt('btu'), p, p); free('ขาแขวนคอมเพรสเซอร์'); msg.push('แอร์ติดผนัง ' + txt('btu')); }
+                else { add('ค่าแรงติดตั้งแอร์แขวนใต้ฝ้า (ไม่เกิน 48,000 BTU)', RATE.ceil, RATE.ceil); msg.push('แอร์แขวนใต้ฝ้า'); }
+                msg.push('สภาพ: ' + txt('cond'));
+                const pipe = cond === 'new' ? val('npipe') : val('opipe');
+                msg.push('ท่อ: ' + txt(cond === 'new' ? 'npipe' : 'opipe'));
+                if (pipe === 'n') add('ท่อทองแดงชุดใหม่ ระยะปกติ (ไม่มีท่อมา)', RATE.pipeSet[0], RATE.pipeSet[1]);
+                if (pipe === 'u') { rows.push(['ท่อทองแดง (ยังไม่แน่ใจว่ามีมาไหม)', 'ถ้าไม่มี +' + rng(RATE.pipeSet[0], RATE.pipeSet[1])]); hi += RATE.pipeSet[1]; }
+                if (cond === 'old') {
+                    free('ล้างทำความสะอาดก่อนติดตั้ง');
+                    const lock = val('lock'); msg.push('น้ำยา: ' + txt('lock'));
+                    if (lock !== 'y') {
+                        const g = RATE.gas[val('gas')] || RATE.gas.u; msg.push('ชนิดน้ำยา: ' + txt('gas'));
+                        if (lock === 'n') add('เติมน้ำยาแอร์ ' + txt('gas'), g[0], g[1]);
+                        else { rows.push(['เติมน้ำยาแอร์ (ยังไม่แน่ใจว่าล็อกมาไหม)', 'ถ้าต้องเติม +' + rng(g[0], g[1])]); hi += g[1]; }
+                    }
+                    notes.push('แอร์เก่าหรือแอร์ที่ถอดมา ไม่มีรับประกันงานติดตั้ง แต่ช่างทดสอบการทำงาน น้ำยา และความเย็นให้ดูก่อนส่งงาน');
+                } else notes.push('แอร์ใหม่แกะกล่อง รับประกันงานติดตั้ง 1 เดือน');
+                msg.push('ติดตั้ง: ' + txt('floor'));
+                if (val('floor') === '2') notes.push('ติดตั้งชั้น 2 ช่างเตรียมบันไดและอุปกรณ์ไปให้');
+                if (val('floor') === '3') { notes.push('ชั้น 3 ขึ้นไปหรืออาคารสูง ต้องให้แอดมินยืนยันก่อนว่าทำได้ และอาจมีค่าใช้จ่ายเพิ่ม'); ask = true; }
+                let extra = 0;
+                if (route === 'long') {
+                    let m = parseInt($('m').value, 10); if (!Number.isFinite(m)) m = RATE.stdM; m = Math.min(Math.max(m, 1), 60);
+                    extra = Math.max(0, m - RATE.stdM);
+                    if (extra) add('ท่อเกินระยะปกติ ' + extra + ' เมตร × ' + fmt(RATE.pipeM) + ' บาท (ระยะรวม ' + m + ' ม. รวมในค่าแรงแล้ว ' + RATE.stdM + ' ม.)', extra * RATE.pipeM, extra * RATE.pipeM);
+                    msg.push('เดินท่อ: ไม่ใช่หลังชนหลัง ระยะประมาณ ' + m + ' เมตร · ' + txt('rooms'));
+                    if (val('rooms') !== '0') { notes.push('งานเจาะผนังผ่านห้องอื่น ช่างต้องดูหน้างานก่อน อาจมีค่าแรงเจาะเพิ่มตามจำนวนผนัง'); ask = true; }
+                } else msg.push('เดินท่อ: หลังชนหลัง');
+                if (val('trunk') === 'y') {
+                    if (extra) { rows.push(['รางครอบท่อ (ระยะยาวพิเศษ)', fmt(RATE.trunk) + ' บาทขึ้นไป']); lo += RATE.trunk; hi += RATE.trunk; ask = true; notes.push('รางครอบท่อระยะยาวพิเศษ แอดมินเสนอราคาให้ตามระยะจริง'); }
+                    else add('รางครอบท่อ ระยะปกติ', RATE.trunk, RATE.trunk);
+                    msg.push('รางครอบท่อ: ใส่');
+                } else msg.push('รางครอบท่อ: ไม่ใส่');
+                if (val('rm') === 'y') { const r = type === 'ceil' ? RATE.rmCeil : RATE.rmWall; add('ถอดแอร์เก่าออกจากจุดเดิม', r, r); msg.push('ถอดแอร์เก่าด้วย'); }
+            }
+            const tb = $('rows'); tb.textContent = '';
+            rows.forEach((r) => { const tr = document.createElement('tr'); r.forEach((c) => { const td = document.createElement('td'); td.textContent = c; tr.append(td); }); tb.append(tr); });
+            const tr = document.createElement('tr'); tr.className = 'total';
+            const a = document.createElement('td'), b = document.createElement('td');
+            a.textContent = 'รวมประมาณ'; b.textContent = lo ? rng(lo, hi) + (ask ? ' ขึ้นไป' : '') : 'รอแอดมินเสนอราคา';
+            tr.append(a, b); tb.append(tr);
+            notes.push('ยังไม่รวมค่าเดินทาง และเป็นราคาประมาณ ช่างแจ้งราคาจริงก่อนเริ่มงานทุกครั้ง');
+            const ul = $('notes'); ul.textContent = '';
+            notes.forEach((n) => { const li = document.createElement('li'); li.textContent = n; ul.append(li); });
+            msg.push('ประมาณการจากเว็บ: ' + (lo ? rng(lo, hi) + (ask ? ' ขึ้นไป' : '') : 'รอแอดมินเสนอราคา'));
+            msg.push('ชื่อ: ', 'เบอร์โทร: ', 'พื้นที่ (ตำบล/หมู่บ้าน): ');
+            $('send').href = 'https://line.me/R/oaMessage/@195qaimc/?' + encodeURIComponent(msg.join('\n'));
+        }
+        $('f').addEventListener('input', calc);
+        $('f').addEventListener('change', calc);
+        calc();
+    })();
+    </script>
+
+    <footer class="foot">
+
+        <div style="text-align:center;margin:0 auto 12px"><a href="tel:0916695595" aria-label="โทรหาร้านอัชนัยแอร์ 091-669-5595"><img src="/img/logo-wide-560.webp" width="560" height="210" loading="lazy" decoding="async" alt="โลโก้ร้านอัชนัยแอร์ โคราช โทร 091-669-5595, 065-789-3239 สแกน LINE ติดต่อเรา" style="display:inline-block;width:100%;max-width:320px;height:auto"></a></div>
+        ร้านอัชนัยแอร์ สาขา มทส. · 357 หมู่ 7 ตำบลสุรนารี อำเภอเมือง จังหวัดนครราชสีมา 30000<br>
+        🕖 รับจองคิว 7.00–20.00 น. · ช่างออกงาน 8.00–17.00 น. · <a href="index.html">กลับหน้าแรก</a><br>
+        ติดตามร้าน: <a href="https://www.facebook.com/atchanaiair.co.ltd" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.tiktok.com/@atchanaiair_korat" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.google.com/maps/place/?q=place_id:ChIJxV-u8pVNGTERHdlE9dmqHlI" target="_blank" rel="noopener">Google Maps</a>
+    </footer>
+<script src="/deco.js?v=9" defer></script>
+</body>
+</html>
