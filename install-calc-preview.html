@@ -193,7 +193,7 @@
             <div class="opts"><label><input type="radio" name="cond" value="new" checked> <span>แอร์ใหม่ ยังไม่แกะกล่อง</span></label><label><input type="radio" name="cond" value="old"> <span>แอร์เก่า ถอดมาจากที่อื่น</span></label></div>
             <div id="newBox"><p class="q">ในกล่องมีท่อทองแดงมาด้วยไหม</p>
             <div class="opts"><label><input type="radio" name="npipe" value="y" checked> <span>มีท่อมาในกล่อง</span></label><label><input type="radio" name="npipe" value="n"> <span>ไม่มีท่อ</span></label><label><input type="radio" name="npipe" value="u"> <span>ไม่แน่ใจ</span></label></div>
-            <p class="hint">🔎 เปิดกล่องคอยล์เย็น (ตัวที่ติดในห้อง) ถ้ามีท่อแถมจะเห็นม้วนท่อหุ้มฉนวนสีขาวหรือเทา ขดเป็นวงอยู่ในกล่อง หรือดูที่ข้างกล่อง มักเขียนว่า "พร้อมท่อ" หรือ "ท่อ 4 เมตร"</p></div>
+            <p class="hint">🔎 แอร์ใหม่ส่วนใหญ่มีท่อทองแดงแถมมาในกล่อง 4 เมตร เปิดกล่องคอยล์เย็น (ตัวที่ติดในห้อง) จะเห็นม้วนท่อหุ้มฉนวนขดเป็นวง หรือดูข้างกล่อง มักเขียนว่า "พร้อมท่อ 4 เมตร" ท่อทองแดงคือท่อที่เดินจากคอยล์เย็นไปคอยล์ร้อน เป็นคนละอย่างกับรางครอบท่อ</p></div>
             <div id="oldBox" hidden><p class="q">ตอนถอด เก็บท่อทองแดงมาด้วยไหม</p>
             <div class="opts"><label><input type="radio" name="opipe" value="y" checked> <span>มีท่อมาด้วย</span></label><label><input type="radio" name="opipe" value="n"> <span>ไม่มีท่อ</span></label><label><input type="radio" name="opipe" value="u"> <span>ไม่แน่ใจ</span></label></div>
             <p class="hint">🔎 ท่อเดิมเป็นท่อทองแดง 2 เส้นหุ้มฉนวน ต่ออยู่หลังคอยล์เย็น ถ้าช่างตัดทิ้งไว้ที่บ้านเดิม ต้องใช้ท่อชุดใหม่</p>
@@ -201,14 +201,17 @@
             <div class="opts"><label><input type="radio" name="lock" value="y" checked> <span>ล็อกน้ำยาไว้ให้แล้ว</span></label><label><input type="radio" name="lock" value="n"> <span>ไม่ได้ล็อก / น้ำยาหมด</span></label><label><input type="radio" name="lock" value="u"> <span>ไม่แน่ใจ</span></label></div>
             <p class="hint">🔎 ถามช่างที่ถอดได้เลยว่า "เก็บน้ำยาไว้ในคอมเพรสเซอร์ให้ไหม" ถ้าถอดเอง หรือตัดท่อออกโดยไม่ได้ปิดวาล์ว น้ำยาจะรั่วออกหมด ต้องเติมใหม่</p>
             <div id="gasBox" hidden><p class="q">แอร์ใช้น้ำยาอะไร</p>
-            <div class="opts"><label><input type="radio" name="gas" value="r22"> <span>R22 (แอร์รุ่นเก่า)</span></label><label><input type="radio" name="gas" value="r410"> <span>R410A</span></label><label><input type="radio" name="gas" value="r32"> <span>R32 (แอร์รุ่นใหม่)</span></label><label><input type="radio" name="gas" value="u" checked> <span>ไม่รู้</span></label></div>
-            <p class="hint">🔎 ดูที่ป้ายสติกเกอร์ข้างคอยล์ร้อน (ตัวที่อยู่นอกบ้าน) มองหาคำว่า Refrigerant ตามด้วย R22, R410A หรือ R32</p></div>
+            <div class="opts"><label><input type="radio" name="gas" value="r22"> <span>R22 (แอร์รุ่นเก่า)</span></label><label><input type="radio" name="gas" value="r410"> <span>R410A (แอร์รุ่นเก่า)</span></label><label><input type="radio" name="gas" value="r32"> <span>R32 หรือน้ำยารุ่นใหม่กว่า</span></label><label><input type="radio" name="gas" value="u" checked> <span>ไม่รู้</span></label></div>
+            <p class="hint">🔎 ดูที่ป้ายสติกเกอร์ข้างคอยล์ร้อน (ตัวที่อยู่นอกบ้าน) มองหาคำว่า Refrigerant ตามด้วย R22, R410A หรือ R32 (R22 และ R410A เป็นน้ำยาแอร์รุ่นเก่า ราคาเท่ากัน ส่วน R32 และรุ่นใหม่กว่าราคาสูงกว่า)</p></div>
             <p class="hint" style="background:#f0fdf4;border-color:#bbf7d0;color:#14532d">🧼 แอร์เก่าที่ถอดมา ร้านล้างทำความสะอาดให้ฟรีก่อนติดตั้ง</p></div>
         </fieldset>
 
         <fieldset><legend>3. จุดที่จะติดตั้ง</legend>
             <p class="q" style="margin-top:.2rem">ติดตั้งที่ชั้นไหน</p>
             <div class="opts"><label><input type="radio" name="floor" value="1" checked> <span>ชั้น 1</span></label><label><input type="radio" name="floor" value="2"> <span>ชั้น 2</span></label><label><input type="radio" name="floor" value="3"> <span>ชั้น 3 ขึ้นไป หรือคอนโด/อาคารสูง</span></label></div>
+            <div id="balcBox" hidden><p class="q">ชั้นที่ติดตั้ง มีระเบียงหรือที่วางคอมเพรสเซอร์ไหม</p>
+            <div class="opts"><label><input type="radio" name="balc" value="y" checked> <span>มีระเบียง หรือมีที่วาง/แขวนคอมเพรสเซอร์ได้</span></label><label><input type="radio" name="balc" value="n"> <span>ไม่มี / ไม่แน่ใจ</span></label></div>
+            <p class="hint">🔎 ชั้นบนค่าแรงเท่ากับชั้นล่าง แต่ต้องมีที่วางคอมเพรสเซอร์ เช่น ระเบียง หรือผนังด้านนอกที่ช่างยืนทำงานได้ปลอดภัย ถ้าไม่มี ต้องลากท่อลงมาวางชั้นล่าง ท่อจะยาวและราคาสูงขึ้น</p></div>
             <p class="q">การเดินท่อ</p>
             <div class="opts"><label><input type="radio" name="route" value="b2b" checked> <span>หลังชนหลัง: เจาะผนังออกไปแล้ววางหรือแขวนคอยล์ร้อนได้เลย</span></label><label><input type="radio" name="route" value="long"> <span>ไม่ใช่หลังชนหลัง: ต้องลากท่อไปวางคอยล์ร้อนที่จุดอื่น</span></label></div>
             <p class="hint">🔎 หลังชนหลัง คือคอยล์เย็นติดผนังด้านที่อีกฝั่งเป็นนอกบ้าน คอยล์ร้อนอยู่ถัดจากผนังนั้นเลย เป็นแบบที่ใช้ท่อสั้นที่สุด</p>
@@ -223,7 +226,8 @@
 
         <fieldset><legend>4. อุปกรณ์เสริมและงานเพิ่ม</legend>
             <p class="q" style="margin-top:.2rem">รางครอบท่อนอกอาคาร</p>
-            <div class="opts"><label><input type="radio" name="trunk" value="n" checked> <span>ไม่ใส่ (แอร์ใช้งานได้ดีเหมือนกัน)</span></label><label><input type="radio" name="trunk" value="y"> <span>ใส่รางครอบท่อ ให้ดูเรียบร้อย</span></label></div>
+            <div class="opts"><label><input type="radio" name="trunk" value="n" checked> <span>ไม่ใส่ (แอร์ใช้งานได้ดีเหมือนกัน)</span></label><label><input type="radio" name="trunk" value="y"> <span>ใส่รางครอบท่อ</span></label></div>
+            <p class="hint">🔎 รางครอบท่อเป็นกล่องครอบท่อแอร์ด้านนอกอาคาร ไม่มีผลกับการทำงานของแอร์ ช่วยกันแดดกันฝนไม่ให้ท่อและฉนวนผุเร็ว และทำให้ดูเรียบร้อยสวยงาม</p>
             <p class="q">มีแอร์เก่าติดอยู่ที่จุดนั้น ต้องถอดออกก่อนไหม</p>
             <div class="opts"><label><input type="radio" name="rm" value="n" checked> <span>ไม่มี / ไม่ต้องถอด</span></label><label><input type="radio" name="rm" value="y"> <span>ให้ร้านถอดแอร์เก่าออกด้วย</span></label></div>
         </fieldset>
@@ -242,8 +246,9 @@
             <ul style="padding-left:1.2rem; font-size:.88rem; color:#475569; margin-top:.5rem">
                 <li>ค่าแรงติดตั้งแอร์ติดผนัง เริ่มต้น 2,500 / 3,000 / 3,500 บาท ตามขนาด BTU แอร์แขวนไม่เกิน 48,000 BTU เริ่มต้น 7,500 บาท</li>
                 <li>ขาแขวนคอมเพรสเซอร์ ร้านให้ฟรี (แอร์ติดผนัง)</li>
-                <li>ท่อส่วนที่เกินระยะปกติ คิดเมตรละ 500 บาท</li>
-                <li>รางครอบท่อ ระยะปกติ 1,000 บาท ระยะยาวพิเศษแอดมินเสนอราคา</li>
+                <li>ท่อทองแดง แอร์ 1 ตัวใช้ขั้นต่ำประมาณ 4 เมตร แอร์ใหม่มีท่อแถมมาในกล่อง 4 เมตร ใช้ท่อนั้นได้เลย ส่วนที่เกิน หรือกรณีไม่มีท่อมา คิดเมตรละ 500 บาทตามที่ใช้จริง</li>
+                <li>เติมน้ำยา (กรณีไม่ได้ล็อกน้ำยามา) R22 และ R410A 800 บาท · R32 และรุ่นใหม่กว่า 1,200 บาท</li>
+                <li>รางครอบท่อ ระยะปกติ 1,000–1,500 บาท ระยะยาวพิเศษแอดมินเสนอราคา</li>
                 <li>ราคานี้เป็นค่าประมาณจากข้อมูลที่เลือก ช่างดูหน้างานแล้วแจ้งราคาจริงก่อนเริ่มงานทุกครั้ง</li>
                 <li>ยังไม่รวมค่าเดินทาง <a href="service_area.html">เช็กค่าเดินทางตามพื้นที่</a></li>
             </ul>
@@ -258,10 +263,9 @@
         const RATE = {
             ceil: 7500,          // แอร์แขวนไม่เกิน 48,000 BTU
             pipeM: 500,          // ท่อเกินระยะ บาท/เมตร
-            stdM: 4,             // ระยะท่อปกติที่รวมในค่าแรง (เมตร)
-            pipeSet: [1000, 1500], // ไม่มีท่อมา ต้องใช้ท่อชุดใหม่ ระยะปกติ
-            gas: { r22: [800, 800], r410: [800, 1200], r32: [1200, 1200], u: [800, 1200] },
-            trunk: 1000,
+            stdM: 4,             // ท่อที่แถมมาในกล่องแอร์ใหม่ และระยะขั้นต่ำที่แอร์ 1 ตัวใช้ (เมตร)
+            trunkStd: [1000, 1500], // รางครอบท่อ ระยะปกติ
+            gas: { r22: [800, 800], r410: [800, 800], r32: [1200, 1200], u: [800, 1200] },
             rmWall: 600, rmCeil: 800
         };
         const $ = (id) => document.getElementById(id);
@@ -276,8 +280,9 @@
             $('oldBox').hidden = cond !== 'old';
             $('gasBox').hidden = !(cond === 'old' && val('lock') !== 'y');
             $('longBox').hidden = route !== 'long';
+            $('balcBox').hidden = val('floor') === '1';
             const rows = [], notes = [], msg = ['🧮 ขอประเมินราคาติดตั้งแอร์ (จากหน้าเว็บ)'];
-            let lo = 0, hi = 0, ask = false;
+            let lo = 0, hi = 0, ask = false, star = false;
             const add = (name, a, b) => { rows.push([name, rng(a, b)]); lo += a; hi += b; };
             const free = (name) => rows.push([name, 'ฟรี']);
             if (type === 'other') {
@@ -290,8 +295,15 @@
                 msg.push('สภาพ: ' + txt('cond'));
                 const pipe = cond === 'new' ? val('npipe') : val('opipe');
                 msg.push('ท่อ: ' + txt(cond === 'new' ? 'npipe' : 'opipe'));
-                if (pipe === 'n') add('ท่อทองแดงชุดใหม่ ระยะปกติ (ไม่มีท่อมา)', RATE.pipeSet[0], RATE.pipeSet[1]);
-                if (pipe === 'u') { rows.push(['ท่อทองแดง (ยังไม่แน่ใจว่ามีมาไหม)', 'ถ้าไม่มี +' + rng(RATE.pipeSet[0], RATE.pipeSet[1])]); hi += RATE.pipeSet[1]; }
+                // ระยะท่อที่ต้องใช้จริง: หลังชนหลังใช้ขั้นต่ำ 4 ม. ถ้าลากยาวใช้ตามที่กรอก (ไม่ต่ำกว่า 4 ม.)
+                let need = RATE.stdM;
+                if (route === 'long') { let m = parseInt($('m').value, 10); if (!Number.isFinite(m)) m = RATE.stdM; need = Math.min(Math.max(m, RATE.stdM), 60); }
+                const extra = need - RATE.stdM;
+                if (pipe === 'n') { add('ท่อทองแดง ' + need + ' เมตร × ' + fmt(RATE.pipeM) + ' บาท (ไม่มีท่อมา)*', need * RATE.pipeM, need * RATE.pipeM); star = true; }
+                else {
+                    if (extra) add('ท่อทองแดงส่วนที่เกิน ' + extra + ' เมตร × ' + fmt(RATE.pipeM) + ' บาท (ใช้ ' + need + ' ม. มีท่อมาแล้ว ' + RATE.stdM + ' ม.)', extra * RATE.pipeM, extra * RATE.pipeM);
+                    if (pipe === 'u') { rows.push(['ท่อทองแดง ' + RATE.stdM + ' เมตรแรก (ยังไม่แน่ใจว่ามีมาไหม)', 'ถ้าไม่มี +' + rng(RATE.stdM * RATE.pipeM, RATE.stdM * RATE.pipeM)]); hi += RATE.stdM * RATE.pipeM; star = true; }
+                }
                 if (cond === 'old') {
                     free('ล้างทำความสะอาดก่อนติดตั้ง');
                     const lock = val('lock'); msg.push('น้ำยา: ' + txt('lock'));
@@ -303,19 +315,18 @@
                     notes.push('แอร์เก่าหรือแอร์ที่ถอดมา ไม่มีรับประกันงานติดตั้ง แต่ช่างทดสอบการทำงาน น้ำยา และความเย็นให้ดูก่อนส่งงาน');
                 } else notes.push('แอร์ใหม่แกะกล่อง รับประกันงานติดตั้ง 1 เดือน');
                 msg.push('ติดตั้ง: ' + txt('floor'));
-                if (val('floor') === '2') notes.push('ติดตั้งชั้น 2 ช่างเตรียมบันไดและอุปกรณ์ไปให้');
-                if (val('floor') === '3') { notes.push('ชั้น 3 ขึ้นไปหรืออาคารสูง ต้องให้แอดมินยืนยันก่อนว่าทำได้ และอาจมีค่าใช้จ่ายเพิ่ม'); ask = true; }
-                let extra = 0;
+                if (val('floor') !== '1') {
+                    msg.push('ที่วางคอมเพรสเซอร์ชั้นบน: ' + txt('balc'));
+                    if (val('balc') === 'y') notes.push('ติดตั้งชั้นบน ค่าแรงเท่าเดิม ช่างเตรียมบันไดและอุปกรณ์ไปให้');
+                    else { notes.push('ชั้นบนไม่มีระเบียงหรือที่วางคอมเพรสเซอร์ ต้องลากท่อลงมาวางจุดอื่น ท่อจะยาวขึ้นและราคาสูงขึ้น บางจุดเสี่ยงอันตรายช่างอาจทำไม่ได้ ให้แอดมินดูรูปหน้างานก่อน'); ask = true; }
+                }
                 if (route === 'long') {
-                    let m = parseInt($('m').value, 10); if (!Number.isFinite(m)) m = RATE.stdM; m = Math.min(Math.max(m, 1), 60);
-                    extra = Math.max(0, m - RATE.stdM);
-                    if (extra) add('ท่อเกินระยะปกติ ' + extra + ' เมตร × ' + fmt(RATE.pipeM) + ' บาท (ระยะรวม ' + m + ' ม. รวมในค่าแรงแล้ว ' + RATE.stdM + ' ม.)', extra * RATE.pipeM, extra * RATE.pipeM);
-                    msg.push('เดินท่อ: ไม่ใช่หลังชนหลัง ระยะประมาณ ' + m + ' เมตร · ' + txt('rooms'));
-                    if (val('rooms') !== '0') { notes.push('งานเจาะผนังผ่านห้องอื่น ช่างต้องดูหน้างานก่อน อาจมีค่าแรงเจาะเพิ่มตามจำนวนผนัง'); ask = true; }
+                    msg.push('เดินท่อ: ไม่ใช่หลังชนหลัง ระยะประมาณ ' + need + ' เมตร · ' + txt('rooms'));
+                    if (val('rooms') !== '0') { notes.push('การเจาะผนังหลายชั้นอาจมีค่าใช้จ่ายเพิ่มเติม ต้องสอบถามแอดมิน'); ask = true; }
                 } else msg.push('เดินท่อ: หลังชนหลัง');
                 if (val('trunk') === 'y') {
-                    if (extra) { rows.push(['รางครอบท่อ (ระยะยาวพิเศษ)', fmt(RATE.trunk) + ' บาทขึ้นไป']); lo += RATE.trunk; hi += RATE.trunk; ask = true; notes.push('รางครอบท่อระยะยาวพิเศษ แอดมินเสนอราคาให้ตามระยะจริง'); }
-                    else add('รางครอบท่อ ระยะปกติ', RATE.trunk, RATE.trunk);
+                    if (extra) { rows.push(['รางครอบท่อ (ระยะยาวพิเศษ)', fmt(RATE.trunkStd[0]) + ' บาทขึ้นไป']); lo += RATE.trunkStd[0]; hi += RATE.trunkStd[1]; ask = true; notes.push('รางครอบท่อระยะยาวพิเศษ แอดมินเสนอราคาให้ตามระยะจริง'); }
+                    else add('รางครอบท่อ ระยะปกติ', RATE.trunkStd[0], RATE.trunkStd[1]);
                     msg.push('รางครอบท่อ: ใส่');
                 } else msg.push('รางครอบท่อ: ไม่ใส่');
                 if (val('rm') === 'y') { const r = type === 'ceil' ? RATE.rmCeil : RATE.rmWall; add('ถอดแอร์เก่าออกจากจุดเดิม', r, r); msg.push('ถอดแอร์เก่าด้วย'); }
@@ -326,6 +337,7 @@
             const a = document.createElement('td'), b = document.createElement('td');
             a.textContent = 'รวมประมาณ'; b.textContent = lo ? rng(lo, hi) + (ask ? ' ขึ้นไป' : '') : 'รอแอดมินเสนอราคา';
             tr.append(a, b); tb.append(tr);
+            if (star) notes.unshift('* ลูกค้าไม่มีท่อทองแดงมา ร้านต้องใช้ท่อใหม่ทั้งเส้น ราคาจึงสูงขึ้นตามราคาทองแดง ณ ปัจจุบัน');
             notes.push('ยังไม่รวมค่าเดินทาง และเป็นราคาประมาณ ช่างแจ้งราคาจริงก่อนเริ่มงานทุกครั้ง');
             const ul = $('notes'); ul.textContent = '';
             notes.forEach((n) => { const li = document.createElement('li'); li.textContent = n; ul.append(li); });
