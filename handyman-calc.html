@@ -200,6 +200,8 @@
                 <label><input type="radio" name="parts" value="shop"> <span>ฝากร้านซื้อของให้</span></label>
             </div>
             <p class="hint">🔎 ถ้าเตรียมของเอง ถ่ายรูปของเดิมหรือจดขนาดไปที่ร้านวัสดุ จะได้ของที่ใส่ได้พอดี เช่น ลูกบิดดูว่าเป็นห้องน้ำหรือห้องนอน ก๊อกน้ำดูขนาดเกลียว 4 หุน (1/2 นิ้ว)</p>
+            <style>.star { color:#b91c1c; font-weight:800; font-size:.95rem; margin-top:.6rem; } .red { color:#b91c1c; font-weight:800; }</style>
+            <p class="star">* ราคาสินค้าเป็นราคากลางในตลาด ยังไม่รวมค่าบริการ</p>
             <p class="warn" id="shopNote" hidden>ของที่ร้านซื้อให้ เป็นสินค้าที่หาซื้อได้ตามร้านขายอุปกรณ์ทั่วไป อาจไม่ใช่ยี่ห้อหรือรุ่นเดียวกับที่ขายในโฮมโปร และ<b>ไม่มีรับประกันตัวสินค้า</b> ราคาของด้านล่างเป็นราคาอ้างอิงจากเว็บไซต์โฮมโปร ช่างแจ้งราคาจริงให้ตัดสินใจก่อนซื้อทุกครั้ง · ฝากซื้อได้เฉพาะของชิ้นเล็ก ค่าบริการฝากซื้อ 100 บาท</p>
         </fieldset>
         </form>
@@ -207,6 +209,7 @@
         <section class="sum" aria-live="polite">
             <h2>💰 ค่าใช้จ่ายโดยประมาณ</h2>
             <table><tbody id="rows"></tbody></table>
+            <p class="star" id="starSum" hidden>* ราคาสินค้าเป็นราคากลางในตลาด ยังไม่รวมค่าบริการ</p>
             <ul id="notes"></ul>
             <a class="send" id="send" href="https://lin.ee/Vvo5Bdw" target="_blank" rel="noopener">💬 ส่งรายการนี้ให้ร้านทาง LINE</a>
             <p class="sub" style="color:#475569">กดแล้วข้อความสรุปจะไปรออยู่ในแชท LINE ร้าน แนบรูปหน้างานเพิ่มได้ แอดมินยืนยันราคาและนัดวันให้</p>
@@ -259,7 +262,7 @@
         });
         function calc() {
             const shop = document.querySelector('input[name="parts"]:checked').value === 'shop';
-            $('shopNote').hidden = !shop;
+            $('shopNote').hidden = !shop; $('starSum').hidden = !shop;
             const rows = [], notes = [], msg = ['🛠️ ขอประเมินราคางานสารพัดช่าง (จากหน้าเว็บ)'];
             let lo = 0, hi = 0, plo = 0, phi = 0, unknown = false, any = false;
             JOBS.forEach((j) => {
@@ -276,7 +279,7 @@
             if (any && lo < MIN_FEE) { rows.push(['ปรับเป็นค่าบริการขั้นต่ำ', fmt(MIN_FEE) + ' บาท']); lo = MIN_FEE; hi = Math.max(hi, MIN_FEE); }
             if (fee) { rows.push(['ค่าบริการฝากซื้อของ (เฉพาะของชิ้นเล็ก)', fmt(BUY_FEE) + ' บาท']); plo += BUY_FEE; phi += BUY_FEE; }
             const tb = $('rows'); tb.textContent = '';
-            rows.forEach((r) => { const tr = el('tr'); r.forEach((c) => tr.append(el('td', '', c))); tb.append(tr); });
+            rows.forEach((r) => { const tr = el('tr'); r.forEach((c, i) => { const td = el('td', '', c); if (!i && c.trim().startsWith('ค่าของ')) td.append(el('span', 'red', ' *')); tr.append(td); }); tb.append(tr); });
             const total = any ? rng(lo + plo, hi + phi) + (unknown ? ' + ค่าของที่ยังไม่มีราคา' : '') : 'ยังไม่ได้เลือกงาน';
             const tr = el('tr', 'total'); tr.append(el('td', '', shop ? 'รวมค่าแรงและค่าของ ประมาณ' : 'รวมค่าแรง ประมาณ'), el('td', '', total)); tb.append(tr);
             if (shop) notes.push('ของที่ร้านซื้อให้อาจไม่ใช่สินค้าโฮมโปร และไม่มีรับประกันตัวสินค้า', 'ฝากซื้อได้เฉพาะของชิ้นเล็ก มีค่าบริการฝากซื้อ ' + BUY_FEE + ' บาท ของชิ้นใหญ่สอบถามแอดมิน');
