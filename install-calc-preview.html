@@ -187,6 +187,7 @@
             <div id="btuBox"><p class="q">ขนาดกี่ BTU</p>
             <div class="opts"><label><input type="radio" name="btu" value="2500" checked> <span>9,000–12,000 BTU</span></label><label><input type="radio" name="btu" value="3000"> <span>14,000–16,000 BTU</span></label><label><input type="radio" name="btu" value="3500"> <span>18,000 BTU ขึ้นไป</span></label></div>
             <p class="hint">🔎 ดูได้ที่ป้ายสติกเกอร์ข้างตัวเครื่อง หรือบนกล่อง มองหาคำว่า BTU/h ถ้าไม่เจอ ดูชื่อรุ่น มักมีเลข 09, 12, 18 หรือ 24 อยู่ในรหัส (09 คือ 9,000 BTU) ยังไม่รู้ว่าห้องควรใช้กี่ BTU ลอง <a href="btu.html">เครื่องคำนวณ BTU</a></p></div>
+            <p class="warn" id="ceilWarn" hidden>⚠️ <b>แอร์แขวนใต้ฝ้า</b> ค่าแรงติดตั้งเริ่มต้น 7,500 บาทขึ้นไป (ไม่เกิน 48,000 BTU) เดินท่อยากกว่าแอร์ติดผนัง ระยะท่อและแนวเดินท่อต้องคุยกับร้านก่อน กรุณาส่งรูปหน้างาน จุดที่จะแขวนเครื่อง และจุดวางคอมเพรสเซอร์ ให้แอดมินดูว่าต้องการเดินท่อแบบไหน ราคาที่คำนวณได้ในหน้านี้เป็นราคาเริ่มต้นเท่านั้น</p>
         </fieldset>
 
         <fieldset><legend>2. สภาพแอร์</legend>
@@ -276,6 +277,7 @@
         function calc() {
             const type = val('type'), cond = val('cond'), route = val('route');
             $('btuBox').hidden = type !== 'wall';
+            $('ceilWarn').hidden = type !== 'ceil';
             $('newBox').hidden = cond !== 'new';
             $('oldBox').hidden = cond !== 'old';
             $('gasBox').hidden = !(cond === 'old' && val('lock') !== 'y');
@@ -291,7 +293,7 @@
                 ask = true; msg.push('ประเภท: ' + txt('type'));
             } else {
                 if (type === 'wall') { const p = Number(val('btu')); add('ค่าแรงติดตั้งแอร์ติดผนัง ' + txt('btu'), p, p); free('ขาแขวนคอมเพรสเซอร์'); msg.push('แอร์ติดผนัง ' + txt('btu')); }
-                else { add('ค่าแรงติดตั้งแอร์แขวนใต้ฝ้า (ไม่เกิน 48,000 BTU)', RATE.ceil, RATE.ceil); msg.push('แอร์แขวนใต้ฝ้า'); }
+                else { add('ค่าแรงติดตั้งแอร์แขวนใต้ฝ้า (ไม่เกิน 48,000 BTU) เริ่มต้น', RATE.ceil, RATE.ceil); msg.push('แอร์แขวนใต้ฝ้า ไม่เกิน 48,000 BTU'); ask = true; notes.push('แอร์แขวนเดินท่อยากกว่าแอร์ติดผนัง ระยะท่อและแนวเดินท่อต้องคุยกับร้านก่อน ส่งรูปหน้างานให้แอดมินดูทาง LINE ราคานี้เป็นราคาเริ่มต้น'); }
                 msg.push('สภาพ: ' + txt('cond'));
                 const pipe = cond === 'new' ? val('npipe') : val('opipe');
                 msg.push('ท่อ: ' + txt(cond === 'new' ? 'npipe' : 'opipe'));
