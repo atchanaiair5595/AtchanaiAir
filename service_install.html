@@ -95,6 +95,7 @@
             <a href="service_corporate.html">🏛️ ดูแลแอร์รายปี องค์กร</a>
             <a href="service_handyman.html">🏠 สารพัดช่างรอบ มทส.</a>
             <a href="quote.html">📋 สร้างใบเสนอราคา</a>
+            <a href="install-calc.html" data-calc-pick>💰 ประมาณค่าใช้จ่ายงานช่าง</a>
             <a href="btu.html">🧮 คำนวณ BTU แอร์</a>
             <a href="aircost.html">⚡ คำนวณค่าไฟแอร์</a>
             <a href="faq.html">❓ คำถามที่พบบ่อย</a>
@@ -113,14 +114,33 @@
     <span id="main" tabindex="-1"></span>
 
 
+    <style>
+        .hd-row { display: flex; align-items: center; gap: .9rem; text-align: left; }
+        .hd-row > div { flex: 1 1 auto; min-width: 0; }
+        .calc-sq { flex: none; width: clamp(7.25rem, 33vw, 9rem); aspect-ratio: 1 / 1; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: .35rem; border-radius: 1.25rem; background: #fde047; border: 3px solid #c2410c; color: #7c2d12; text-decoration: none; box-shadow: 0 4px 12px rgba(194, 65, 12, .35); }
+        .calc-sq span { line-height: 1.3 !important; }
+        .calc-sq .c1 { font-size: 1.7rem; }
+        .calc-sq .c2 { font-size: 1.05rem; font-weight: 900; }
+        .calc-sq .c3 { font-size: .85rem; font-weight: 800; }
+        .calc-sq:hover, .calc-sq:focus-visible { background: #facc15; }
+        @media (prefers-reduced-motion: no-preference) {
+            .calc-sq { animation: calcBlink 1.4s ease-in-out infinite; }
+            @keyframes calcBlink { 50% { background: #fff; box-shadow: 0 0 0 6px rgba(249, 115, 22, .35), 0 0 22px rgba(249, 115, 22, .8); transform: scale(1.04); } }
+        }
+    </style>
     <header class="bg-gradient-to-b from-orange-50 via-slate-50 to-white pt-8 pb-6 px-4 text-center">
         <div class="max-w-3xl mx-auto">
+            <div class="hd-row">
+            <div>
             <span class="bg-orange-100 text-orange-800 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
                 <i class="fas fa-tools" aria-hidden="true"></i> Installation Services
             </span>
             <h1 class="text-2xl md:text-3xl font-black text-slate-900 mt-3 leading-tight">
                 บริการ <span class="text-orange-700">ติดตั้งแอร์ ย้ายแอร์</span> โคราช
             </h1>
+            </div>
+            <a href="install-calc.html" class="calc-sq"><span class="c1" aria-hidden="true">🧮</span><span class="c2">คำนวณ<br>ค่าใช้จ่าย</span><span class="c3">กรณีเอาแอร์มาเอง</span></a>
+            </div>
             <p class="text-xs md:text-sm text-slate-500 max-w-xl mx-auto mt-2 leading-relaxed">
                 ซื้อแอร์ใหม่กับทางร้าน หรือซื้อแอร์มาเองแล้วให้ร้านติดตั้งให้ก็ได้ ดูแลครบวงจรโดยทีมช่างประสบการณ์กว่า 20 ปี งานเรียบร้อย ปลอดภัย
             </p>
@@ -158,6 +178,7 @@
                     <li class="flex gap-2"><span aria-hidden="true">🔧</span><span>ถอดแอร์เก่าคิดตามปกติ ผนัง 600 · แขวน 800 บาท หรือขายเป็นซากให้ร้าน ไม่เสียค่ารื้อ <a href="#tradein" class="text-blue-700 font-bold underline">ดูเรทรับซื้อ</a></span></li>
                     <li class="flex gap-2"><span aria-hidden="true">🛡️</span><span>แอร์ใหม่แกะกล่องที่ลูกค้าซื้อมาเอง รับประกันงานติดตั้ง 1 เดือน ถ้ามีเสียงดังผิดปกติหรือน้ำหยดจากงานติดตั้ง ร้านกลับไปแก้ให้ฟรี</span></li>
                 </ul>
+                <a href="install-calc.html" style="display:block;margin-top:.75rem;background:#0369a1;color:#fff;font-weight:800;text-align:center;border-radius:1rem;padding:.8rem 1rem;text-decoration:none">🧮 คำนวณค่าติดตั้งคร่าว ๆ</a>
             </div>
             <p class="md:col-span-2 text-xs text-slate-600 text-center leading-relaxed">🧾 ออกใบเสนอราคาและใบกำกับภาษีได้ · <strong>💳 รูดบัตรเครดิตได้</strong> บัตรกรุงศรี กรุงไทย และ SCB สแกน QR ผ่านแอปบัตรเครดิต ร้านไม่บวกค่าธรรมเนียม (อยากแบ่งจ่ายติดต่อธนาคารเจ้าของบัตร)</p>
         </section>
@@ -249,6 +270,7 @@
                         <li>📏 เดินท่อเกินระยะปกติ (เช่น ลากท่อจากหน้าบ้านไปหลังบ้าน) คิดท่อเพิ่มตามจริง เมตรละ 500 บาท ช่างแจ้งค่าใช้จ่ายก่อนทำ</li>
                         <li>🪜 ติดตั้งชั้นบน แจ้งร้านล่วงหน้า ช่างจะเตรียมบันไดและอุปกรณ์ไปให้พร้อม</li>
                     </ul>
+                    <a href="install-calc.html" style="display:block;margin-top:.75rem;background:#0369a1;color:#fff;font-weight:800;text-align:center;border-radius:1rem;padding:.8rem 1rem;text-decoration:none">🧮 คำนวณค่าใช้จ่ายคร่าว ๆ</a>
                 </div>
                 <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
                     <h3 class="font-black text-slate-900 mb-1"><span class="text-orange-700"><i class="fas fa-people-carry" aria-hidden="true"></i></span> ถอดแอร์ / ย้ายคอยล์ร้อน</h3>

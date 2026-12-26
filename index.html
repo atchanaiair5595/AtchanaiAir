@@ -154,6 +154,7 @@
             <a href="service_corporate.html">🏛️ ดูแลแอร์รายปี องค์กร</a>
             <a href="service_handyman.html">🏠 สารพัดช่างรอบ มทส.</a>
             <a href="quote.html">📋 สร้างใบเสนอราคา</a>
+            <a href="install-calc.html" data-calc-pick>💰 ประมาณค่าใช้จ่ายงานช่าง</a>
             <a href="btu.html">🧮 คำนวณ BTU แอร์</a>
             <a href="aircost.html">⚡ คำนวณค่าไฟแอร์</a>
             <a href="faq.html">❓ คำถามที่พบบ่อย</a>
@@ -191,16 +192,31 @@
                 <img width="640" height="237" decoding="async" src="/img/x/WNbjMqg0-ad.webp" alt="ช่างไน ช่างแอร์ตัวจริงประจำร้านอัชนัยแอร์ กำลังล้างแอร์ผนัง พร้อมข้อความ ตามหาช่างแอร์อยู่ใช่ไหม" class="w-full h-auto block" loading="lazy">
             </div>
 
-            <!-- ทางลัด 4 ปุ่ม -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 mt-6">
-                <div class="bg-orange-700 text-white rounded-2xl p-3 text-center shadow-sm">
-                    <a href="booking.html" class="block text-white"><span class="block text-2xl">📅</span><span class="block font-black text-sm">จองคิวช่าง</span><span class="block text-xs opacity-90">จองคิวทั่วไป เลือกวันที่สะดวก</span></a>
-                    <a href="service_family.html" class="block mt-2 bg-white text-orange-700 font-extrabold text-xs rounded-xl px-2 py-1.5">👨‍👩‍👧 จองให้คุณพ่อคุณแม่</a>
-                </div>
-                <a href="service_area.html" class="neon-tile rounded-2xl p-3 text-center shadow-sm"><span class="block text-2xl">🗺️</span><span class="neon-a">เช็กพื้นที่ของฉัน</span><span class="neon-b">เสียค่าเดินทางไหม?</span></a>
-                <a href="btu.html" class="bg-white border border-slate-200 rounded-2xl p-3 text-center shadow-sm hover:border-blue-300 transition"><span class="block text-2xl">❄️</span><span class="block font-black text-sm text-slate-900">คำนวณ BTU</span><span class="block text-xs text-slate-500">แอร์ขนาดไหนดี</span></a>
-                <a href="aircost.html" class="bg-white border border-slate-200 rounded-2xl p-3 text-center shadow-sm hover:border-blue-300 transition"><span class="block text-2xl">⚡</span><span class="block font-black text-sm text-slate-900">ค่าไฟแอร์</span><span class="block text-xs text-slate-500">เดือนละกี่บาท</span></a>
+            <!-- ทางลัด 6 ปุ่ม จัตุรัส 3 คอลัมน์ -->
+            <style>
+                .qt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; max-width: 34rem; margin: 1.5rem auto 0; }
+                .qt { aspect-ratio: 1 / 1; overflow: hidden; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1rem; padding: .2rem; text-align: center; text-decoration: none; border-radius: 1rem; background: #fff; border: 1px solid #cbd5e1; box-shadow: 0 1px 3px rgba(15, 23, 42, .08); }
+                .qt .qt-i { font-size: 1.5rem; line-height: 1.15 !important; }
+                .qt-a { font-weight: 900; font-size: clamp(.95rem, 4.3vw, 1.3rem); color: #0f172a; white-space: nowrap; }
+                .qt-b { font-weight: 600; font-size: clamp(.72rem, 3.1vw, .95rem); color: #475569; }
+                .qt .qt-a, .qt .neon-a, .qt .qt-b, .qt .neon-b { line-height: 1.3 !important; }
+                .qt:hover, .qt:focus-visible { border-color: #2563eb; }
+                .qt--book { background: #c2410c; border-color: #c2410c; }
+                .qt--book .qt-a, .qt--book .qt-b { color: #fff; }
+                .qt.neon-tile { background: radial-gradient(circle at 50% 30%, #1e3a5f 0%, #0b1220 75%); border: 2px solid #22d3ee; box-shadow: 0 0 10px rgba(34, 211, 238, .45), inset 0 0 12px rgba(34, 211, 238, .25); }
+                .qt.neon-tile .neon-a { font-size: clamp(.95rem, 4.3vw, 1.3rem); white-space: nowrap; }
+                .qt.neon-tile .neon-b { font-size: clamp(.76rem, 3.2vw, 1rem); }
+                .qt-wide { display: block; max-width: 34rem; margin: .6rem auto 0; padding: .65rem 1rem; text-align: center; font-weight: 800; font-size: .95rem; color: #9a3412; background: #fff7ed; border: 1px solid #fdba74; border-radius: 1rem; text-decoration: none; }
+            </style>
+            <div class="qt-grid">
+                <a href="booking.html" class="qt qt--book"><span class="qt-i" aria-hidden="true">📅</span><span class="qt-a">จองคิว</span><span class="qt-b">เลือกวัน<br>ที่สะดวก</span></a>
+                <a href="service_area.html" class="qt neon-tile"><span class="qt-i" aria-hidden="true">🗺️</span><span class="neon-a">เช็กพื้นที่</span><span class="neon-b">เสียค่า<br>เดินทางไหม?</span></a>
+                <a href="install-calc.html" class="qt "><span class="qt-i" aria-hidden="true">🛠️</span><span class="qt-a">ค่าติดตั้ง</span><span class="qt-b">มีแอร์มาเอง<br>คำนวณราคา</span></a>
+                <a href="handyman-calc.html" class="qt "><span class="qt-i" aria-hidden="true">🔧</span><span class="qt-a">สารพัดช่าง</span><span class="qt-b">คำนวณ<br>ค่าซ่อมบ้าน</span></a>
+                <a href="btu.html" class="qt "><span class="qt-i" aria-hidden="true">❄️</span><span class="qt-a">BTU</span><span class="qt-b">คำนวณ<br>ขนาดแอร์</span></a>
+                <a href="aircost.html" class="qt "><span class="qt-i" aria-hidden="true">⚡</span><span class="qt-a">ค่าไฟ</span><span class="qt-b">แอร์เดือนละ<br>กี่บาท</span></a>
             </div>
+            <a href="service_family.html" class="qt-wide">👨‍👩‍👧 จองคิวให้คุณพ่อคุณแม่</a>
         </div>
     </header>
 
