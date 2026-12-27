@@ -229,8 +229,10 @@
             <p class="text-center font-black text-slate-900 text-base px-3 pt-3">🎉 ร้านหยุดปีใหม่ 30 ธ.ค. – 2 ม.ค. ครับ</p>
             <p class="sc-upd" style="text-align:center;font-size:.75rem;color:#475569;margin:.2rem 0 .5rem">📝 อัปเดตล่าสุด <time datetime="2026-12-27T09:30+07:00">27 ธ.ค. 69 เวลา 09:30 น.</time></p>
             <img data-src="/img/notice-newyear-2570.webp" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="720" height="952" decoding="async" style="display:block;width:100%;height:auto" alt="ประกาศร้านอัชนัยแอร์ โคราช สวัสดีปีใหม่ 2570 ร้านหยุด 4 วัน คือ 30 และ 31 ธันวาคม กับ 1 และ 2 มกราคม เปิดปกติ 3 มกราคม ขอให้ทุกท่านเดินทางปลอดภัย มีความสุข สุขภาพแข็งแรง ในภาพมีท้าวเวสสุวรรณถือกระบอง วัดกับพลุ และช่างไนใส่ชุดซานต้าโบกมือ">
-            <p class="text-center py-3"><a href="booking.html" class="inline-block bg-orange-700 text-white font-black px-5 py-2 rounded-xl">📅 จองคิวล่วงหน้า</a></p>
+            <video id="ny-clip" controls playsinline preload="none" width="720" height="1280" hidden style="width:100%;height:auto;background:#0b2560" aria-label="คลิปอวยพรปีใหม่ 2570 จากร้านอัชนัยแอร์ มีหิมะ พลุ และเพลง Jingle Bells"></video>
+            <p class="text-center py-3" style="display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center"><button type="button" id="ny-play" style="background:#1d4ed8" class="text-white font-black px-5 py-2 rounded-xl">▶ เปิดคลิปอวยพร มีเพลง</button><a href="booking.html" class="inline-block bg-orange-700 text-white font-black px-5 py-2 rounded-xl">📅 จองคิวล่วงหน้า</a></p>
         </div>
+        <script>document.getElementById('ny-play').addEventListener('click',function(){var v=document.getElementById('ny-clip'),i=document.querySelector('#shop-notice img');v.src='/media/newyear-2570.mp4';v.hidden=false;v.style.display='block';i.style.display='none';this.style.display='none';v.focus();v.play();});</script>
     </section>
     <script>(function(){var n=document.getElementById('shop-notice');if(!n)return;var d=new Date(Date.now()+7*36e5).toISOString().slice(0,10);if(d<=n.dataset.until){var i=n.querySelector('img[data-src]');if(i)i.src=i.dataset.src;n.hidden=false;}})();</script>
 
